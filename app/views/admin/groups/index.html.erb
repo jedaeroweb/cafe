@@ -38,7 +38,7 @@
                 <% end %>
               <% end %>
               <% if can? :delete, group %>
-                <%= link_to admin_group_path(group), :method => :delete, :data => { :confirm => t(:delete_cascade_confirm) }, :class => "btn btn-danger" do %>
+                <%= link_to admin_group_path(group), :data => { :turbo_method => :delete, :turbo_confirm => t(:delete_cascade_confirm) }, :class => "btn btn-danger" do %>
                   <%= t(:delete) %>
                 <% end %>
               <% end %>

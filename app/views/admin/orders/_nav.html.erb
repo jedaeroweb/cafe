@@ -1,7 +1,7 @@
 <% if @product_categories.present? %>
   <div class="col-12">
     <nav class="sub-nav">
-      <ul class="nav nav-pills">
+      <ul class="nav nav-pills" data-controller="category-nav">
         <% @product_categories.each do |product_category|
           a_class = 'nav-link product-category-link'
 
@@ -11,7 +11,7 @@
             end
           end
         %>
-          <li class="nav-item"><%= link_to product_category.title, url_for(:product_category_id => product_category), { :class => a_class } %></li>
+          <li class="nav-item"><%= link_to product_category.title, url_for(:product_category_id => product_category), { :class => a_class, data: { turbo_frame: "order-products", turbo_action: "advance", category_nav_target: "link", action: "category-nav#select" } } %></li>
         <% end %>
       </ul>
     </nav>

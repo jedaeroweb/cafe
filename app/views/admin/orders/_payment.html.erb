@@ -1,8 +1,6 @@
 <article class="mt-3">
   <h1><%= t(:payment_method) %>,<%= t(:total) %></h1>
   <div class="card">
-    <input type="hidden" id="order_count" value=""/>
-    <input type="hidden" id="no_data_t" value="<%= t(:no_exists_order) %>"/>
     <div class="card-body">
       <div id="payment_method" class="form-group">
         <% if @payment_count %>
@@ -18,7 +16,7 @@
           <% end %>
         <% end %>
       </div>
-      <%= t(:total_price) %>: <span id="total-price">0</span>
+      <%= t(:total_price) %>: <span id="total-price" data-order-target="total">0</span>
     </div>
   </div>
 </article>

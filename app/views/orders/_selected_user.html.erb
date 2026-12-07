@@ -6,9 +6,9 @@
     user_id = ''
   end
 %>
-<%= form.hidden_field :user_id, value: user_id, id: 'order-user-id' %>
+<%= form.hidden_field :user_id, value: user_id, id: 'order-user-id', data: { user_search_target: "userId" } %>
 <% unless @current_branch_setting.user_type.id==2 %>
-<article id="user-info"
+<article id="user-info" data-user-search-target="info"
          <% if user_id.empty? %> style="display:none"
          <% end %>>
 
@@ -19,19 +19,19 @@
         <div class="col-12 col-lg-4">
           <label><%= t(:user, scope: [:activerecord, :models]) %></label>
           <p>
-            <span id="user_name"><% if @user %><%= @user.name %><% end %></span>
+            <span id="user_name" data-user-search-target="name"><% if @user %><%= @user.name %><% end %></span>
           </p>
         </div>
         <div class="col-12 col-lg-5">
           <label><%= t(:phone) %></label>
           <p>
-            <span id="user_phone">
+            <span id="user_phone" data-user-search-target="phone">
               <% if user_id.empty? %>-<% else %><%= @user.phone %><% end %>
             </span>
           </p>
         </div>
         <div class="col-12 col-lg-3 text-right">
-          <input type="button" id="user_select_cancel" value="<%= t(:cancel) %>" class="btn btn-danger"/>
+          <input type="button" id="user_select_cancel" value="<%= t(:cancel) %>" class="btn btn-danger" data-action="user-search#cancel"/>
         </div>
       </div>
     </div>

@@ -10,7 +10,7 @@
         </div>
       <% end %>
 
-      <div id="language-selector" class="dropdown d-flex align-items-center">
+      <div id="language-selector" class="dropdown d-flex align-items-center" data-controller="language">
         <%= link_to '#', { class: 'dropdown-toggle d-flex align-items-center gap-2',
                            role: "button",
                            'data-bs-toggle': "dropdown",
@@ -35,25 +35,25 @@
 
         <ul class="dropdown-menu dropdown-menu-end">
           <li>
-            <button class="dropdown-item d-flex align-items-center gap-2" data-bs-language-value="ko" type="button">
+            <button class="dropdown-item d-flex align-items-center gap-2" type="button" data-language-target="option" data-action="language#select" data-language-locale-param="ko">
               <span class="icon">🇰🇷</span>
               한국어
             </button>
           </li>
           <li>
-            <button class="dropdown-item d-flex align-items-center gap-2" data-bs-language-value="en" type="button">
+            <button class="dropdown-item d-flex align-items-center gap-2" type="button" data-language-target="option" data-action="language#select" data-language-locale-param="en">
               <span class="icon">🇺🇸</span>
               English
             </button>
           </li>
           <li>
-            <button class="dropdown-item d-flex align-items-center gap-2" data-bs-language-value="ja" type="button">
+            <button class="dropdown-item d-flex align-items-center gap-2" type="button" data-language-target="option" data-action="language#select" data-language-locale-param="ja">
               <span class="icon">🇯🇵</span>
               日本語
             </button>
           </li>
           <li>
-            <button class="dropdown-item d-flex align-items-center gap-2" data-bs-language-value="zh-CN" type="button">
+            <button class="dropdown-item d-flex align-items-center gap-2" type="button" data-language-target="option" data-action="language#select" data-language-locale-param="zh-CN">
               <span class="icon">🇨🇳</span>
               简体中文
             </button>

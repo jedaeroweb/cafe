@@ -664,3 +664,11 @@ tr.fade-highlight.fade-out td {
 
   aside a,aside a:visited {color:#fff}
 }
+@keyframes input-highlight {
+  from { background-color: #fff3cd; }
+  to { background-color: transparent; }
+}
+
+input.highlight {
+  animation: input-highlight 1s ease;
+}

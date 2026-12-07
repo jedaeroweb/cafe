@@ -1,36 +1,36 @@
 <div class="row">
-<div id="order-new" class="col-12">
-  <div id="cancel_s" style="display:none"><%= t(:cancel) %></div>
+<div id="order-new" class="col-12"
+     data-controller="order user-search"
+     data-order-select-first-message-value="<%= t(:select_first) %>">
      <% unless @current_branch_setting.branch_setting_user_type.user_type_id==1 %>
       <%= render 'search_user_form' %>
       <% end  %>
   <%= form_with(model: @order, local: true, :html=>{:id=>"order_form", class: 'row'}) do |form| %>
     <%= hidden_field_tag :locale, params[:locale] if params[:locale].present? %>
-    <h1 class="order-layer mt-3 mb-2"><%= t(:select_product) %></h1>
-    <input type="hidden" id="select_first_text" value="<%=t(:select_first) %>">
+    <h1 class="order-layer mt-3 mb-2" data-order-target="orderLayer"><%= t(:select_product) %></h1>
     <%= render 'product_categories/list' %>
     <%= render 'products/list' %>
-    <aside class="col-12 col-lg-4 left-form order-layer">
+    <aside class="col-12 col-lg-4 left-form order-layer" data-order-target="orderLayer">
       <div class="row">
         <%= render 'list',:order => @order %>
       </div>
     </aside>
-    <div  class="col-12 order-layer">
+    <div  class="col-12 order-layer" data-order-target="orderLayer">
     <div class="d-grid gap-2 mt-3">
-      <%= button_tag t(:select_complete), :type => 'button', id: 'select-complete', class: "btn btn-primary btn-lg disabled" %>
+      <%= button_tag t(:select_complete), :type => 'button', id: 'select-complete', class: "btn btn-primary btn-lg disabled", data: { order_target: "completeButton", action: "order#complete" } %>
     </div>
     </div>
-    <div class="col-12 payment-layer">
+    <div class="col-12 payment-layer" data-order-target="paymentLayer">
     <%= render 'payment' %>
     </div>
-      <div class="col-8 payment-layer">
+      <div class="col-8 payment-layer" data-order-target="paymentLayer">
       <div class="d-grid gap-2 mt-3">
         <%= form.submit :value=>t(:order),:class=>"btn btn-primary btn-lg" %>
       </div>
     </div>
-    <div class="col-4 payment-layer">
+    <div class="col-4 payment-layer" data-order-target="paymentLayer">
       <div class="d-grid gap-2 mt-3">
-      <%= button_tag t(:select_again), :type => 'button', id: 'select-again', class: "btn btn-danger btn-lg " %>
+      <%= button_tag t(:select_again), :type => 'button', id: 'select-again', class: "btn btn-danger btn-lg ", data: { action: "order#selectAgain" } %>
       </div>
     </div>
     <% end %>

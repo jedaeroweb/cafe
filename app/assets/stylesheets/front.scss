@@ -655,3 +655,21 @@ footer address {margin:0;padding:0.5em 0 0;line-height:150%;text-align:center}
   }
 
 }
+/* Stimulus: 새로 추가된 주문 행 / 자동 입력된 날짜 강조 */
+tr.fade-highlight td {
+  background-color: #fff3cd;
+  transition: background-color 1.5s ease;
+}
+
+tr.fade-highlight.fade-out td {
+  background-color: transparent;
+}
+
+@keyframes input-highlight {
+  from { background-color: #fff3cd; }
+  to { background-color: transparent; }
+}
+
+input.highlight {
+  animation: input-highlight 1s ease;
+}

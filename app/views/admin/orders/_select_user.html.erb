@@ -1,8 +1,6 @@
-<input type="hidden" id="user-select-list-count" value="<%=@user_counts %>">
-<table id="user-select-list" class="table table-hover"<% if @user_counts.zero? %> style="display:none"<% end %>>
+<table id="user-select-list" class="table table-hover" data-user-search-target="list"<% if @user_counts.zero? %> style="display:none"<% end %>>
   <colgroup>
     <col style="width:60px;" />
-    <col />
     <col />
     <col />
   </colgroup>
@@ -13,10 +11,10 @@
     <th><%=t(:phone) %></th>
   </tr>
   </thead>
-  <tbody>
+  <tbody data-user-search-target="body">
   <% unless @user_counts.zero? %>
     <% @users.each do |user| %>
-  <tr>
+  <tr role="button" data-action="click->user-search#pick" data-user-id="<%= user.id %>" data-user-name="<%= user.name %>" data-user-phone="<%= user.phone %>">
     <td><input type="radio" name="id" value="<%=user.id %>"></td>
     <td class="name"><%=user.name %></td>
     <td class="phone"><%=user.phone %></td>
@@ -24,10 +22,24 @@
     <% end %>
   <% else %>
   <tr>
-    <td><%=t(:no_data) %></td>
+    <td colspan="3" class="text-center"><%=t(:no_data) %></td>
   </tr>
   <% end %>
   </tbody>
 </table>
-<div class="sl_pagination">
-</div>
+<template data-user-search-target="rowTemplate">
+  <tr role="button" data-action="click->user-search#pick">
+    <td><input type="radio" name="id"></td>
+    <td class="name"></td>
+    <td class="phone"></td>
+  </tr>
+</template>
+<template data-user-search-target="emptyTemplate">
+  <tr>
+    <td colspan="3" class="text-center"><%=t(:no_data) %></td>
+  </tr>
+</template>
+<nav class="d-flex justify-content-center gap-2" data-user-search-target="pagination" hidden>
+  <button type="button" class="btn btn-outline-secondary btn-sm" data-user-search-target="prev" data-action="user-search#prevPage">&laquo;</button>
+  <button type="button" class="btn btn-outline-secondary btn-sm" data-user-search-target="next" data-action="user-search#nextPage">&raquo;</button>
+</nav>

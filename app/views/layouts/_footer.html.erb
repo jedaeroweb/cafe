@@ -4,29 +4,29 @@
       <address class="col-12 col-lg-9 text-center text-md-start">
         <a href="https://www.jedaeroweb.co.kr" target="_blank"><%=t(:jedearoweb) %></a><br class="d-block d-md-none" />
         &nbsp;&nbsp; CopyLeft. 2020, jedaeroweb. All wrongs reserved.</address>
-      <div id="theme-selector" class="col-12 col-lg-3 dropdown d-flex justify-content-center">
+      <div id="theme-selector" class="col-12 col-lg-3 dropdown d-flex justify-content-center" data-controller="theme">
         <%= link_to '#', { class: 'dropdown-toggle d-flex align-items-center gap-2',
                            role: "button",
                            'data-bs-toggle': "dropdown",
                            'aria-expanded': "false" } do %>
           <span><%=t(:theme) %></span>
-          <span class="current-theme-icon"></span>
+          <span class="current-theme-icon" data-theme-target="icon"></span>
         <% end %>
         <ul class="dropdown-menu">
           <li>
-            <button class="dropdown-item d-flex align-items-center gap-2" data-bs-theme-value="light">
+            <button class="dropdown-item d-flex align-items-center gap-2" type="button" data-theme-target="option" data-action="theme#select" data-theme-value-param="light">
               <span class="icon">☀️</span>
               <%=t(:light) %>
             </button>
           </li>
           <li>
-            <button class="dropdown-item d-flex align-items-center gap-2" data-bs-theme-value="dark">
+            <button class="dropdown-item d-flex align-items-center gap-2" type="button" data-theme-target="option" data-action="theme#select" data-theme-value-param="dark">
               <span class="icon">🌙</span>
               <%=t(:dark) %>
             </button>
           </li>
           <li>
-            <button class="dropdown-item d-flex align-items-center gap-2" data-bs-theme-value="auto">
+            <button class="dropdown-item d-flex align-items-center gap-2" type="button" data-theme-target="option" data-action="theme#select" data-theme-value-param="auto">
               <span class="icon">🌓</span>
               <%=t(:auto) %>
             </button>

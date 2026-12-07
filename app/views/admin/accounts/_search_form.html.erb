@@ -38,7 +38,7 @@
   end
 
 %>
-<%= form_with( method: "get", class: "card", id: "account_search_form") do %>
+<%= form_with( method: "get", class: "card", id: "account_search_form", data: { controller: "date-range" }) do %>
 <div class="card-body">
   <div class="col-12 form-group">
     <label for="s_product"><%=t(:product,scope:[:activerecord,:models]) %></label>
@@ -58,45 +58,45 @@
     <div class="form-row">
       <div class="col-6">
         <div class="input-group input-daterange">
-          <%=date_field_tag(:start_date,params[:start_date],{:class=>"form-control"}) %>
+          <%=date_field_tag(:start_date,params[:start_date],{:class=>"form-control", data: { date_range_target: "start" }}) %>
           <div class="input-group-addon">~</div>
-          <%=date_field_tag(:end_date,params[:end_date],{:class=>"form-control"}) %>
+          <%=date_field_tag(:end_date,params[:end_date],{:class=>"form-control", data: { date_range_target: "end" }}) %>
         </div>
       </div>
       <div class="col-6">
         <div class="form-check form-check-inline">
           <label class="form-check-label">
-            <%= radio_button_tag 'date_p', 0, date_p1,{:class=>"form-check-input" } %> <%=t(:today) %>
+            <%= radio_button_tag 'date_p', 0, date_p1,{:class=>"form-check-input", data: { action: "change->date-range#select" } } %> <%=t(:today) %>
           </label>
         </div>
         <div class="form-check form-check-inline">
           <label class="form-check-label">
-            <%= radio_button_tag 'date_p', 7, date_p2,{:class=>"form-check-input" } %> <%=t(:week) %>
+            <%= radio_button_tag 'date_p', 7, date_p2,{:class=>"form-check-input", data: { action: "change->date-range#select" } } %> <%=t(:week) %>
           </label>
         </div>
         <div class="form-check form-check-inline">
           <label class="form-check-label">
-            <%= radio_button_tag 'date_p', 30, date_p3,{:class=>"form-check-input" } %> <%=t(:one, scope:[:datetime,:distance_in_words,:x_months]) %>
+            <%= radio_button_tag 'date_p', 30, date_p3,{:class=>"form-check-input", data: { action: "change->date-range#select" } } %> <%=t(:one, scope:[:datetime,:distance_in_words,:x_months]) %>
           </label>
         </div>
         <div class="form-check form-check-inline">
           <label class="form-check-label">
-            <%= radio_button_tag 'date_p', 90, date_p4,{:class=>"form-check-input" } %> <%=t(:other,count: 3, scope:[:datetime,:distance_in_words,:x_months]) %>
+            <%= radio_button_tag 'date_p', 90, date_p4,{:class=>"form-check-input", data: { action: "change->date-range#select" } } %> <%=t(:other,count: 3, scope:[:datetime,:distance_in_words,:x_months]) %>
           </label>
         </div>
         <div class="form-check form-check-inline">
           <label class="form-check-label">
-            <%= radio_button_tag 'date_p', 180, date_p5,{:class=>"form-check-input" } %> <%=t(:other,count: 6, scope:[:datetime,:distance_in_words,:x_months]) %>
+            <%= radio_button_tag 'date_p', 180, date_p5,{:class=>"form-check-input", data: { action: "change->date-range#select" } } %> <%=t(:other,count: 6, scope:[:datetime,:distance_in_words,:x_months]) %>
           </label>
         </div>
         <div class="form-check form-check-inline">
           <label class="form-check-label">
-            <%= radio_button_tag 'date_p', 365, date_p6,{:class=>"form-check-input" } %> <%=t(:year) %>
+            <%= radio_button_tag 'date_p', 365, date_p6,{:class=>"form-check-input", data: { action: "change->date-range#select" } } %> <%=t(:year) %>
           </label>
         </div>
         <div class="form-check form-check-inline">
           <label class="form-check-label">
-            <%= radio_button_tag 'date_p', 'all', date_pa,{:class=>"form-check-input" } %> <%=t(:all_period) %>
+            <%= radio_button_tag 'date_p', 'all', date_pa,{:class=>"form-check-input", data: { action: "change->date-range#select" } } %> <%=t(:all_period) %>
           </label>
         </div>
       </div>

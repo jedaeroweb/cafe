@@ -1,0 +1,18 @@
+<template data-order-target="rowTemplate">
+  <tr class="order" data-order-target="row">
+    <td>
+      <input type="hidden" name="order[order_products_attributes][__ID__][product_id]" data-field="productIdInput">
+      <span data-field="title"></span>
+    </td>
+    <td class="price text-right"><span class="price_t" data-field="price"></span></td>
+    <td class="text-center quantity-l">
+      <button type="button" class="btn btn-success plus" data-action="order#plus">+</button>&nbsp;
+      <input type="hidden" name="order[order_products_attributes][__ID__][quantity]" data-field="quantityInput">
+      <span class="quantity" data-field="quantity"></span>&nbsp;
+      <button type="button" class="btn btn-warning minus" data-action="order#minus">-</button>
+    </td>
+    <td class="text-center">
+      <button type="button" class="btn btn-danger delete" data-action="order#remove"><%= t(:cancel) %></button>
+    </td>
+  </tr>
+</template>

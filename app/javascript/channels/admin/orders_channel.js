@@ -1,4 +1,4 @@
-import consumer from "../consumer"
+import consumer from "channels/consumer"
 
 consumer.subscriptions.create(
     { channel: "Admin::OrdersChannel" },
@@ -31,7 +31,7 @@ function prependOrderRow(order) {
     <td class="text-right d-none d-sm-table-cell">${order.created_at}</td>
     <td class="text-center">
         <a class="btn btn-secondary" href="/admin/orders/${order.id}/edit">${tEdit}</a>
-        <a data-confirm="${tConfirmDelete}" class="btn btn-danger" rel="nofollow" data-method="delete" href="/admin/orders/${order.id}">${tDelete}</a>
+        <a data-turbo-confirm="${tConfirmDelete}" data-turbo-method="delete" class="btn btn-danger" rel="nofollow" href="/admin/orders/${order.id}">${tDelete}</a>
     </td>
   `
 
