@@ -1,0 +1,563 @@
+// 주문(키오스크) 화면 공통 컴포넌트 — front.scss, admin.scss 에서 @use "order" 로 사용
+// Bootstrap CSS 변수만 사용하므로 라이트/다크 모드 모두 대응
+
+:root,
+[data-bs-theme="light"] {
+  --kiosk-surface: #fff;
+  --kiosk-surface-2: #f3eee8;
+  --kiosk-border: rgba(60, 40, 20, 0.12);
+  --kiosk-shadow: 0 1px 2px rgba(60, 40, 20, 0.04), 0 6px 20px rgba(60, 40, 20, 0.07);
+  --kiosk-radius: 1rem;
+}
+
+[data-bs-theme="dark"] {
+  --kiosk-surface: #2b3035;
+  --kiosk-surface-2: #373d43;
+  --kiosk-border: rgba(255, 255, 255, 0.09);
+  --kiosk-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+}
+
+// ---------------------------------------------------------------- 공통
+
+.kiosk-title {
+  margin: 0.25rem 0 0;
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-align: left;
+}
+
+// 단계 전환(상품 선택 ↔ 결제): Bootstrap 의 d-*-block 보다 우선해야 하므로 !important
+.layer-hidden { display: none !important; }
+
+.btn-kiosk {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 4rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  border-radius: 0.875rem;
+}
+
+// ---------------------------------------------------------------- 분류 탭
+
+.category-tabs {
+  flex-wrap: nowrap;
+  gap: 0.5rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 2px;
+
+  &::-webkit-scrollbar { display: none; }
+
+  .nav-link,
+  .nav-link:visited {
+    padding: 0.6rem 1.25rem;
+    border: 1px solid var(--kiosk-border);
+    border-radius: 999px;
+    background: var(--kiosk-surface);
+    color: var(--bs-body-color);
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background-color 0.15s, color 0.15s;
+
+    &:hover { background: var(--kiosk-surface-2); text-decoration: none; }
+
+    &.active,
+    &.active:visited {
+      border-color: transparent;
+      background: var(--bs-primary);
+      color: #fff;
+    }
+  }
+}
+
+// ---------------------------------------------------------------- 상품 카드
+
+.product-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--kiosk-border);
+  border-radius: var(--kiosk-radius);
+  background: var(--kiosk-surface);
+  box-shadow: var(--kiosk-shadow);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+
+  @media (hover: hover) {
+    &:hover { transform: translateY(-2px); }
+  }
+
+  .is-selected > & {
+    border-color: var(--bs-primary);
+    box-shadow: 0 0 0 3px rgba(var(--bs-primary-rgb), 0.18), var(--kiosk-shadow);
+  }
+}
+
+.product-card__info {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  color: #6c5a4a;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+  cursor: help;
+
+  .material-icons { font-size: 1.25rem; }
+}
+
+.product-card__body {
+  flex: 1;
+  padding: 0.75rem 0.75rem 0;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+
+  &:active { transform: scale(0.98); }
+  &:focus-visible { outline: 3px solid rgba(var(--bs-primary-rgb), 0.5); outline-offset: -3px; }
+}
+
+.product-card__image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1 / 1;
+  margin-bottom: 0.75rem;
+  overflow: hidden;
+  border-radius: calc(var(--kiosk-radius) - 0.25rem);
+  background: #fff;
+
+  img {
+    width: 100%;
+    height: 100%;
+    padding: 0.5rem;
+    object-fit: contain;
+  }
+
+  .material-icons { font-size: 4rem; color: #d6c8b8; }
+}
+
+.product-card__title {
+  margin: 0 0 0.25rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.product-card__price {
+  margin: 0;
+  color: var(--bs-primary-text-emphasis);
+  font-weight: 700;
+}
+
+.product-card__stepper {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem;
+
+  input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font-size: 1.25rem;
+    font-weight: 800;
+    text-align: center;
+    -moz-appearance: textfield;
+    appearance: textfield;
+
+    &::-webkit-inner-spin-button,
+    &::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+    &:focus { outline: none; }
+  }
+}
+
+.stepper-btn {
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--kiosk-border);
+  border-radius: 50%;
+  background: var(--kiosk-surface-2);
+  color: var(--bs-body-color);
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1;
+
+  &:active { transform: scale(0.92); }
+}
+
+.stepper-btn--plus {
+  border-color: transparent;
+  background: var(--bs-primary);
+  color: #fff;
+}
+
+// ---------------------------------------------------------------- 주문 내역(장바구니)
+
+@media (min-width: 992px) {
+  .cart-sticky {
+    position: sticky;
+    top: 5.5rem;
+  }
+}
+
+.cart-panel {
+  overflow: hidden;
+  border: 1px solid var(--kiosk-border);
+  border-radius: var(--kiosk-radius);
+  background: var(--kiosk-surface);
+  box-shadow: var(--kiosk-shadow);
+}
+
+.cart-panel__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--kiosk-border);
+}
+
+.cart-panel__title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.cart-panel__count {
+  min-width: 1.6rem;
+  padding: 0.1rem 0.55rem;
+  border-radius: 999px;
+  background: var(--bs-primary);
+  color: #fff;
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+.cart-panel__items {
+  max-height: 50vh;
+  overflow-y: auto;
+}
+
+.cart-table {
+  width: 100%;
+
+  td {
+    padding: 0.75rem 0.5rem;
+    border-bottom: 1px solid var(--kiosk-border);
+    vertical-align: middle;
+
+    &:first-child { padding-left: 1.25rem; }
+    &:last-child { padding-right: 1rem; }
+  }
+
+  tr:last-child td { border-bottom: 0; }
+}
+
+.cart-row__title { display: block; font-weight: 700; }
+.cart-row__price { display: block; color: var(--bs-secondary-color); font-size: 0.9rem; }
+.cart-row__qty { width: 1%; white-space: nowrap; }
+.cart-row__remove { width: 1%; }
+
+.cart-row.fade-highlight td {
+  background-color: rgba(var(--bs-primary-rgb), 0.14);
+  transition: background-color 1.2s ease;
+}
+
+.cart-row.fade-highlight.fade-out td { background-color: transparent; }
+
+.qty-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.2rem;
+  border-radius: 999px;
+  background: var(--kiosk-surface-2);
+
+  button {
+    width: 2rem;
+    height: 2rem;
+    border: 0;
+    border-radius: 50%;
+    background: var(--kiosk-surface);
+    color: var(--bs-body-color);
+    font-weight: 800;
+    line-height: 1;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+  }
+
+  .quantity { min-width: 1.5rem; font-weight: 800; text-align: center; }
+}
+
+.btn-remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--bs-secondary-color);
+
+  &:hover { background: rgba(var(--bs-danger-rgb), 0.1); color: var(--bs-danger); }
+  .material-icons { font-size: 1.15rem; }
+}
+
+.cart-empty td {
+  padding: 2.5rem 1rem !important;
+  color: var(--bs-secondary-color);
+  text-align: center;
+
+  .material-icons { font-size: 2.75rem; opacity: 0.45; }
+  p { margin: 0.5rem 0 0; }
+}
+
+.cart-panel__footer {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 1rem 1.25rem;
+  border-top: 1px dashed var(--kiosk-border);
+  font-weight: 700;
+
+  strong { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.02em; }
+}
+
+.cart-panel__action { padding: 0 1.25rem 1.25rem; }
+
+// ---------------------------------------------------------------- 모바일 하단 주문 바
+
+.order-bar {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1030;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 0 !important;
+  padding: 0.75rem 1rem calc(0.75rem + env(safe-area-inset-bottom)) !important;
+  border-top: 1px solid var(--kiosk-border);
+  background: var(--kiosk-surface);
+  box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.08);
+
+  .btn { flex: 1; }
+}
+
+.order-bar__summary {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+
+  strong { font-size: 1.25rem; font-weight: 800; }
+}
+
+.order-bar__count {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--bs-secondary-color);
+  font-size: 0.85rem;
+
+  .material-icons { font-size: 1rem; }
+}
+
+@media (max-width: 991.98px) {
+  .kiosk { padding-bottom: 6rem; }
+}
+
+// ---------------------------------------------------------------- 결제
+
+.payment-panel {
+  padding: 2rem;
+  border: 1px solid var(--kiosk-border);
+  border-radius: var(--kiosk-radius);
+  background: var(--kiosk-surface);
+  box-shadow: var(--kiosk-shadow);
+}
+
+.payment-methods {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 0.75rem;
+  margin: 1.5rem 0;
+}
+
+.payment-method {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 4.5rem;
+  padding: 0.5rem;
+  border: 2px solid var(--kiosk-border);
+  border-radius: 0.875rem;
+  background: var(--kiosk-surface);
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+
+.btn-check:checked + .payment-method,
+.btn-check:checked + .locale-tile {
+  border-color: var(--bs-primary);
+  background: rgba(var(--bs-primary-rgb), 0.08);
+  color: var(--bs-primary-text-emphasis);
+  box-shadow: 0 0 0 4px rgba(var(--bs-primary-rgb), 0.12);
+}
+
+.btn-check:focus-visible + .payment-method,
+.btn-check:focus-visible + .locale-tile {
+  outline: 3px solid rgba(var(--bs-primary-rgb), 0.5);
+  outline-offset: 2px;
+}
+
+.payment-total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-top: 1.5rem;
+  border-top: 1px dashed var(--kiosk-border);
+  font-size: 1.25rem;
+  font-weight: 700;
+
+  strong {
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+}
+
+.payment-panel--compact {
+  padding: 1.25rem;
+
+  .payment-methods { grid-template-columns: repeat(2, 1fr); gap: 0.5rem; margin: 1rem 0; }
+  .payment-method { min-height: 3rem; font-size: 1rem; }
+  .payment-total { padding-top: 1rem; font-size: 1rem; }
+  .payment-total strong { font-size: 1.75rem; }
+}
+
+.payment-actions {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 1rem;
+
+  .btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 4rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+    border-radius: 0.875rem;
+  }
+}
+
+// ---------------------------------------------------------------- 언어 선택
+
+.locale-tiles { margin-top: 1rem; }
+
+.locale-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 100%;
+  min-height: 9rem;
+  border: 2px solid var(--kiosk-border);
+  border-radius: var(--kiosk-radius);
+  background: var(--kiosk-surface);
+  box-shadow: var(--kiosk-shadow);
+  cursor: pointer;
+  transition: border-color 0.15s, background-color 0.15s, transform 0.15s;
+
+  &:active { transform: scale(0.98); }
+}
+
+.locale-tile__flag { font-size: 3rem; line-height: 1; }
+.locale-tile__name { font-size: 1.25rem; font-weight: 700; }
+
+// ---------------------------------------------------------------- 주문 완료
+
+@keyframes complete-pop {
+  0% { transform: scale(0.4); opacity: 0; }
+  70% { transform: scale(1.08); opacity: 1; }
+  100% { transform: scale(1); }
+}
+
+.complete-card {
+  margin-top: 2rem;
+  padding: 3rem 2rem 2rem;
+  border: 1px solid var(--kiosk-border);
+  border-radius: 1.25rem;
+  background: var(--kiosk-surface);
+  box-shadow: var(--kiosk-shadow);
+  text-align: center;
+}
+
+.complete-card__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 5rem;
+  height: 5rem;
+  margin: 0 auto 1.25rem;
+  border-radius: 50%;
+  background: var(--bs-success);
+  color: #fff;
+  animation: complete-pop 0.5s ease-out both;
+
+  .material-icons { font-size: 3rem; }
+}
+
+.complete-card__title { margin: 0; font-size: 1.75rem; font-weight: 800; text-align: center; }
+
+.complete-card__number {
+  margin: 0.25rem 0 0.75rem;
+  color: var(--bs-primary-text-emphasis);
+  font-size: 4rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.complete-card__message {
+  margin-bottom: 2rem;
+  color: var(--bs-secondary-color);
+  font-size: 1.1rem;
+
+  #timer_span { color: var(--bs-body-color); font-weight: 800; }
+}
+
+// ---------------------------------------------------------------- 기타
+
+.input-highlight,
+input.highlight { animation: input-highlight 1s ease; }
+
+@keyframes input-highlight {
+  from { background-color: rgba(var(--bs-warning-rgb), 0.35); }
+  to { background-color: transparent; }
+}

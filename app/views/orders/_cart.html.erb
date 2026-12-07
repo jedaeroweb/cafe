@@ -1,0 +1,55 @@
+<%# 주문 내역(장바구니) 패널 — 사용자 주문 화면과 관리자 주문 화면에서 함께 사용 %>
+<section class="cart-panel">
+  <div class="cart-panel__header">
+    <h2 class="cart-panel__title">
+      <i class="material-icons">shopping_basket</i>
+      <%= t(:order_list) %>
+      <span class="cart-panel__count" data-order-target="count">0</span>
+    </h2>
+    <button type="button" id="cancel_all" class="btn btn-sm btn-outline-danger" data-action="order#clear"><%= t(:cancel_all) %></button>
+  </div>
+  <div class="cart-panel__items">
+  <table class="cart-table">
+    <tbody data-order-target="cart">
+      <tr class="cart-empty" data-order-target="emptyRow">
+        <td colspan="3">
+          <i class="material-icons">add_shopping_cart</i>
+          <p class="no_data"><%= t(:no_exists_order) %></p>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="cart-panel__footer">
+    <span><%= t(:total) %></span>
+    <strong data-order-target="total">0</strong>
+  </div>
+  <% if local_assigns[:complete_button] %>
+    <div class="cart-panel__action d-none d-lg-block">
+      <%= button_tag t(:select_complete), type: 'button', id: 'select-complete', class: "btn btn-primary btn-lg w-100 disabled",
+                     data: { order_target: "completeButton", action: "order#complete" } %>
+    </div>
+  <% end %>
+</section>
+<template data-order-target="rowTemplate">
+  <tr class="order cart-row" data-order-target="row">
+    <td class="cart-row__name">
+      <input type="hidden" name="order[order_products_attributes][__ID__][product_id]" data-field="productIdInput">
+      <span class="cart-row__title" data-field="title"></span>
+      <span class="cart-row__price price_t" data-field="price"></span>
+    </td>
+    <td class="cart-row__qty">
+      <div class="qty-stepper">
+        <button type="button" class="minus" aria-label="-1" data-action="order#minus">&minus;</button>
+        <input type="hidden" name="order[order_products_attributes][__ID__][quantity]" data-field="quantityInput">
+        <span class="quantity" data-field="quantity"></span>
+        <button type="button" class="plus" aria-label="+1" data-action="order#plus">+</button>
+      </div>
+    </td>
+    <td class="cart-row__remove">
+      <button type="button" class="btn-remove delete" aria-label="<%= t(:cancel) %>" title="<%= t(:cancel) %>" data-action="order#remove">
+        <i class="material-icons">close</i>
+      </button>
+    </td>
+  </tr>
+</template>

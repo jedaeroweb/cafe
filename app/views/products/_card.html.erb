@@ -1,0 +1,25 @@
+<article class="col-6 col-md-4 col-xxl-3" data-order-target="product" data-product-id="<%= product.id %>" data-product-price="<%= product.price %>" data-product-title="<%= product.title %>">
+  <div class="product-card">
+    <button type="button" class="product-card__info" title="<%= product.title %>" aria-label="<%= product.title %> info"
+            data-action="order#showInfo" data-order-url-param="<%= product_path(product) %>">
+      <i class="material-icons">info_outline</i>
+    </button>
+    <div class="product-card__body" role="button" tabindex="0" data-action="click->order#increment keydown.enter->order#increment">
+      <div class="product-card__image">
+        <% if product.product_pictures_count.to_i > 0 && product.product_pictures[0] %>
+          <%= image_tag product.product_pictures[0].picture.medium_thumb.url, alt: product.title, loading: "lazy" %>
+        <% else %>
+          <i class="material-icons">local_cafe</i>
+        <% end %>
+      </div>
+      <h3 class="product-card__title"><%= product.title %></h3>
+      <p class="product-card__price"><%= number_to_currency product.price, locale: I18n.default_locale %></p>
+    </div>
+    <div class="product-card__stepper">
+      <button type="button" class="stepper-btn" aria-label="-1" data-action="order#decrement">&minus;</button>
+      <input type="number" value="0" min="0" inputmode="numeric" class="quantity" aria-label="<%= t(:quantity) %>"
+             data-order-target="quantity" data-action="change->order#changeQuantity">
+      <button type="button" class="stepper-btn stepper-btn--plus" aria-label="+1" data-action="order#increment">+</button>
+    </div>
+  </div>
+</article>
