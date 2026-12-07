@@ -42,28 +42,28 @@
 <div class="card-body">
   <div class="col-12 form-group">
     <label for="s_product"><%=t(:product,scope:[:activerecord,:models]) %></label>
-    <div class="form-row">
+    <div class="row">
       <% if @current_branch_setting.use_product_category %>
       <div class="col-12 col-lg-6">
-      <%= select_tag :product_category_id,options_from_collection_for_select(ProductCategory.where(:branch_id=>session[:branch_id],:enable=>true).all, 'id', 'title',nil),{:class=>"form-control",include_blank: t(:all)} %>
+      <%= select_tag :product_category_id,options_from_collection_for_select(ProductCategory.where(:branch_id=>session[:branch_id],:enable=>true).all, 'id', 'title',nil),{:class=>"form-select",include_blank: t(:all)} %>
       </div>
       <% end %>
       <div class="col-12 col-lg-6">
-      <%= select_tag :product_id,options_from_collection_for_select(Product.where(:branch_id=>session[:branch_id],:enable=>true).all, 'id', 'title',nil),{:class=>"form-control",include_blank: t(:all)} %>
+      <%= select_tag :product_id,options_from_collection_for_select(Product.where(:branch_id=>session[:branch_id],:enable=>true).all, 'id', 'title',nil),{:class=>"form-select",include_blank: t(:all)} %>
       </div>
     </div>
   </div>
   <div id="default_period_form" class="col-12 form-group">
     <label for="start_date"><%=t(:transaction_date) %></label>
-    <div class="form-row">
-      <div class="col-6">
+    <div class="row">
+      <div class="col-12 col-lg-6">
         <div class="input-group input-daterange">
           <%=date_field_tag(:start_date,params[:start_date],{:class=>"form-control", data: { date_range_target: "start" }}) %>
           <span class="input-group-text">~</span>
           <%=date_field_tag(:end_date,params[:end_date],{:class=>"form-control", data: { date_range_target: "end" }}) %>
         </div>
       </div>
-      <div class="col-6">
+      <div class="col-12 col-lg-6">
         <div class="form-check form-check-inline">
           <label class="form-check-label">
             <%= radio_button_tag 'date_p', 0, date_p1,{:class=>"form-check-input", data: { action: "change->date-range#select" } } %> <%=t(:today) %>
@@ -104,7 +104,7 @@
     </div>
   </div>
   <div class="col-12 form-group">
-    <%= submit_tag(t(:search), :class => "btn btn-success") %>
+    <%= submit_tag(t(:search), :class => "btn btn-primary") %>
   </div>
 </div>
 <% end %>

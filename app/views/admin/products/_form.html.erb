@@ -4,7 +4,7 @@
       <% if @current_branch_setting.use_product_category %>
       <div class="form-group">
         <%= form.label :product_category_id %>
-        <%= form.select :product_category_id, options_from_collection_for_select(ProductCategory.where(:branch_id => session[:branch_id], :enable => true).order('order_no desc'), 'id', 'title', product.product_category_id), {}, { :class => "form-control" } %>
+        <%= form.select :product_category_id, options_from_collection_for_select(ProductCategory.where(:branch_id => session[:branch_id], :enable => true).order('order_no desc'), 'id', 'title', product.product_category_id), {}, { :class => "form-select" } %>
       </div>
       <% end %>
       <div class="form-group">
@@ -26,7 +26,7 @@
       <%= form.fields_for :product_picture do |pp| %>
         <div class="form-group">
           <%= pp.label :picture %>
-          <%= pp.file_field :picture, :class => "form-control-file" %>
+          <%= pp.file_field :picture, :class => "form-control" %>
         </div>
       <% end %>
     </div>

@@ -1,7 +1,7 @@
-<header class="row">
-  <div class="col-12">
+<header class="admin-topbar">
+  <div class="admin-topbar__nav">
     <% if params[:controller]=='admin/orders' %>
-    <%= render 'admin/orders/nav' %>
+      <%= render 'admin/orders/nav' %>
     <% end %>
     <% if ['admin/products','admin/product_categories'].include?(params[:controller]) %>
       <%= render 'admin/products/nav' %>
@@ -12,27 +12,24 @@
     <% if ['admin/admins','admin/branches'].include?(params[:controller]) %>
       <%= render 'admin/admins/nav' %>
     <% end %>
-    <ul id="top-menu">
-      <% if admin_signed_in? %>
-        <li id="admin-info">
-            <% if current_admin.admin_picture.present? %>
-              <%= image_tag(current_admin.admin_picture.picture.small_thumb.url, { :height => 50, :width => 50 }) %>
-            <% end %>
-            <%= current_admin.name %>
-        </li>
-        <li>
-          <%= link_to destroy_user_session_path, { id: "p_logout", data: { turbo_method: :delete } } do %>
-            <i class="material-icons" style="font-size:35px;vertical-align:middle">highlight_off</i><span><%= t(:logout) %></span>
-          <% end %>
-        </li>
-      <% else %>
-        <li>
-          <%= link_to new_user_session_path do %>
-            <i class="material-icons">login</i><span><%= t(:login) %></span>
-          <% end %>
-        </li>
+  </div>
+  <div id="top-menu" class="admin-topbar__user">
+    <% if admin_signed_in? %>
+      <span id="admin-info" class="admin-user">
+        <% if current_admin.admin_picture.present? %>
+          <%= image_tag(current_admin.admin_picture.picture.small_thumb.url, class: "admin-user__avatar", alt: "") %>
+        <% else %>
+          <span class="admin-user__avatar"><%= current_admin.name.to_s.first %></span>
+        <% end %>
+        <span class="admin-user__name d-none d-sm-inline"><%= current_admin.name %></span>
+      </span>
+      <%= link_to destroy_user_session_path, { id: "p_logout", class: "admin-topbar__icon", title: t(:logout), "aria-label": t(:logout), data: { turbo_method: :delete } } do %>
+        <i class="material-icons">logout</i>
       <% end %>
-    </ul>
+    <% else %>
+      <%= link_to new_user_session_path, class: "admin-topbar__icon", title: t(:login) do %>
+        <i class="material-icons">login</i>
+      <% end %>
+    <% end %>
   </div>
 </header>
-

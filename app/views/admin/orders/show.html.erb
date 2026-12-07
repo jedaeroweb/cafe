@@ -1,0 +1,75 @@
+<div class="col-12 col-xl-8">
+  <%= render :partial => 'layouts/notice', :locals => { :errors => nil, :notice => notice, :alert => alert } %>
+  <div class="page-head">
+    <div>
+      <h2 class="page-head__title"><%= t(:order, scope: [:activerecord, :models]) %> #<%= @order.id %></h2>
+      <p class="summary"><%= I18n.l @order.created_at, format: :long %></p>
+    </div>
+    <div class="d-flex gap-2">
+      <%= link_to admin_orders_path, class: "btn btn-outline-secondary" do %><i class="material-icons">list</i> <%= t(:link_list) %><% end %>
+      <% if can? :update, @order %>
+        <%= link_to t(:edit), edit_admin_order_path(@order), class: "btn btn-secondary" %>
+      <% end %>
+      <% if can? :delete, @order %>
+        <%= link_to t(:delete), admin_order_path(@order), class: "btn btn-danger", data: { turbo_method: :delete, turbo_confirm: t(:delete_confirm) } %>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="row g-3 mb-3">
+    <div class="col-6 col-md-3">
+      <div class="stat-card">
+        <span class="stat-card__label"><%= t(:user_id, scope: [:activerecord, :attributes, :order]) %></span>
+        <strong class="stat-card__value"><%= @order.user&.name || '-' %></strong>
+      </div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="stat-card">
+        <span class="stat-card__label"><%= t(:payment_method) %></span>
+        <strong class="stat-card__value"><%= @order.payments.map(&:title).join(', ').presence || '-' %></strong>
+      </div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="stat-card">
+        <span class="stat-card__label"><%= t(:transaction_date, default: '거래일') %></span>
+        <strong class="stat-card__value"><%= I18n.l @order.transaction_date, format: :default %></strong>
+      </div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="stat-card stat-card--accent">
+        <span class="stat-card__label"><%= t(:total_payment, scope: [:activerecord, :attributes, :order]) %></span>
+        <strong class="stat-card__value"><%= number_to_currency @order.payment %></strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="table-card">
+    <table class="table">
+      <thead class="thead-default">
+      <tr>
+        <th><%= t(:product) %></th>
+        <th class="text-end"><%= t(:price) %></th>
+        <th class="text-end"><%= t(:quantity) %></th>
+        <th class="text-end"><%= t(:total) %></th>
+      </tr>
+      </thead>
+      <tbody>
+      <% @order.order_products.includes(:product).each do |op| %>
+        <% unit_price = op.price.to_i.positive? ? op.price : op.product&.price.to_i %>
+        <tr>
+          <td><%= op.product&.title %></td>
+          <td class="text-end"><%= number_to_currency unit_price %></td>
+          <td class="text-end"><%= op.quantity %></td>
+          <td class="text-end"><%= number_to_currency unit_price.to_i * op.quantity.to_i %></td>
+        </tr>
+      <% end %>
+      </tbody>
+      <tfoot>
+      <tr>
+        <th colspan="3" class="text-end"><%= t(:total) %></th>
+        <th class="text-end"><%= number_to_currency @order.payment %></th>
+      </tr>
+      </tfoot>
+    </table>
+  </div>
+</div>

@@ -11,21 +11,17 @@
   <%= csrf_meta_tags %>
   <%= csp_meta_tag %>
 </head>
-<body>
-<div class="container-fluid">
-  <div class="row">
-    <%= render :partial => 'layouts/admin/aside' %>
-    <div class="col-12 col-md-10 col-xxl-11">
-      <%= render :partial => 'layouts/admin/header' %>
-      <div id="mom">
-        <div id="main">
-          <div class="sub-main p-3 p-lg-4 p-xl-5">
-            <%= yield %>
-          </div>
-        </div>
+<body class="admin-body">
+<div class="admin-shell">
+  <%= render :partial => 'layouts/admin/aside' %>
+  <div class="admin-main">
+    <%= render :partial => 'layouts/admin/header' %>
+    <main id="main" class="admin-content">
+      <div class="row">
+        <%= yield %>
       </div>
-      <%= render :partial => 'layouts/admin/footer' %>
-    </div>
+    </main>
+    <%= render :partial => 'layouts/admin/footer' %>
   </div>
 </div>
 <div class="modal fade" id="myModal" tabindex="-1" role="dialog"></div>

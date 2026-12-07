@@ -14,7 +14,7 @@
               end
             end
           %>
-          <%= up.select :user_id, options_from_collection_for_select(User.select('users.*').includes(:user_anon).where(:branch_id => session[:branch_id], :enable => true, :'user_anons.id' => nil).all, 'id', 'name',selected_user_id), {}, { :class => "form-control" } %>
+          <%= up.select :user_id, options_from_collection_for_select(User.select('users.*').includes(:user_anon).where(:branch_id => session[:branch_id], :enable => true, :'user_anons.id' => nil).all, 'id', 'name',selected_user_id), {}, { :class => "form-select" } %>
         </div>
       <% end %>
       <div class="form-group">

@@ -2,13 +2,19 @@
   <div class="row">
     <%= render :partial => 'layouts/notice', :locals => { :errors => nil, :notice => notice, :alert => alert } %>
   </div>
-  <h2 class="float-left"><%= t(:branch_list) %></h2>
-  <div class="float-right">
-    <p class="summary">
+  <div class="page-head">
+    <div>
+      <h2 class="page-head__title"><%= t(:branch_list) %></h2>
+      <p class="summary">
       <span id="list_count" style="display:none"><%= @branch_count %></span>
       <%= raw t(:there_are_n_branches, count: @branch_count) %>
     </p>
+    </div>
+    <% if can? :create, Branch %>
+      <%= link_to new_admin_branch_path, class: "btn btn-primary page-head__action" do %><i class="material-icons">add</i> <%= t(:add) %><% end %>
+    <% end %>
   </div>
+  <div class="table-card">
   <table class="table table-hover">
     <colgroup>
       <col style="width:150px">
@@ -26,7 +32,7 @@
       <th><%= t(:title, scope: [:activerecord, :attributes, :branch]) %></th>
       <th class="text-center"><%= t(:user_type_id, scope: [:activerecord, :attributes, :branch_setting_user_type]) %></th>
       <th class="text-center"><%= t(:payment_method) %></th>
-      <th class="text-right"><%= t(:picture, scope: [:activerecord, :attributes, :branch_picture]) %></th>
+      <th class="text-end"><%= t(:picture, scope: [:activerecord, :attributes, :branch_picture]) %></th>
       <th class="text-center"><%= t(:manage) %></th>
     </tr>
     </thead>
@@ -48,7 +54,7 @@
               <%= payment.title %>
             <% end %>
           </td>
-          <td class="text-right">
+          <td class="text-end">
             <% if branch.branch_picture.present? %>
               <%= image_tag branch.branch_picture.picture.small_thumb.url %>
             <% else %>
@@ -74,8 +80,6 @@
     <% end %>
     </tbody>
   </table>
+  </div>
   <%= paginate @branches %>
-  <% if can? :create, Branch %>
-    <%= link_to t(:add), new_admin_branch_path, :class => "btn btn-primary" %>
-  <% end %>
 </article>

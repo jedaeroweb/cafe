@@ -1,11 +1,17 @@
 <article class="col-12">
-  <h2 class="float-left"><%= t(:group_list) %></h2>
-  <div class="float-right">
-    <p class="summary">
+  <div class="page-head">
+    <div>
+      <h2 class="page-head__title"><%= t(:group_list) %></h2>
+      <p class="summary">
       <span id="list_count" style="display:none"><%= @group_count %></span>
       <%= raw t(:there_are_n_groups, count: @group_count) %>
     </p>
+    </div>
+    <% if can? :create, Group %>
+      <%= link_to new_admin_group_path, class: "btn btn-primary page-head__action" do %><i class="material-icons">add</i> <%= t(:add) %><% end %>
+    <% end %>
   </div>
+  <div class="table-card">
   <table class="table table-bordered table-hover">
     <colgroup>
       <col>
@@ -53,8 +59,6 @@
     <% end %>
     </tbody>
   </table>
+  </div>
   <%= paginate @groups %>
-  <% if can? :create, Group %>
-    <%= link_to t(:add), new_admin_group_path, :class => "btn btn-primary" %>
-  <% end %>
 </article>

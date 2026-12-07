@@ -1,37 +1,35 @@
-<aside id="main-menu" class="col-12 col-md-2 col-xxl-1">
-  <h1><%= link_to @current_branch.title, admin_orders_path %></h1>
-  <nav>
+<%
+  menus = [
+    { path: admin_orders_path, icon: 'point_of_sale', label: t(:order, scope: [:activerecord, :models]), controllers: %w[admin/orders] },
+    { path: admin_products_path, icon: 'local_cafe', label: t(:product, scope: [:activerecord, :models]), controllers: %w[admin/products admin/product_categories] },
+  ]
+  unless @current_branch_setting.user_type.id == 2
+    menus << { path: admin_users_path, icon: 'group', label: t(:user, scope: [:activerecord, :models]), controllers: %w[admin/users admin/groups admin/points] }
+  end
+  menus << { path: admin_admins_path, icon: 'settings', label: t(:setting), controllers: %w[admin/admins admin/branches] }
+%>
+<aside id="main-menu" class="admin-sidebar">
+  <div class="admin-sidebar__brand">
+    <%= link_to admin_orders_path do %>
+      <span class="admin-sidebar__logo"><i class="material-icons">local_cafe</i></span>
+      <span class="admin-sidebar__name"><%= @current_branch&.title %></span>
+    <% end %>
+  </div>
+  <nav class="admin-sidebar__nav">
     <ul class="nav">
-      <li class="nav-item
-            <% if params[:controller] == 'admin/orders'  %> active
-            <% end %>">
-        <%= link_to admin_orders_path, :class => "nav-link" do %>
-          <i class="material-icons">payment</i><span><%= t(:order, scope: [:activerecord, :models]) %></span>
-        <% end %>
-      </li>
-      <li class="nav-item
-            <% if ['admin/products','admin/product_categories'].include?(params[:controller]) %> active
-            <% end %>">
-        <%= link_to admin_products_path, :class => "nav-link" do %>
-          <i class="material-icons">local_cafe</i><span><%= t(:product, scope: [:activerecord, :models]) %></span>
-        <% end %>
-      </li>
-      <% unless @current_branch_setting.user_type.id==2 %>
-      <li class="nav-item
-            <% if ['admin/users','admin/groups','admin/points'].include?(params[:controller]) %> active
-            <% end %>">
-        <%= link_to admin_users_path, :class => "nav-link" do %>
-          <i class="material-icons">person</i><span><%= t(:user, scope: [:activerecord, :models]) %></span>
-        <% end %>
-      </li>
+      <% menus.each do |menu| %>
+        <% active = menu[:controllers].include?(params[:controller]) %>
+        <li class="nav-item<%= ' active' if active %>">
+          <%= link_to menu[:path], class: "nav-link#{' active' if active}", "aria-current": (active ? "page" : nil) do %>
+            <i class="material-icons"><%= menu[:icon] %></i><span><%= menu[:label] %></span>
+          <% end %>
+        </li>
       <% end %>
-      <li class="nav-item
-            <% if ['admin/admins','admin/branches'].include?(params[:controller]) %> active
-            <% end %>">
-        <%= link_to admin_admins_path, :class => "nav-link" do %>
-          <i class="material-icons">settings</i><span><%= t(:setting) %></span>
-        <% end %>
-      </li>
     </ul>
   </nav>
+  <div class="admin-sidebar__footer d-none d-md-block">
+    <%= link_to root_path, target: "_blank", class: "nav-link" do %>
+      <i class="material-icons">storefront</i><span><%= t(:start_order) %></span>
+    <% end %>
+  </div>
 </aside>

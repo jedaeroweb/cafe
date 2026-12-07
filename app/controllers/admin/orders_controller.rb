@@ -179,6 +179,6 @@ class Admin::OrdersController < Admin::AdminController
 
   # Only allow a list of trusted parameters through.
   def order_params
-    params.require(:order).permit(:user_id, :transaction_date, :price, :discount, :payment, order_products_attributes: [:product_id, :price, :quantity]).merge(branch_id: session[:branch_id])
+    params.require(:order).permit(:user_id, :transaction_date, :price, :discount, :payment, order_products_attributes: [:id, :product_id, :price, :quantity]).merge(branch_id: session[:branch_id])
   end
 end

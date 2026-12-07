@@ -16,9 +16,9 @@
       c_class += ' active'
     end
   %>
-  <div class="col-12">
+  <div>
     <nav class="sub-nav">
-      <ul class="nav nav-pills">
+      <ul class="nav nav-pills category-tabs">
         <li class="nav-item"><%= link_to t(:user, scope: [:activerecord, :models]), admin_users_path, { :class => a_class } %></li>
         <li class="nav-item"><%= link_to t(:point, scope: [:activerecord, :models]), admin_points_path, { :class => b_class } %></li>
         <% if @current_branch_setting.use_group %>

@@ -1,11 +1,17 @@
 <article id="product_categories" class="col-12">
-  <h2 class="float-left "><%= t(:product_category_list) %></h2>
-  <div class="float-right">
-    <p class="summary">
+  <div class="page-head">
+    <div>
+      <h2 class="page-head__title"><%= t(:product_category_list) %></h2>
+      <p class="summary">
       <span id="list_count" style="display:none"><%= @product_category_count %></span>
       <%= raw t(:there_are_n_product_categories, count: @product_category_count) %>
     </p>
+    </div>
+    <% if can? :create, ProductCategory %>
+      <%= link_to new_admin_product_category_path, class: "btn btn-primary page-head__action" do %><i class="material-icons">add</i> <%= t(:add) %><% end %>
+    <% end %>
   </div>
+  <div class="table-card">
   <table id="prepare_list" class="table table-striped table-hover">
     <colgroup>
       <col style="width:120px">
@@ -22,8 +28,8 @@
       <th class="text-center"><%= t(:enable, scope: [:activerecord, :attributes, :product_category]) %></th>
       <th><%= t(:title, scope: [:activerecord, :attributes, :product_category]) %></th>
       <th><%= t(:order_no, scope: [:activerecord, :attributes, :product_category]) %></th>
-      <th class="text-right"><%= t(:products_count, scope: [:activerecord, :attributes, :product_category]) %></th>
-      <th class="text-right"><%= t(:updated_at, scope: [:activerecord, :attributes, :product_category]) %></th>
+      <th class="text-end"><%= t(:products_count, scope: [:activerecord, :attributes, :product_category]) %></th>
+      <th class="text-end"><%= t(:updated_at, scope: [:activerecord, :attributes, :product_category]) %></th>
       <% if can?(:update, ProductCategory) || can?(:delete, ProductCategory) %>
         <th class="text-center"><%= t(:manage) %></th>
       <% end %>
@@ -34,11 +40,11 @@
       <% @product_categories.each_with_index do |product_category, index| %>
         <tr>
           <td>
-            <div class="custom-control custom-switch">
-              <input type="checkbox" class="custom-control-input" id="product_category_display<%= index %>" value="<%= product_category.id %>"
+            <div class="form-check form-switch">
+              <input type="checkbox" class="form-check-input" id="product_category_display<%= index %>" value="<%= product_category.id %>"
                      <% if product_category.enable %> checked
               <% end %>>
-              <label class="custom-control-label" for="product_category_display<%= index %>">
+              <label class="form-check-label" for="product_category_display<%= index %>">
                 <% if product_category.enable %> <%= t(:display) %>
                 <% else %><%= t(:hidden) %>
                 <% end %> </label>
@@ -46,16 +52,16 @@
           </td>
           <td><%= link_to product_category.title, admin_product_category_path(product_category) %></td>
           <td><%= product_category.order_no %></td>
-          <td class="text-right">
+          <td class="text-end">
             <% if product_category.products_count.zero? %>
               <%= t(:none) %>
             <% else %>
               <%= link_to product_category.products_count.to_s + '개', admin_products_path(:product_category_id => product_category) %>
             <% end %>
           </td>
-          <td class="text-right"><%= I18n.l product_category.created_at.to_date, :format => :long %></td>
+          <td class="text-end"><%= I18n.l product_category.created_at.to_date, :format => :long %></td>
           <% if can?(:update, product_category) or can?(:delete, product_category) %>
-            <td class="text-right">
+            <td class="text-end">
               <% if can? :update, product_category %>
                 <%= link_to edit_admin_product_category_path(product_category), :class => "btn btn-secondary" do %>
                   <%= t(:edit) %>
@@ -77,8 +83,6 @@
     <% end %>
     </tbody>
   </table>
+  </div>
   <%= paginate @product_categories %>
-  <% if can? :create, ProductCategory %>
-  <%= link_to t(:add), new_admin_product_category_path, :class => "btn btn-primary" %>
-  <% end  %>
 </article>
