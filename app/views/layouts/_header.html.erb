@@ -1,23 +1,22 @@
-<header>
-  <div class="container-fluid">
-    <h1><%=link_to @title,root_path %></h1>
-    <div id="top-menu">
+<header class="site-header">
+  <div class="container site-header__inner">
+    <div class="site-header__side">
       <% unless current_page?(root_path) %>
-        <div id="mobile-back">
-          <%=link_to 'javascript:history.go(-1);' do %>
-            <span class="material-icons" class="d-block d-lg-none">keyboard_arrow_left</span>
-          <% end %>
-        </div>
+        <%= link_to 'javascript:history.go(-1);', id: "mobile-back", class: "site-header__back", "aria-label": "back" do %>
+          <span class="material-icons">arrow_back</span>
+        <% end %>
       <% end %>
-
+    </div>
+    <h1 class="site-header__title"><%= link_to @title, root_path %></h1>
+    <div class="site-header__side site-header__side--end">
       <div id="language-selector" class="dropdown d-flex align-items-center" data-controller="language">
         <%= link_to '#', { class: 'dropdown-toggle d-flex align-items-center gap-2',
                            role: "button",
                            'data-bs-toggle': "dropdown",
                            'aria-expanded': "false" } do %>
-          <span><%=t(:language) %></span>
+          <span class="visually-hidden"><%=t(:language) %></span>
           <span class="material-icons globe-icon">language</span>
-          <span class="lang-text">
+          <span class="lang-text d-none d-sm-inline">
             <% case I18n.locale.to_s %>
             <% when 'ko' %>
               🇰🇷 한국어

@@ -1,6 +1,7 @@
 //= link front.css
 //= link admin.css
 
+//= link rails-ujs.js
 //= link_tree ../images
 //= link_tree ../builds
 //= link_tree ../../javascript .js

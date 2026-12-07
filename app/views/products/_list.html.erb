@@ -1,34 +1,10 @@
 <div class="col-12 col-lg-8 list order-layer" data-order-target="orderLayer">
   <%= turbo_frame_tag "order-products" do %>
-  <div id="order-product-list" class="row">
-    <% unless @products.empty? %>
-      <% @products.each_with_index do |product,index| %>
-        <article class="col-12 col-sm-6 col-xxl-3" data-order-target="product" data-product-id="<%= product.id %>" data-product-price="<%= product.price %>" data-product-title="<%= product.title %>">
-          <div class="card">
-            <h3 class="card-header text-center" role="button" data-action="click->order#increment"><span><%= product.title %></span><i title="정보보기" class="material-icons float-end" style="cursor:help" data-action="click->order#showInfo" data-order-url-param="<%= product_path(product) %>">info</i></h3>
-            <div class="card-body" role="button" data-action="click->order#increment">
-              <div class="text-center">
-                <div class="product-pictures">
-                <% unless product.product_pictures_count.zero? %>
-                  <%=image_tag product.product_pictures[0].picture.medium_thumb.url %>
-                <% end %>
-                </div>
-                <p><%= number_to_currency product.price,{locale: I18n.default_locale} %></p>
-              </div>
-            </div>
-            <div class="card-footer">
-              <div class="input-group input-group-lg">
-                <div class="input-group-prepend">
-                  <span class="input-group-text" style="padding:1rem"><%= t(:quantity) %></span>
-                </div>
-                <input type="number" value="0" min="0" class="form-control quantity" aria-label="<%= t(:quantity) %>" data-order-target="quantity" data-action="change->order#changeQuantity">
-              </div>
-            </div>
-          </div>
-        </article>
+    <div id="order-product-list" class="row g-3">
+      <% @products.each do |product| %>
+        <%= render 'products/card', product: product %>
       <% end %>
-    <% end %>
-  </div>
-  <%= paginate @products %>
+    </div>
+    <div class="mt-4"><%= paginate @products %></div>
   <% end %>
 </div>

@@ -64,6 +64,7 @@ ja:
   price : "価格"
   quantity : "数量"
   cancel_all : "全部キャンセル"
+  order_list : "ご注文内容"
   cancel : "キャンセル"
   cash : "현금"
   credit : "신용카드"

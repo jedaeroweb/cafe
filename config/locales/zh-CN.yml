@@ -63,6 +63,7 @@ zh-CN:
   price : "金额"
   quantity : "数量"
   cancel_all : "全部取消"
+  order_list : "订单明细"
   cancel : "取消"
   cash : "现金"
   credit : "信用卡"

@@ -48,6 +48,7 @@ en:
   price : "price"
   quantity : "quantity"
   cancel_all : "cancel all"
+  order_list : "Your order"
   cancel : "cancel"
   cash : "cash"
   credit : "credit"

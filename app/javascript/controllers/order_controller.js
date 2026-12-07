@@ -9,7 +9,7 @@ import { Modal } from "bootstrap"
 //             <template data-order-target="rowTemplate"> (data-field="title|price|quantity|productIdInput|quantityInput")
 export default class extends Controller {
   static targets = [
-    "product", "quantity", "cart", "row", "rowTemplate", "emptyRow", "total",
+    "product", "quantity", "cart", "row", "rowTemplate", "emptyRow", "total", "count",
     "completeButton", "orderLayer", "paymentLayer"
   ]
 
@@ -28,6 +28,7 @@ export default class extends Controller {
     const row = this.findRow(product.dataset.productId)
     const input = this.quantityInput(product)
     if (input) input.value = row ? row.dataset.quantity : 0
+    product.classList.toggle("is-selected", !!row)
   }
 
   // 상품 카드 클릭 → 1개 추가
@@ -35,6 +36,13 @@ export default class extends Controller {
     const product = event.currentTarget.closest("[data-product-id]")
     const row = this.findRow(product.dataset.productId)
     this.setQuantity(product, (row ? Number(row.dataset.quantity) : 0) + 1)
+  }
+
+  // 상품 카드 − 버튼 → 1개 빼기
+  decrement(event) {
+    const product = event.currentTarget.closest("[data-product-id]")
+    const row = this.findRow(product.dataset.productId)
+    if (row) this.setQuantity(product, Number(row.dataset.quantity) - 1)
   }
 
   // 상품 카드 수량 직접 입력
@@ -61,6 +69,7 @@ export default class extends Controller {
   clear() {
     this.rowTargets.forEach((row) => row.remove())
     this.quantityTargets.forEach((input) => (input.value = 0))
+    this.productTargets.forEach((product) => product.classList.remove("is-selected"))
     this.refresh()
   }
 
@@ -72,6 +81,7 @@ export default class extends Controller {
       return
     }
     this.toggleLayers(false)
+    window.scrollTo({ top: 0, behavior: "smooth" })
   }
 
   // 다시 선택
@@ -119,8 +129,11 @@ export default class extends Controller {
     }
 
     const product = this.productTargets.find((p) => p.dataset.productId === productId)
-    const input = product && this.quantityInput(product)
-    if (input) input.value = quantity
+    if (product) {
+      const input = this.quantityInput(product)
+      if (input) input.value = quantity
+      product.classList.toggle("is-selected", quantity > 0)
+    }
 
     this.refresh()
   }
@@ -154,18 +167,18 @@ export default class extends Controller {
   refresh() {
     const hasRows = this.rowTargets.length > 0
 
-    if (this.hasEmptyRowTarget) this.emptyRowTarget.hidden = hasRows
-    if (this.hasCompleteButtonTarget) this.completeButtonTarget.classList.toggle("disabled", !hasRows)
+    const total = this.rowTargets.reduce((sum, row) => sum + Number(row.dataset.amount || 0), 0)
+    const count = this.rowTargets.reduce((sum, row) => sum + Number(row.dataset.quantity || 0), 0)
 
-    if (this.hasTotalTarget) {
-      const total = this.rowTargets.reduce((sum, row) => sum + Number(row.dataset.amount || 0), 0)
-      this.totalTarget.textContent = this.currency(total)
-    }
+    this.emptyRowTargets.forEach((el) => (el.hidden = hasRows))
+    this.completeButtonTargets.forEach((el) => el.classList.toggle("disabled", !hasRows))
+    this.totalTargets.forEach((el) => (el.textContent = this.currency(total)))
+    this.countTargets.forEach((el) => (el.textContent = count))
   }
 
   toggleLayers(orderStep) {
-    this.orderLayerTargets.forEach((el) => (el.style.display = orderStep ? "" : "none"))
-    this.paymentLayerTargets.forEach((el) => (el.style.display = orderStep ? "none" : "block"))
+    this.orderLayerTargets.forEach((el) => el.classList.toggle("layer-hidden", !orderStep))
+    this.paymentLayerTargets.forEach((el) => el.classList.toggle("layer-hidden", orderStep))
   }
 
   findRow(productId) {

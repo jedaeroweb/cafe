@@ -59,7 +59,7 @@
       <div class="col-6">
         <div class="input-group input-daterange">
           <%=date_field_tag(:start_date,params[:start_date],{:class=>"form-control", data: { date_range_target: "start" }}) %>
-          <div class="input-group-addon">~</div>
+          <span class="input-group-text">~</span>
           <%=date_field_tag(:end_date,params[:end_date],{:class=>"form-control", data: { date_range_target: "end" }}) %>
         </div>
       </div>

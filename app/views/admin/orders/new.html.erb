@@ -1,13 +1,13 @@
 <div id="order-new" class="col-12" data-controller="order user-search">
   <%= render :partial => 'layouts/notice', :locals => { :errors => @order.errors, :notice => notice, :alert => alert } %>
-  <div class="row">
+  <div class="row g-4">
     <%= render 'admin/products/list' %>
     <aside class="col-12 col-lg-4 left-form">
-      <div class="row">
+      <div class="cart-sticky">
         <% unless @current_branch_setting.branch_setting_user_type.user_type_id==1 %>
           <%= render 'search_user_form' %>
-        <% end  %>
-          <%= render 'form', order: @order %>
+        <% end %>
+        <%= render 'form', order: @order %>
       </div>
     </aside>
   </div>
