@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>카페 주문</title>
+  <!-- 배경 -->
+  <rect width="64" height="64" rx="14" fill="#8b4f26"/>
+  <!-- 테이크아웃 컵 -->
+  <path d="M14 21h32l-3.4 32.3a4 4 0 0 1-4 3.7H21.4a4 4 0 0 1-4-3.7z" fill="#fff"/>
+  <path d="M14.95 30h30.1l-1.47 14H16.42z" fill="#e0a46e"/>
+  <!-- 뚜껑 -->
+  <path d="M19.5 7h21a3 3 0 0 1 2.9 2.2L45 15H15l1.6-5.8A3 3 0 0 1 19.5 7z" fill="#fff"/>
+  <rect x="10" y="14" width="40" height="8" rx="3" fill="#f3e3d0"/>
+  <!-- 주문 완료 체크 -->
+  <circle cx="46" cy="46" r="15" fill="#8b4f26"/>
+  <circle cx="46" cy="46" r="12" fill="#2e9e5b"/>
+  <path d="M40 46.5l4.3 4.3 8-8.6" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
