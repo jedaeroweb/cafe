@@ -4,22 +4,12 @@ class UserPictureUploader < CarrierWave::Uploader::Base
   #include CarrierWave::MiniMagick
 
   # Choose what kind of storage to use for this uploader:
-  if Rails.env.production?
-    storage :fog
-    # storage :file
-  else
-    #storage :fog
-    storage :file
-  end
+  storage :file
 
   # Override the directory where uploaded files will be stored.
   # This is a sensible default for uploaders that are meant to be mounted:
   def store_dir
-    if Rails.env.production?
-      return "#{model.class.to_s.underscore}/#{model.id}"
-    else
-      return "uploads/#{model.class.to_s.underscore}/#{model.id}"
-    end
+    "uploads/#{model.class.to_s.underscore}/#{model.id}"
   end
 
   # Provide a default URL as a default if there hasn't been a file uploaded:

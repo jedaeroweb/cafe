@@ -1,5 +1,8 @@
 if defined?(AssetSync)
   AssetSync.configure do |config|
+    # 에셋을 로컬 public/ 에서 서빙하므로 Azure 업로드를 하지 않음
+    config.enabled = false
+
     config.fog_provider = ENV['FOG_PROVIDER']
     config.azure_storage_account_name = ENV['AZURE_STORAGE_ACCOUNT_NAME']
     config.azure_storage_access_key = ENV['AZURE_STORAGE_ACCESS_KEY']
