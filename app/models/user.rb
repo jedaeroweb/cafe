@@ -9,7 +9,6 @@ class User < ApplicationRecord
   validates_uniqueness_of :email
   validates_length_of :email, within: 4..150, allow_blank: true
   validates_uniqueness_of :phone, allow_blank: true
-  validates :password, length: { within: 5..255}, allow_blank: true
   validates_confirmation_of :password, allow_blank: true
 
   belongs_to :branch

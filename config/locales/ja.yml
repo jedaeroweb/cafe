@@ -2,7 +2,25 @@ ja:
   service_name: "ちゃんとweb かんたん注文システム"
   hello: "Hello world"
 
-  title: '제대로웹 카페'
+  signup:
+    title: '会員登録'
+    lead: '%{service}に登録して、すぐにお店を始めましょう。'
+    login_info: 'ログイン情報'
+    user_info: '会員情報'
+    store_info: '店舗情報'
+    email_placeholder: 'name@example.com'
+    password_help: 'パスワードは%{count}文字以上で入力してください。'
+    optional: '任意'
+    store_help: '空欄の場合は既定の名前で作成されます。後で管理画面から変更できます。'
+    submit: '会員登録'
+    have_account: 'すでにアカウントをお持ちですか？'
+    error_header: '%{count}件の項目を確認してください。'
+    pending_reconfirmation: '%{email} の確認を待っています。'
+    default_company: 'マイストア'
+    default_branch: '本店'
+    default_admin_name: '%{company} 管理者'
+
+  title: 'ちゃんとweb カフェ'
   language: '言語'
   theme : '테마'
   korean: '한국어'
@@ -21,11 +39,11 @@ ja:
   use_method: '사용방법'
   use_method_description: '프로그램 사용에 관한 상세정보를 보고 싶으시면 여기를 클릭해주세요'
 
-  login_title: '로그인'
+  login_title: 'ログイン'
   search : "검색"
   submit : "제출"
-  choose_file: '파일선택'
-  browse: '찾기'
+  choose_file: 'ファイルを選択'
+  browse: '参照'
   setting: '설정'
 
   confirm : '確認'
@@ -84,12 +102,12 @@ ja:
   delete: "삭제"
   manage : '관리'
 
-  email  :  "이메일"
-  password : "비밀번호"
-  login_p_email : "이메일을 써주세요"
-  login_p_password : "비밀번호를 써주세요"
-  login : "로그인"
-  logout : "로그아웃"
+  email  :  "メールアドレス"
+  password : "パスワード"
+  login_p_email : "メールアドレスを入力してください"
+  login_p_password : "パスワードを入力してください"
+  login : "ログイン"
+  logout : "ログアウト"
   delete_user: '회원탈퇴'
 
   all : '전체'
@@ -132,7 +150,7 @@ ja:
   edit_admin:  '관리자수정'
   new_point: '포인트등록'
   edit_point:  '포인트수정'
-  new_user: '회원가입'
+  new_user: '会員登録'
   new_branch: '지점등록'
   new_group: '그룹등록'
   edit_group: '그룹수정'
@@ -151,50 +169,50 @@ ja:
 
   devise:
     confirmations:
-      confirmed: 가입을 축하드립니다. 지금부터 로그인 가능합니다.
-      send_instructions: 가입 승인 절차에 관한 안내 메일을 곧 받아 보실 수 있습니다.
-      send_paranoid_instructions: 메일주소가 이미 등록되어 있으면, 잠시 후에 계정을 등록 하는 방법이 담긴 메일을 받을 수 있습니다.
+      confirmed: メールアドレスが確認されました。ログインできます。
+      send_instructions: アカウントの確認方法を記載したメールをまもなくお送りします。
+      send_paranoid_instructions: メールアドレスが登録されている場合、アカウントの確認方法を記載したメールをまもなくお送りします。
     failure:
-      already_authenticated: 이미 로그인되어 있습니다.
-      inactive: 계정이 아직 활성화되지 않았습니다.
-      invalid: 아이디나 비밀번호가 맞지않습니다.
-      last_attempt:
-      locked: 계정이 잠겨있습니다.
-      not_found_in_database: 아이디나 비밀번호가 맞지않습니다.
-      timeout: 로그아웃 되었습니다. 계속 하려면 다시 로그인 해야 합니다.
-      unauthenticated: 먼저 로그인후 진행해주세요
-      unconfirmed: 계속하기 전에 계정확인(이메일)을 해야 합니다.
+      already_authenticated: すでにログインしています。
+      inactive: アカウントがまだ有効になっていません。
+      invalid: メールアドレスまたはパスワードが正しくありません。
+      last_attempt: アカウントがロックされるまで、あと1回試行できます。
+      locked: アカウントはロックされています。
+      not_found_in_database: メールアドレスまたはパスワードが正しくありません。
+      timeout: セッションが切れました。続けるには再度ログインしてください。
+      unauthenticated: ログインしてから続けてください。
+      unconfirmed: 続けるにはメールアドレスの確認が必要です。
     mailer:
       confirmation_instructions:
-        subject: 계정확인(이메일)하는 방법
+        subject: アカウント確認のご案内
       reset_password_instructions:
-        subject: 비밀번호 재설정하는 방법
+        subject: パスワード再設定のご案内
       unlock_instructions:
-        subject: 잠금해제하는 방법
+        subject: アカウントロック解除のご案内
     omniauth_callbacks:
-      failure: '%{reason}과 같은 이유로 %{kind}로부터 인증받지 못했습니다.'
-      success: '%{kind} 계정에서 인증되었습니다.'
+      failure: '%{kind} での認証に失敗しました。理由：%{reason}'
+      success: '%{kind} アカウントで認証しました。'
     passwords:
-      no_token: 페스워드 리셋 이메일을 거치지않고 이 페이지에 접근 할 수 없습니다. 페스워드 리셋 이메일에서 오셨다면, 주소가 온전한지 확인해 주세요.
-      send_instructions: 잠시 후에 비밀번호를 재설정할 수 있는 메일을 받을 수 있습니다.
-      send_paranoid_instructions: 정상적으로 등록된 이메일 주소인 경우, 몇 분 안에 비밀번호 복구 링크주소를 이메일로 받으시게 됩니다.
-      updated: 비밀번호를 변경했습니다. 로그인 되었습니다.
-      updated_not_active: 비밀번호가 성공적으로 변경되었습니다.
+      no_token: このページはパスワード再設定メールからのみアクセスできます。メールからアクセスした場合は、URLが正しいか確認してください。
+      send_instructions: パスワード再設定の方法を記載したメールをまもなくお送りします。
+      send_paranoid_instructions: メールアドレスが登録されている場合、パスワード再設定用のリンクをまもなくお送りします。
+      updated: パスワードを変更しました。ログインしました。
+      updated_not_active: パスワードを変更しました。
     registrations:
-      destroyed: 잘가세요! 계정이 성공적으로 제거 되었습니다. 다시 볼 수 있기를 바랍니다.
-      signed_up: 안녕하세요! 성공적으로 로그인되었습니다.
-      signed_up_but_inactive: 가입이 성공적으로 되었지만 아직 활성화 되지 않았기 때문에 로그인할 수는 없습니다.
-      signed_up_but_locked: 가입이 성공적으로 되었지만, 계정이 잠겨있어 로그인할 수는 없습니다.
-      signed_up_but_unconfirmed: 당신의 이메일로 인증링크가 포함된 메시지를 보냈습니다. 계정활성화를 위해 메일을 확인하세요.
-      update_needs_confirmation: '성공적으로 계정이 갱신되었습니다. 그러나 새 이메일 주소를 확인하여야 합니다. 변경된 메일을 확인하시고 확인 버튼을 눌러야 합니다. '
-      updated: 당신의 계정을 성공적으로 업데이트 하였습니다.
+      destroyed: アカウントを削除しました。またのご利用をお待ちしています。
+      signed_up: ようこそ！会員登録が完了しました。
+      signed_up_but_inactive: 会員登録は完了しましたが、アカウントがまだ有効になっていないためログインできません。
+      signed_up_but_locked: 会員登録は完了しましたが、アカウントがロックされているためログインできません。
+      signed_up_but_unconfirmed: 確認リンクを記載したメールを送信しました。メールを開いてアカウントを有効にしてください。
+      update_needs_confirmation: アカウント情報を更新しました。新しいメールアドレスに送信した確認メールのリンクを開いてください。
+      updated: アカウント情報を更新しました。
     sessions:
-      signed_in: 성공적으로 로그인이 되었습니다.
-      signed_out: 정상적으로 로그아웃 되었습니다.
+      signed_in: ログインしました。
+      signed_out: ログアウトしました。
     unlocks:
-      send_instructions: 잠시 후에 어떻게 계정을 해제(사용가능하게)할 수 있는지 설명된 이메일을 받을 수 있습니다.
-      send_paranoid_instructions: 계정을 가지고 계시면, 잠시 후에 어떻게 계정을 해제(사용가능하게)할 수 있는지 설명된 이메일을 받을 수 있습니다.
-      unlocked: 계정이 성공적으로 해제되었습니다. 이제, 로그인 할 수 있습니다.
+      send_instructions: アカウントのロック解除方法を記載したメールをまもなくお送りします。
+      send_paranoid_instructions: アカウントが存在する場合、ロック解除方法を記載したメールをまもなくお送りします。
+      unlocked: アカウントのロックを解除しました。ログインしてください。
 
   views :
     pagination :
@@ -300,41 +318,42 @@ ja:
       second: 초
       year: 년
   errors: &errors
-    format: ! '%{attribute} %{message}'
+    format: ! '%{attribute}%{message}'
     messages:
-      accepted: 을(를) 반드시 확인해야 합니다
-      blank: 에 내용을 입력해 주세요
-      confirmation: 은(는) 서로 일치해야 합니다
-      empty: 에 내용을 입력해 주세요
-      equal_to: 은(는) %{count}과 같아야 합니다
-      even: 에 짝수를 입력해 주세요
-      exclusion: 은(는) 이미 예약되어 있는 값입니다
-      greater_than: 은(는) %{count}보다 커야 합니다
-      greater_than_or_equal_to: 은(는) %{count}보다 크거야 같아야 합니다
-      inclusion: 은(는) 목록에 포함되어 있는 값이 아닙니다
-      invalid: 은(는) 올바르지 않은 값입니다
-      less_than: 은(는) %{count}보다 작아야 합니다
-      less_than_or_equal_to: 은(는) %{count}과 작거나 같아야 합니다
-      not_a_number: 에 숫자를 입력해 주세요
-      not_an_integer: 에 정수를 입력해 주세요
-      odd: 에 홀수를 입력해 주세요
-      record_invalid: 데이터 검증에 실패하였습니다. %{errors}
-      taken: 은(는) 이미 존재합니다.
-      too_long: 은(는) %{count}자를 넘을 수 없습니다
-      too_short: 은(는) 적어도 %{count}자를 넘어야 합니다
-      wrong_length: 은(는) %{count}자여야 합니다
+      accepted: を受諾してください
+      blank: を入力してください
+      confirmation: と一致しません
+      empty: を入力してください
+      equal_to: は%{count}にしてください
+      even: は偶数にしてください
+      exclusion: は予約されています
+      greater_than: は%{count}より大きい値にしてください
+      greater_than_or_equal_to: は%{count}以上の値にしてください
+      inclusion: は一覧にありません
+      invalid: は不正な値です
+      less_than: は%{count}より小さい値にしてください
+      less_than_or_equal_to: は%{count}以下の値にしてください
+      not_a_number: は数値で入力してください
+      not_an_integer: は整数で入力してください
+      odd: は奇数にしてください
+      record_invalid: ! 'バリデーションに失敗しました: %{errors}'
+      required: を入力してください
+      taken: はすでに存在します
+      too_long: は%{count}文字以内で入力してください
+      too_short: は%{count}文字以上で入力してください
+      wrong_length: は%{count}文字で入力してください
     template:
-      body: ! '다음 항목에 문제가 발견되었습니다:'
+      body: 次の項目を確認してください。
       header:
-        one: 한 개의 오류가 발생해 %{model}를 저장 할 수 없습니다
-        other: ! '%{count}개의 오류가 발생해 %{model}를 저장 할 수 없습니다'
+        one: ! '%{model}にエラーが発生したため保存できませんでした'
+        other: ! '%{model}に%{count}個のエラーが発生したため保存できませんでした'
   helpers:
     select:
-      prompt: 선택해주세요
+      prompt: 選択してください
     submit:
-      create: 등록
-      submit: 제출
-      update: 수정
+      create: 登録
+      submit: 送信
+      update: 更新
   number:
     currency:
       format:
@@ -399,19 +418,19 @@ ja:
       <<: *errors
   activerecord:
     models:
-      company : '회사(단체)'
+      company : '会社(団体)'
       branch : '지점'
       product_category: '상품분류'
       product: '상품'
       order: '주문'
       group: '그룹'
-      user: '회원'
+      user: '会員'
       account: '정산'
       point : '포인트'
       admin : '관리자'
     attributes :
       company :
-        title : '회사(단체)명'
+        title : '会社(団体)名'
       branch :
         title : '지점명'
         admins_count: '관리자수'
@@ -488,14 +507,18 @@ ja:
         updated_at: '수정일시'
         created_at: '생성일시'
       user:
-        name : '이름'
-        phone : '전화번호'
-        email : 'E-mail'
-        birthday : '생일'
-        address : '주소'
+        name : '名前'
+        phone : '電話番号'
+        email : 'メールアドレス'
+        password : 'パスワード'
+        password_confirmation : 'パスワード(確認)'
+        birthday : '誕生日'
+        address : '住所'
         enable : '표시'
         updated_at : '수정일시'
         created_at : '생성일시'
+      user_picture:
+        picture: 'プロフィール写真'
       user_point:
         user_id: '회원'
         point: '포인트'

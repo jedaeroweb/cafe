@@ -2,6 +2,24 @@ ko:
   service_name: "제대로웹 간단주문 시스템"
   hello: "Hello world"
 
+  signup:
+    title: '회원가입'
+    lead: '%{service}에 가입하고 내 가게를 바로 시작하세요.'
+    login_info: '로그인 정보'
+    user_info: '회원 정보'
+    store_info: '가게 정보'
+    email_placeholder: 'name@example.com'
+    password_help: '비밀번호는 %{count}자 이상 입력해 주세요.'
+    optional: '선택'
+    store_help: '비워 두면 기본 이름으로 만들어지며, 나중에 관리자 화면에서 바꿀 수 있습니다.'
+    submit: '회원가입'
+    have_account: '이미 계정이 있으신가요?'
+    error_header: '%{count}개 항목을 확인해 주세요.'
+    pending_reconfirmation: '%{email} 주소의 인증을 기다리고 있습니다.'
+    default_company: '내 가게'
+    default_branch: '본점'
+    default_admin_name: '%{company} 관리자'
+
   title: '제대로웹 카페'
 
   language: '언어'
@@ -326,6 +344,7 @@ ko:
       not_an_integer: 에 정수를 입력해 주세요
       odd: 에 홀수를 입력해 주세요
       record_invalid: 데이터 검증에 실패하였습니다. %{errors}
+      required: 을(를) 입력해 주세요
       taken: 은(는) 이미 존재합니다.
       too_long: 은(는) %{count}자를 넘을 수 없습니다
       too_short: 은(는) 적어도 %{count}자를 넘어야 합니다
@@ -497,12 +516,16 @@ ko:
       user:
         name : '이름'
         phone : '전화번호'
-        email : 'E-mail'
+        email : '이메일'
+        password : '비밀번호'
+        password_confirmation : '비밀번호 확인'
         birthday : '생일'
         address : '주소'
         enable : '표시'
         updated_at : '수정일시'
         created_at : '생성일시'
+      user_picture:
+        picture: '프로필 사진'
       user_point:
         user_id: '회원'
         point: '포인트'

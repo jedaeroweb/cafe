@@ -1,6 +1,28 @@
 en:
   service_name: "JW Simple Order System"
   hello: "Hello world"
+  title: 'JW Cafe'
+  login_title: 'Login'
+
+  signup:
+    title: 'Sign up'
+    lead: 'Join %{service} and open your store right away.'
+    login_info: 'Login details'
+    user_info: 'Your profile'
+    store_info: 'Store details'
+    email_placeholder: 'name@example.com'
+    password_help: 'Use at least %{count} characters.'
+    optional: 'optional'
+    store_help: 'Leave blank to use a default name. You can change it later in the admin page.'
+    submit: 'Sign up'
+    have_account: 'Already have an account?'
+    error_header:
+      one: 'Please check the following item:'
+      other: 'Please check the following %{count} items:'
+    pending_reconfirmation: 'Waiting for confirmation of %{email}.'
+    default_company: 'My Store'
+    default_branch: 'Main Store'
+    default_admin_name: '%{company} Admin'
 
   language: 'language'
   korean: '한국어'
@@ -14,8 +36,8 @@ en:
 
   search : "search"
   submit : "submit"
-  choose_file: '파일선택'
-  browse: '찾기'
+  choose_file: 'Choose file'
+  browse: 'Browse'
 
   search_order : "search order"
   search_user : "search user"
@@ -73,7 +95,7 @@ en:
   password : "password"
   login_p_email : "insert email, please"
   login_p_password : "insert password, please"
-  login : "login"
+  login : "Log in"
   logout : "logout"
   remember_me : "remember me"
   new_user: 'New user'
@@ -433,7 +455,7 @@ en:
       branch : 'branch'
     attributes :
       company :
-        title : 'company'
+        title : 'Company name'
       branch :
         title : 'branch'
       admin :
@@ -495,14 +517,18 @@ en:
         updated_at : 'updated at'
         created_at : 'created at'
       user :
-        name : 'name'
-        phone : 'phone'
+        name : 'Name'
+        phone : 'Phone'
         email : 'E-mail'
-        birthday : 'birthday'
-        address : 'address'
+        password : 'Password'
+        password_confirmation : 'Password confirmation'
+        birthday : 'Birthday'
+        address : 'Address'
         display : 'display'
         updated_at : 'updated at'
         created_at : 'created at'
+      user_picture :
+        picture : 'Profile photo'
     errors:
       models :
         user :

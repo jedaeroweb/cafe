@@ -1,6 +1,26 @@
 zh-CN:
   service_name: "正确网 简单订货系统"
   hello: "Hello world"
+  title: '正确网 咖啡'
+  login_title: '登录'
+
+  signup:
+    title: '注册会员'
+    lead: '注册%{service}，立即开设您的店铺。'
+    login_info: '登录信息'
+    user_info: '会员信息'
+    store_info: '店铺信息'
+    email_placeholder: 'name@example.com'
+    password_help: '密码至少需要 %{count} 个字符。'
+    optional: '可选'
+    store_help: '留空将使用默认名称，之后可在管理页面修改。'
+    submit: '注册'
+    have_account: '已有账号？'
+    error_header: '请检查以下 %{count} 项内容。'
+    pending_reconfirmation: '正在等待 %{email} 的确认。'
+    default_company: '我的店铺'
+    default_branch: '总店'
+    default_admin_name: '%{company} 管理员'
 
   language: '语言'
   korean: '한국어'
@@ -9,8 +29,8 @@ zh-CN:
 
   search : "搜索"
   submit : "储存"
-  choose_file: '파일선택'
-  browse: '搜索'
+  choose_file: '选择文件'
+  browse: '浏览'
 
   search_order : "주문내역"
   search_user : "사용자검색"
@@ -86,7 +106,7 @@ zh-CN:
   password : "密码"
   login_p_email : "请输入电子邮件"
   login_p_password : "请输入密码"
-  login : '登彔'
+  login : '登录'
   logout : '退出'
   remember_me : "记住电子邮件"
   new_user: '注册会员'
@@ -341,6 +361,7 @@ zh-CN:
       not_an_integer: 必须是整数
       odd: 必须为单数
       record_invalid: ! '验证失败: %{errors}'
+      required: 必须存在
       taken: 已经被使用
       too_long: 过长（最长为 %{count} 个字符）
       too_short: 过短（最短为 %{count} 个字符）
@@ -500,11 +521,15 @@ zh-CN:
         name : '用户名'
         phone : '电话号码'
         email : '电子邮件'
+        password : '密码'
+        password_confirmation : '确认密码'
         birthday : '生日'
         address : '地址'
         display : '显示'
         updated_at : '修改日期'
         created_at : '注册日期'
+      user_picture :
+        picture : '头像'
     errors:
       models :
         user :

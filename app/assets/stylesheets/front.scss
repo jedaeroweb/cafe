@@ -422,3 +422,55 @@ footer {
   font-weight: 700;
   letter-spacing: .3em;
 }
+
+// ---------------------------------------------------------------- signup (users/registrations/new)
+
+.signup-box {
+  margin: 2rem auto 3rem;
+
+  .card { border: 0; box-shadow: 0 .125rem .75rem rgba(0, 0, 0, .06); }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    margin: 0;
+    padding: .9rem 1.25rem;
+    font-size: 1.05rem;
+    font-weight: 700;
+    background: transparent;
+
+    .material-icons { font-size: 1.25rem; color: var(--bs-primary); }
+  }
+
+  .card-body { padding: 1.25rem; }
+  .form-label { font-weight: 600; }
+  .alert ul { list-style: disc; }
+}
+
+.signup-box__brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  margin: 0 auto 1rem;
+  border-radius: 1rem;
+  background: var(--bs-primary);
+  color: #fff;
+
+  .material-icons { font-size: 2rem; }
+}
+
+.signup-box__title {
+  margin-bottom: .5rem;
+  font-size: 1.5rem;
+  font-weight: 800;
+  text-align: center;
+}
+
+.signup-box__lead {
+  margin-bottom: 1.75rem;
+  color: var(--bs-secondary-color);
+  text-align: center;
+}

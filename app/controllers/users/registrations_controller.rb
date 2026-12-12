@@ -25,47 +25,48 @@ class Users::RegistrationsController < Devise::RegistrationsController
 
   # POST /resource
   def create
-    title='내가게'
+    title = params[:title].presence || t('signup.default_company')
 
-    if params[:title].present?
-      title=params[:title]
+    build_resource(user_params)
+
+    # 회원 정보부터 검증: 실패하면 회사/지점/관리자를 만들지 않고 폼을 다시 보여준다
+    # 지점(branch)은 아래에서 만들어 연결하므로 여기서는 검증 대상에서 뺀다
+    resource.valid?
+    resource.errors.delete(:branch)
+    valid = resource.errors.empty?
+    valid = verify_recaptcha(model: resource) && valid if Rails.env.production?
+
+    unless valid
+      clean_up_passwords resource
+      return respond_with resource
     end
 
-    @company = Company.create!(title: title)
-    @branch = Branch.create!(company_id: @company.id, title: '본점', branch_setting_attributes: { use_unique_number: true, branch_setting_user_type_attributes: { user_type_id: 1 }, branch_setting_payments_attributes: [{ payment_id: 1 }, { payment_id: 2 }] })
+    ActiveRecord::Base.transaction do
+      @company = Company.create!(title: title)
+      @branch = Branch.create!(company_id: @company.id, title: t('signup.default_branch'), branch_setting_attributes: { use_unique_number: true, branch_setting_user_type_attributes: { user_type_id: 1 }, branch_setting_payments_attributes: [{ payment_id: 1 }, { payment_id: 2 }] })
 
-    ap=user_params.merge(branch_id: @branch.id)
+      resource.branch_id = @branch.id
+      resource.save!
 
-    @user = User.new(ap)
+      @admin = Admin.create!(branch_id: @branch.id, name: t('signup.default_admin_name', company: title), role_admin_attributes: { role_id: 1 })
+      UserAdmin.create!(user_id: resource.id, admin_id: @admin.id)
 
-    if Rails.env.production?
-      result=verify_recaptcha(:model =>@user) && @user.save
-    else
-      result=@user.save!
+      @branch.branch_setting.user_id = resource.id
+      @branch.branch_setting.save!
     end
 
-    @admin=Admin.create!(branch_id: @branch.id, name: title+' 관리자', role_admin_attributes: { role_id: 1 })
-    UserAdmin.create!(user_id: @user.id, admin_id: @admin.id)
-
-    @branch.branch_setting.user_id=@user.id
-    @branch.branch_setting.save!
-
+    @user = resource
     session[:branch_id] = @branch.id
     session[:admin_id] = @admin.id
 
-    if result
-      if resource.active_for_authentication?
-        set_flash_message :notice, :signed_up if is_navigational_format?
-        sign_in(resource_name, resource)
-        respond_with resource, :location => after_sign_up_path_for(resource)
-      else
-        set_flash_message :notice, :"signed_up_but_#{resource.inactive_message}" if is_navigational_format?
-        expire_session_data_after_sign_in!
-        respond_with resource, :location => after_inactive_sign_up_path_for(resource)
-      end
+    if resource.active_for_authentication?
+      set_flash_message :notice, :signed_up if is_navigational_format?
+      sign_in(resource_name, resource)
+      respond_with resource, location: after_sign_up_path_for(resource)
     else
-      clean_up_passwords resource
-      respond_with resource
+      set_flash_message :notice, :"signed_up_but_#{resource.inactive_message}" if is_navigational_format?
+      expire_data_after_sign_in!
+      respond_with resource, location: after_inactive_sign_up_path_for(resource)
     end
   end
 
