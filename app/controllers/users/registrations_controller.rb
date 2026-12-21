@@ -1,4 +1,6 @@
 class Users::RegistrationsController < Devise::RegistrationsController
+  before_action :protect_demo_user, only: [:edit, :update, :destroy]
+
   def index
     @users = User.order('id desc').page(params[:page]).per(10)
 
@@ -95,6 +97,11 @@ class Users::RegistrationsController < Devise::RegistrationsController
   #end
 
   protected
+
+  # 여러 사람이 함께 쓰는 체험 계정은 수정하거나 탈퇴할 수 없다
+  def protect_demo_user
+    redirect_to root_path, alert: t('demo.protected') if current_user&.demo?
+  end
 
   def user_params
     params.require(:user).permit( :name, :email, :password, :password_confirmation, :salt, :encrypted_password, user_picture_attributes: [:picture])

@@ -1,5 +1,15 @@
 zh-CN:
   service_name: "正确网 简单订货系统"
+  seo:
+    title: '面向咖啡馆、餐厅和小卖部的免费订单管理系统'
+    description: '顾客点单界面、实时订单、商品、会员与积分管理。专为小型店铺打造的简洁开源点单系统。'
+
+  demo:
+    button: '立即体验'
+    help: '无需注册，即可体验顾客点单界面。'
+    unavailable: '体验功能目前不可用。'
+    protected: '体验账号无法修改或注销。'
+
   hello: "Hello world"
   title: '正确网 咖啡'
   login_title: '登录'

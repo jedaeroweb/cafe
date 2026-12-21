@@ -31,6 +31,19 @@ class User < ApplicationRecord
     self.__send__(params.provider, params)
   end
 
+  # 체험용 계정. 누구나 로그인할 수 있으므로 관리자 계정은 절대 돌려주지 않는다.
+  def self.demo
+    email = Rails.configuration.x.demo_user_email
+    return if email.blank?
+
+    user = find_by(email: email)
+    user if user && user.user_admin.nil? && user.user_admins_count.zero?
+  end
+
+  def demo?
+    email.present? && email == Rails.configuration.x.demo_user_email
+  end
+
   private
 
   def default_values

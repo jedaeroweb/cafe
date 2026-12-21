@@ -1,4 +1,14 @@
 
+# Cafe – Simple Order System for Small Stores
+
+> 카페·음식점·매점을 위한 **오픈소스 주문 관리 시스템** (Ruby on Rails)
+
+[Live Demo](https://cafe.jedaeroweb.co.kr) · [Getting Started](#-getting-started) · [Issues](https://github.com/jedaeroweb/cafe/issues)
+
+![Customer order screen](docs/images/order.png)
+
+---
+
 ## 🔭 Overview
 
 This repository contains a simple order system for small stores,
@@ -35,11 +45,34 @@ This project aims to be:
 
 ---
 
+## ✨ Features
+
+- **Order screen** – pick products by category, adjust quantities, check out
+- **Live order list** – new customer orders appear in the admin page without a refresh (Action Cable)
+- **Counter orders** – staff can enter orders from the admin page
+- **Products & categories** – with pictures and prices
+- **Members & points** – manage customers and their points
+- **Multiple branches** – separate products, members and payment methods per branch
+- **Staff roles** – different permissions from owner to part-timer
+- **4 languages** – Korean, English, Japanese, Simplified Chinese
+- **Light / dark theme**, and a layout that works on mobile
+
+> 고객 주문 화면, 실시간 주문 확인, 상품·회원·포인트 관리, 다중 지점, 직원 권한, 4개 국어를 지원합니다.
+
+Payment methods (cash, card, points, ...) are **recorded** with each order.
+Online payment gateways are not included.
+
+> 결제 수단은 주문에 기록만 되며, PG(온라인 결제) 연동은 포함되어 있지 않습니다.
+
+![Admin order screen](docs/images/admin.png)
+
+---
+
 ## 👀 Demo
 
 [Demo page](https://cafe.jedaeroweb.co.kr)
 
-> 실제 동작 화면을 확인할 수 있는 데모 페이지입니다.
+> 실제 동작 화면을 확인할 수 있는 데모 페이지입니다. 로그인 화면의 **체험하기**를 누르면 가입 없이 주문 화면을 써볼 수 있습니다.
 
 ---
 
@@ -49,15 +82,36 @@ This project aims to be:
 git clone https://github.com/jedaeroweb/cafe.git
 cd cafe
 bundle install
-rails db:create db:migrate db:seed
-rails server
-
+yarn install
+yarn build:css
+bin/rails db:create db:migrate db:seed
+bin/rails server
 ```
 
 then visit
 
 http://localhost:3000
 
+Click **SNS계정 없음** (no SNS account) on the login page and sign in with the sample account:
+
+| Email | Password |
+|---|---|
+| `user1@jedaeroweb.co.kr` | `a12345` |
+
+- Order screen: http://localhost:3000
+- Admin page: http://localhost:3000/admin
+
+> 로그인 화면에서 **SNS계정 없음**을 누른 뒤 위 샘플 계정으로 로그인하면
+> 주문 화면과 관리자 화면을 모두 볼 수 있습니다.
+
+To show the **체험하기** (Try the demo) button in production, set `DEMO_USER_EMAIL`
+to a regular member account. Admin accounts are refused.
+
+> 운영 환경에서 체험하기 버튼을 쓰려면 `DEMO_USER_EMAIL`에 일반 회원 이메일을 설정하세요. 관리자 계정은 사용할 수 없습니다.
+
+⚠️ Sample accounts are for local testing only. Remove them or change the passwords before going live.
+
+> 샘플 계정은 테스트용입니다. 실제 운영 전에 반드시 삭제하거나 비밀번호를 변경하세요.
 
 > 로컬 환경에서 바로 실행해볼 수 있습니다.
 
@@ -65,19 +119,33 @@ http://localhost:3000
 
 ## 📌 Server Requirements
 
-[Rails](http://rubyonrails.org/) version 7 or newer is recommended.
-> Rails 7 이상 환경을 권장합니다.
+- Ruby 3.3 (tested), [Rails](https://rubyonrails.org/) 7.1
+- Node.js and Yarn (to build CSS)
+- ImageMagick (for product pictures)
+- Redis (production only, for the live order list)
+
+> Ruby 3.3, Rails 7.1 환경에서 동작을 확인했습니다.
 
 ## 🛠 Tech Stack
 
 - Ruby on Rails
 - MySQL / PostgreSQL / SQLite (any database supported by Rails)
-- HTML / CSS
-- JavaScript
+- Hotwire (Turbo, Stimulus), Action Cable
+- Bootstrap 5
+
+## 🤝 Contributing
+
+Bug reports, ideas and pull requests are welcome.
+Please use [Issues](https://github.com/jedaeroweb/cafe/issues), in Korean or English.
+
+If this project is useful to you, a ⭐ helps other small stores and developers find it.
+
+> 버그 제보, 기능 제안, PR 모두 환영합니다. 한국어로 편하게 남겨주세요.
+> 도움이 되셨다면 ⭐ Star를 눌러주세요. 다른 분들이 찾는 데 큰 도움이 됩니다.
 
 ## 📜 License
 
-MIT License – completely free to use and modify
+[MIT License](license.txt) – completely free to use and modify
 > 개인·상업적 사용 모두 완전히 자유롭습니다.
 
 ## ✍️ Author

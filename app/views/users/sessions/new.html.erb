@@ -8,6 +8,14 @@
           <% end %>
         </div>
       <% end %>
+      <div class="text-center mb-5">
+        <h2 class="h3"><%= t('seo.title') %></h2>
+        <p class="text-body-secondary"><%= t('seo.description') %></p>
+        <% if User.demo %>
+          <%= button_to t('demo.button'), demo_session_path, class: "btn btn-primary btn-lg px-5", form: { data: { turbo: false } } %>
+          <p class="small text-body-secondary mt-2"><%= t('demo.help') %></p>
+        <% end %>
+      </div>
       <div data-reveal-target="hide"><%=render 'users/sns' %></div>
 
       <div class="text-center" style="margin-top:30px;padding-top:30px;border-top:1px solid #ccc" data-reveal-target="hide">

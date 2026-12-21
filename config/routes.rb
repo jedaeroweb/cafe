@@ -6,6 +6,9 @@ Rails.application.routes.draw do
   resources :points
   resources :user_branches
 
+  # 가입 없이 체험하기
+  post 'demo', to: 'demo_sessions#create', as: 'demo_session'
+
 
   # 관리사용자
   devise_for :users, :controllers => {:omniauth_callbacks=>'users/omniauth_callbacks', :sessions => "users/sessions",:registrations => "users/registrations",:passwords => "users/passwords"}, :path_names =>  {:sign_up=>'new',:sign_in => 'login', :sign_out => 'logout'}

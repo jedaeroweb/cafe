@@ -31,6 +31,10 @@ module Cafe
     # in config/environments, which are processed later.
     #
     config.time_zone = 'Seoul'
+
+    # "체험하기" 버튼으로 로그인할 계정의 이메일. 비어 있으면 버튼이 보이지 않는다.
+    # 관리자 권한이 있는 계정은 사용할 수 없다.
+    config.x.demo_user_email = ENV['DEMO_USER_EMAIL'].presence
     # config.eager_load_paths << Rails.root.join("extras")
   end
 end

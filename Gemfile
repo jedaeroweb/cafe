@@ -93,6 +93,9 @@ group :development do
 end
 
 group :test do
+  # minitest 6 은 Rails 7.1 의 테스트 실행기와 호환되지 않는다
+  gem "minitest", "~> 5.0"
+
   # Use system testing [https://guides.rubyonrails.org/testing.html#system-testing]
   gem "capybara"
   gem "selenium-webdriver"

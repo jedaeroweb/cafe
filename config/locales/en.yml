@@ -1,5 +1,15 @@
 en:
   service_name: "JW Simple Order System"
+  seo:
+    title: 'Free Order System for Cafes and Small Stores'
+    description: 'Customer order screen, live order list, and product, member and points management. A simple open-source order system for small stores.'
+
+  demo:
+    button: 'Try the demo'
+    help: 'Try the customer order screen without signing up.'
+    unavailable: 'The demo is not available right now.'
+    protected: 'The demo account cannot be changed or deleted.'
+
   hello: "Hello world"
   title: 'JW Cafe'
   login_title: 'Login'

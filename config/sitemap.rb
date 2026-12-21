@@ -1,26 +1,16 @@
 # Set the host name for URL creation
-SitemapGenerator::Sitemap.default_host = "https://cafe.sleepinglion.pe.kr"
+SitemapGenerator::Sitemap.default_host = ENV.fetch("SITE_URL", "https://cafe.jedaeroweb.co.kr")
+
+# "/" 는 로그인 화면으로 리다이렉트되므로 제외한다
+SitemapGenerator::Sitemap.include_root = false
+
 SitemapGenerator::Sitemap.create do
-  # Put links creation logic here.
-  #
-  # The root path '/' and sitemap index file are added automatically for you.
-  # Links are added to the Sitemap in the order they are specified.
-  #
-  # Usage: add(path, options={})
-  #        (default options are used if you don't specify)
-  #
-  # Defaults: :priority => 0.5, :changefreq => 'weekly',
-  #           :lastmod => Time.now, :host => default_host
-  #
-  # Examples:
-  #
+  [new_user_session_path, new_user_registration_path].each do |path|
+    urls = I18n.available_locales.to_h do |locale|
+      [locale, locale == I18n.default_locale ? path : "#{path}?locale=#{locale}"]
+    end
+    alternates = urls.map { |locale, url| { href: "#{SitemapGenerator::Sitemap.default_host}#{url}", lang: locale.to_s } }
 
-  #add users_path, :priority => 0.9
-
-  #User.find_each do |user|
-  #  add user_path(user), :lastmod => user.updated_at
-  #end
-
-  #add proposes_path, :changefreq => 'monthly'
-  #add models_path, :changefreq => 'monthly'
+    urls.each_value { |url| add url, changefreq: 'monthly', alternates: alternates }
+  end
 end
