@@ -14,7 +14,7 @@
         <div class="col-6 col-lg-3">
           <%= radio_button_tag 'locale', "en", (session[:locale].to_s == 'en' ? true : false), class: "btn-check", autocomplete: "off", data: { action: "change->locale-select#change", locale_select_title_param: t(:select_language, locale: :en), locale_select_submit_param: t(:start_order, locale: :en) } %>
           <label class="locale-tile" for="locale_en">
-            <span class="locale-tile__flag">🇺🇸</span>
+            <span class="locale-tile__flag">🇬🇧</span>
             <span class="locale-tile__name"><%=t(:english) %></span>
           </label>
         </div>
