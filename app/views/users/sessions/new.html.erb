@@ -18,10 +18,12 @@
       </div>
       <div data-reveal-target="hide"><%=render 'users/sns' %></div>
 
-      <div class="text-center" style="margin-top:30px;padding-top:30px;border-top:1px solid #ccc" data-reveal-target="hide">
-        <button id="no-sns-id" type="button" class="btn btn-primary" data-action="reveal#show">SNS계정 없음</button>
-      </div>
-      <div id="no-sns-login" style="margin-top:30px;display:none" data-reveal-target="content">
+      <% unless demo? %>
+        <div class="text-center" style="margin-top:30px;padding-top:30px;border-top:1px solid #ccc" data-reveal-target="hide">
+          <button id="no-sns-id" type="button" class="btn btn-primary" data-action="reveal#show">SNS계정 없음</button>
+        </div>
+      <% end %>
+      <div id="no-sns-login" style="margin-top:30px;<%= 'display:none' unless demo? %>" data-reveal-target="content">
         <h2><%= t(:service_name) %> <%= t(:login_title) %></h2>
 
 
@@ -32,8 +34,8 @@
               <div class="form-group row">
                 <label for="sl_email" class="col-sm-2 col-form-label text-end"><%= t(:email) %></label>
                 <div class="col-sm-10">
-                  <% default_email = ENV['DEFAULT_EMAIL'].presence %>
-                  <% default_password = ENV['DEFAULT_PASSWORD'].presence %>
+                  <% default_email = demo_account(:user, :login) || ENV['DEFAULT_EMAIL'].presence %>
+                  <% default_password = demo_account(:user, :password) || ENV['DEFAULT_PASSWORD'].presence %>
                   <%# email %>
                   <%= f.email_field :email, value: (f.object.email.presence || default_email), autocomplete: "email", class: "form-control form-control-lg" %>
                 </div>

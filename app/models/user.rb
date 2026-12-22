@@ -41,7 +41,10 @@ class User < ApplicationRecord
   end
 
   def demo?
-    email.present? && email == Rails.configuration.x.demo_user_email
+    return false if email.blank?
+
+    # 비밀번호가 로그인 폼에 공개된 계정(DEMO=true)도 포함한다
+    [Rails.configuration.x.demo_user_email, DemoHelper.demo_account(:user, :login), DemoHelper.demo_account(:admin, :login)].include?(email)
   end
 
   private

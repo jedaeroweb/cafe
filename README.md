@@ -109,6 +109,15 @@ to a regular member account. Admin accounts are refused.
 
 > 운영 환경에서 체험하기 버튼을 쓰려면 `DEMO_USER_EMAIL`에 일반 회원 이메일을 설정하세요. 관리자 계정은 사용할 수 없습니다.
 
+### Demo mode
+
+Set `DEMO=true` in `.env` (copy [`.env.example`](.env.example)) and restart the server.
+The member login (`/users/login`) and admin login (`/admins/login`) forms are then pre-filled, so visitors only press the login button.
+The sample accounts are used by default. Use `DEMO_USER_LOGIN`, `DEMO_USER_PASSWORD`, `DEMO_ADMIN_LOGIN` and `DEMO_ADMIN_PASSWORD` to change them.
+
+> `.env`에 `DEMO=true`를 넣고 서버를 재시작하면 회원·관리자 로그인 폼이 채워져 로그인 버튼만 누르면 됩니다.
+> 비밀번호가 누구에게나 보이므로 실제 회원 정보가 있는 서버에서는 켜지 마세요.
+
 ⚠️ Sample accounts are for local testing only. Remove them or change the passwords before going live.
 
 > 샘플 계정은 테스트용입니다. 실제 운영 전에 반드시 삭제하거나 비밀번호를 변경하세요.
