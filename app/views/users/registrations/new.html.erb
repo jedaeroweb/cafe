@@ -6,18 +6,18 @@
 
     <%= render partial: 'layouts/notice', locals: { notice: notice, alert: alert } %>
 
-    <% if resource.errors.any? %>
+    <% if @user.errors.any? %>
       <div class="alert alert-danger" role="alert">
-        <p class="fw-bold mb-1"><%= t('signup.error_header', count: resource.errors.count) %></p>
+        <p class="fw-bold mb-1"><%= t('signup.error_header', count: @user.errors.count) %></p>
         <ul class="mb-0 ps-3">
-          <% resource.errors.full_messages.each do |message| %>
+          <% @user.errors.full_messages.each do |message| %>
             <li><%= message %></li>
           <% end %>
         </ul>
       </div>
     <% end %>
 
-    <%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { method: :post, multipart: true, class: 'signup-form' }, data: { turbo: false }) do |f| %>
+    <%= form_for(@user, as: :user, url: user_registration_path, html: { method: :post, multipart: true, class: 'signup-form' }, data: { turbo: false }) do |f| %>
       <div class="card mb-3">
         <h3 class="card-header"><span class="material-icons" aria-hidden="true">lock</span><%= t('signup.login_info') %></h3>
         <div class="card-body">
@@ -25,20 +25,17 @@
             <%= f.label :email, class: 'form-label' %>
             <%= f.email_field :email, class: 'form-control', autocomplete: 'email', required: true, autofocus: true, placeholder: t('signup.email_placeholder') %>
           </div>
-          <% if devise_mapping.confirmable? && resource.pending_reconfirmation? %>
-            <p class="form-text"><%= t('signup.pending_reconfirmation', email: resource.unconfirmed_email) %></p>
-          <% end %>
           <div class="row g-3">
             <div class="col-12 col-sm-6">
               <%= f.label :password, class: 'form-label' %>
-              <%= f.password_field :password, class: 'form-control', autocomplete: 'new-password', required: true, minlength: Devise.password_length.min %>
+              <%= f.password_field :password, class: 'form-control', autocomplete: 'new-password', required: true, minlength: User::PASSWORD_MIN_LENGTH %>
             </div>
             <div class="col-12 col-sm-6">
               <%= f.label :password_confirmation, class: 'form-label' %>
-              <%= f.password_field :password_confirmation, class: 'form-control', autocomplete: 'new-password', required: true, minlength: Devise.password_length.min %>
+              <%= f.password_field :password_confirmation, class: 'form-control', autocomplete: 'new-password', required: true, minlength: User::PASSWORD_MIN_LENGTH %>
             </div>
           </div>
-          <p class="form-text mb-0"><%= t('signup.password_help', count: Devise.password_length.min) %></p>
+          <p class="form-text mb-0"><%= t('signup.password_help', count: User::PASSWORD_MIN_LENGTH) %></p>
         </div>
       </div>
 
@@ -49,7 +46,7 @@
             <%= f.label :name, class: 'form-label' %>
             <%= f.text_field :name, class: 'form-control', autocomplete: 'name', required: true, maxlength: 60 %>
           </div>
-          <%= f.fields_for :user_picture, (resource.user_picture || resource.build_user_picture) do |pp| %>
+          <%= f.fields_for :user_picture, (@user.user_picture || @user.build_user_picture) do |pp| %>
             <div>
               <%= pp.label :picture, class: 'form-label' %>
               <span class="text-body-secondary small">(<%= t('signup.optional') %>)</span>

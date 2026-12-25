@@ -1,10 +1,11 @@
 class ApplicationController < ActionController::Base
+  include Authentication
+
   layout :layout
 
   before_action :set_title
   before_action :set_locale
   before_action :set_branch_setting
-  before_action :configure_permitted_parameters, if: :devise_controller?
 
   def set_title
     if user_signed_in?
@@ -20,7 +21,7 @@ class ApplicationController < ActionController::Base
   end
 
   rescue_from CanCan::AccessDenied do |exception|
-    session["user_return_to"] = request.fullpath
+    session[:return_to_after_authenticating] = request.fullpath
     redirect_to new_user_session_path, :notice => t(:login_first)
   end
 
@@ -57,12 +58,5 @@ class ApplicationController < ActionController::Base
         end
       end
     end
-  end
-
-  def configure_permitted_parameters
-    devise_parameter_sanitizer.permit(:sign_up) { |u| u.permit(:login_id, :password,
-                                                               :password_confirmation, :remember_me, :photo, :photo_cache, :remove_photo).except(:roles_admin__attributes) }
-    devise_parameter_sanitizer.permit(:account_update) { |u| u.permit(:login_id, :password,
-                                                                      :password_confirmation, :current_password, :photo, :photo_cache, :remove_photor) }
   end
 end

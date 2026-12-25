@@ -4,12 +4,7 @@ class DemoSessionsController < ApplicationController
     user = User.demo
     return redirect_to(new_user_session_path, alert: t('demo.unavailable')) unless user
 
-    # 이전 로그인의 admin_id 등이 체험 세션에 남지 않도록 비운다
-    locale = session[:locale]
-    reset_session
-    session[:locale] = locale
-
-    sign_in(:user, user)
+    start_new_session_for(user)
     redirect_to root_path
   end
 end

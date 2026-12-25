@@ -1,23 +1,29 @@
-class Users::SessionsController < Devise::SessionsController
-    def create
-        super
+class Users::SessionsController < ApplicationController
+  before_action :redirect_if_authenticated, only: [:new, :create]
+  rate_limit to: 10, within: 3.minutes, only: :create,
+             with: -> { redirect_to new_user_session_path, alert: t('auth.too_many_requests') }
 
-        #require 'ipaddr'
-        #UserLoginLog.create!(admin_id: current_user.id, client_ip: IPAddr.new(request.remote_ip).to_i)
+  def new
+    @user = User.new
+  end
 
+  def create
+    email, password = params.permit(user: [:email, :password]).fetch(:user, {}).values_at(:email, :password).map(&:to_s)
 
-        unless current_user.user_admins_count.zero?
-            user=User.find(current_user.id)
-            session[:branch_id]= user.branch_id
-            session[:admin_id] = user.admin.id
-        end
+    if (user = User.authenticate_by(email: email, password: password))
+      start_new_session_for(user)
+      start_admin_session_for(user)
+      redirect_to after_authentication_path, notice: t('auth.signed_in')
+    else
+      @user = User.new(email: email)
+      flash.now[:alert] = t('auth.invalid')
+      render :new, status: :unprocessable_content
     end
+  end
 
-    def after_sign_out_path_for(_resource_or_scope)
-        if Rails.application.config.i18n.default_locale == I18n.locale
-            new_user_session_path()
-        else
-            new_user_session_path(:locale => I18n.locale)
-        end
-    end
+  def destroy
+    terminate_session
+    path = I18n.locale == I18n.default_locale ? new_user_session_path : new_user_session_path(locale: I18n.locale)
+    redirect_to path, notice: t('auth.signed_out'), status: :see_other
+  end
 end

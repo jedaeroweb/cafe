@@ -1,19 +1,19 @@
 <section id="sl_change_password" class="col-12">
   <h2>비밀번호 변경</h2>
-  <%= form_for(resource, :as => resource_name, :url => password_path(resource_name), :html => {:method => :put }) do |f| %>
-    <%= devise_error_messages! %>
-    <%= f.hidden_field :reset_password_token %>
+  <%= form_with(scope: :user, url: user_password_path, method: :put, data: { turbo: false }) do |f| %>
+    <%= render 'users/errors', user: @user %>
+    <%= hidden_field_tag :token, @token %>
     <div class="form-group">
-      <%= f.label :password %><br />
-      <%= f.password_field :password, :class=>'form-control input-lg',:required=>'required' %>
+      <%= f.label :password, t(:password) %><br />
+      <%= f.password_field :password, class: 'form-control input-lg', autocomplete: 'new-password', required: true, minlength: User::PASSWORD_MIN_LENGTH %>
     </div>
     <div class="form-group">
-      <%= f.label :password_confirmation %><br />
-      <%= f.password_field :password_confirmation, :class=>'form-control input-lg',:required=>'required' %>
+      <%= f.label :password_confirmation, User.human_attribute_name(:password_confirmation) %><br />
+      <%= f.password_field :password_confirmation, class: 'form-control input-lg', autocomplete: 'new-password', required: true, minlength: User::PASSWORD_MIN_LENGTH %>
     </div>
     <div class="form-group actions">
-      <%= f.submit '비밀번호 변경',:class=>'btn btn-lg btn-primary' %>
+      <%= f.submit '비밀번호 변경', class: 'btn btn-lg btn-primary' %>
     </div>
   <% end %>
-	<%= render :partial => 'users/shared/links' %>
+  <%= render 'users/shared/links' %>
 </section>

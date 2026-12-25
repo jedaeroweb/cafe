@@ -128,12 +128,12 @@ The sample accounts are used by default. Use `DEMO_USER_LOGIN`, `DEMO_USER_PASSW
 
 ## 📌 Server Requirements
 
-- Ruby 3.3 (tested), [Rails](https://rubyonrails.org/) 7.1
+- Ruby 3.3 (tested), [Rails](https://rubyonrails.org/) 8.1
 - Node.js and Yarn (to build CSS)
 - ImageMagick (for product pictures)
 - Redis (production only, for the live order list)
 
-> Ruby 3.3, Rails 7.1 환경에서 동작을 확인했습니다.
+> Ruby 3.3, Rails 8.1 환경에서 동작을 확인했습니다.
 
 ## 🛠 Tech Stack
 

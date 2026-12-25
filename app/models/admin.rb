@@ -1,7 +1,8 @@
 class Admin < ApplicationRecord
   after_initialize :default_values
-  devise :database_authenticatable
   translates :name
+
+  normalizes :email, with: ->(email) { email.strip.downcase }
 
   validates_length_of :name, within: 1..60
   validates :email, format: { with: URI::MailTo::EMAIL_REGEXP }, allow_blank: true

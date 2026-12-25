@@ -1,32 +1,21 @@
 class Admin::AdminController < ApplicationController
   load_and_authorize_resource
   before_action :set_branch_setting
-  helper_method :current_admin
+  helper_method :current_admin, :admin_signed_in?
 
+  # 회원 로그인이 끝났으면 세션에 남은 admin_id 는 쓰지 않는다
   def current_admin
-    Admin.find(session[:admin_id])
-  rescue
-    nil
+    return unless current_user && session[:admin_id]
+
+    @current_admin ||= Admin.find_by(id: session[:admin_id])
+  end
+
+  def admin_signed_in?
+    current_admin.present?
   end
 
   def current_ability
-    unless session[:admin_id]
-      return AdminAbility.new(nil)
-    end
-
-    return @current_ability ||= AdminAbility.new(Admin.find(session[:admin_id]))
-  end
-
-  def resource_name
-    :user
-  end
-
-  def resource
-    @resource ||= User.new
-  end
-
-  def devise_mapping
-    @devise_mapping ||= Devise.mappings[:admin]
+    @current_ability ||= AdminAbility.new(current_admin)
   end
 
   rescue_from CanCan::AccessDenied do |_exception|

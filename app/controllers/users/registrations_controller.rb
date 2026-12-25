@@ -1,4 +1,6 @@
-class Users::RegistrationsController < Devise::RegistrationsController
+class Users::RegistrationsController < ApplicationController
+  before_action :redirect_if_authenticated, only: [:new, :create]
+  before_action :require_authentication, only: [:edit, :update, :destroy]
   before_action :protect_demo_user, only: [:edit, :update, :destroy]
 
   def index
@@ -19,73 +21,76 @@ class Users::RegistrationsController < Devise::RegistrationsController
     end
   end
 
-  # GET /resource/sign_up
-  #  def new
-  #    resource = build_resource({})
-  #    respond_with resource
-  #  end
+  def new
+    @user = User.new
+  end
 
-  # POST /resource
   def create
     title = params[:title].presence || t('signup.default_company')
 
-    build_resource(user_params)
+    @user = User.new(user_params)
 
     # 회원 정보부터 검증: 실패하면 회사/지점/관리자를 만들지 않고 폼을 다시 보여준다
     # 지점(branch)은 아래에서 만들어 연결하므로 여기서는 검증 대상에서 뺀다
-    resource.valid?
-    resource.errors.delete(:branch)
-    valid = resource.errors.empty?
-    valid = verify_recaptcha(model: resource) && valid if Rails.env.production?
+    @user.valid?
+    @user.errors.delete(:branch)
+    valid = @user.errors.empty?
+    valid = verify_recaptcha(model: @user) && valid if Rails.env.production?
 
     unless valid
-      clean_up_passwords resource
-      return respond_with resource
+      return render :new, status: :unprocessable_content
     end
 
     ActiveRecord::Base.transaction do
       @company = Company.create!(title: title)
       @branch = Branch.create!(company_id: @company.id, title: t('signup.default_branch'), branch_setting_attributes: { use_unique_number: true, branch_setting_user_type_attributes: { user_type_id: 1 }, branch_setting_payments_attributes: [{ payment_id: 1 }, { payment_id: 2 }] })
 
-      resource.branch_id = @branch.id
-      resource.save!
+      @user.branch_id = @branch.id
+      @user.save!
 
       @admin = Admin.create!(branch_id: @branch.id, name: t('signup.default_admin_name', company: title), role_admin_attributes: { role_id: 1 })
-      UserAdmin.create!(user_id: resource.id, admin_id: @admin.id)
+      UserAdmin.create!(user_id: @user.id, admin_id: @admin.id)
 
-      @branch.branch_setting.user_id = resource.id
+      @branch.branch_setting.user_id = @user.id
       @branch.branch_setting.save!
     end
 
-    @user = resource
+    start_new_session_for(@user)
     session[:branch_id] = @branch.id
     session[:admin_id] = @admin.id
+    redirect_to after_authentication_path, notice: t('auth.signed_up')
+  end
 
-    if resource.active_for_authentication?
-      set_flash_message :notice, :signed_up if is_navigational_format?
-      sign_in(resource_name, resource)
-      respond_with resource, location: after_sign_up_path_for(resource)
+  def edit
+    @user = current_user
+  end
+
+  def update
+    @user = current_user
+    attributes = account_params
+    current_password = attributes.delete(:current_password).to_s
+    # 비밀번호를 비워 두면 바꾸지 않는다
+    attributes = attributes.except(:password, :password_confirmation) if attributes[:password].blank?
+
+    unless @user.authenticate_password(current_password)
+      @user.assign_attributes(attributes)
+      @user.errors.add(:current_password, :invalid)
+      return render :edit, status: :unprocessable_content
+    end
+
+    if @user.update(attributes)
+      # 비밀번호를 바꾸면 다른 기기는 로그아웃한다
+      @user.sessions.where.not(id: Current.session.id).destroy_all if attributes.key?(:password)
+      redirect_to root_path, notice: t('auth.account_updated')
     else
-      set_flash_message :notice, :"signed_up_but_#{resource.inactive_message}" if is_navigational_format?
-      expire_data_after_sign_in!
-      respond_with resource, location: after_inactive_sign_up_path_for(resource)
+      render :edit, status: :unprocessable_content
     end
   end
 
-  def after_sign_up_path_for(resource)
-    after_sign_in_path_for(resource)
-  end
-
-  # The path used after sign up for inactive accounts. You need to overwrite
-  # this method in your own RegistrationsController.
-  def after_inactive_sign_up_path_for(resource)
-    respond_to?(:root_path) ? root_path : "/"
-  end
-
-  # The default url to be used after updating a resource. You need to overwrite
-  # this method in your own RegistrationsController.
-  def after_update_path_for(resource)
-    signed_in_root_path(resource)
+  def destroy
+    current_user.destroy!
+    terminate_session
+    redirect_to root_path, notice: t('auth.account_destroyed'), status: :see_other
   end
 
   #def layout
@@ -104,6 +109,10 @@ class Users::RegistrationsController < Devise::RegistrationsController
   end
 
   def user_params
-    params.require(:user).permit( :name, :email, :password, :password_confirmation, :salt, :encrypted_password, user_picture_attributes: [:picture])
+    params.require(:user).permit( :name, :email, :password, :password_confirmation, user_picture_attributes: [:picture])
+  end
+
+  def account_params
+    params.require(:user).permit(:name, :email, :password, :password_confirmation, :current_password, user_picture_attributes: [:picture])
   end
 end

@@ -25,7 +25,6 @@ ja:
     submit: '会員登録'
     have_account: 'すでにアカウントをお持ちですか？'
     error_header: '%{count}件の項目を確認してください。'
-    pending_reconfirmation: '%{email} の確認を待っています。'
     default_company: 'マイストア'
     default_branch: '本店'
     default_admin_name: '%{company} 管理者'
@@ -176,53 +175,6 @@ ja:
   user_list: '회원목록'
   branch_list: '지점목록'
   admin_list: '관리자목록'
-
-  devise:
-    confirmations:
-      confirmed: メールアドレスが確認されました。ログインできます。
-      send_instructions: アカウントの確認方法を記載したメールをまもなくお送りします。
-      send_paranoid_instructions: メールアドレスが登録されている場合、アカウントの確認方法を記載したメールをまもなくお送りします。
-    failure:
-      already_authenticated: すでにログインしています。
-      inactive: アカウントがまだ有効になっていません。
-      invalid: メールアドレスまたはパスワードが正しくありません。
-      last_attempt: アカウントがロックされるまで、あと1回試行できます。
-      locked: アカウントはロックされています。
-      not_found_in_database: メールアドレスまたはパスワードが正しくありません。
-      timeout: セッションが切れました。続けるには再度ログインしてください。
-      unauthenticated: ログインしてから続けてください。
-      unconfirmed: 続けるにはメールアドレスの確認が必要です。
-    mailer:
-      confirmation_instructions:
-        subject: アカウント確認のご案内
-      reset_password_instructions:
-        subject: パスワード再設定のご案内
-      unlock_instructions:
-        subject: アカウントロック解除のご案内
-    omniauth_callbacks:
-      failure: '%{kind} での認証に失敗しました。理由：%{reason}'
-      success: '%{kind} アカウントで認証しました。'
-    passwords:
-      no_token: このページはパスワード再設定メールからのみアクセスできます。メールからアクセスした場合は、URLが正しいか確認してください。
-      send_instructions: パスワード再設定の方法を記載したメールをまもなくお送りします。
-      send_paranoid_instructions: メールアドレスが登録されている場合、パスワード再設定用のリンクをまもなくお送りします。
-      updated: パスワードを変更しました。ログインしました。
-      updated_not_active: パスワードを変更しました。
-    registrations:
-      destroyed: アカウントを削除しました。またのご利用をお待ちしています。
-      signed_up: ようこそ！会員登録が完了しました。
-      signed_up_but_inactive: 会員登録は完了しましたが、アカウントがまだ有効になっていないためログインできません。
-      signed_up_but_locked: 会員登録は完了しましたが、アカウントがロックされているためログインできません。
-      signed_up_but_unconfirmed: 確認リンクを記載したメールを送信しました。メールを開いてアカウントを有効にしてください。
-      update_needs_confirmation: アカウント情報を更新しました。新しいメールアドレスに送信した確認メールのリンクを開いてください。
-      updated: アカウント情報を更新しました。
-    sessions:
-      signed_in: ログインしました。
-      signed_out: ログアウトしました。
-    unlocks:
-      send_instructions: アカウントのロック解除方法を記載したメールをまもなくお送りします。
-      send_paranoid_instructions: アカウントが存在する場合、ロック解除方法を記載したメールをまもなくお送りします。
-      unlocked: アカウントのロックを解除しました。ログインしてください。
 
   views :
     pagination :

@@ -1,7 +1,7 @@
 source "https://rubygems.org"
 
 # Bundle edge Rails instead: gem "rails", github: "rails/rails", branch: "main"
-gem "rails", "~> 7.1.5"
+gem "rails", "~> 8.1.4", ">= 8.1.4.1"
 
 # The original asset pipeline for Rails [https://github.com/rails/sprockets-rails]
 gem "sprockets-rails"
@@ -32,24 +32,22 @@ gem "jbuilder"
 # Use Kredis to get higher-level data types in Redis [https://github.com/rails/kredis]
 # gem "kredis"
 
-# Use Active Model has_secure_password [https://guides.rubyonrails.org/active_model_basics.html#securepassword]
-# gem "bcrypt", "~> 3.1.7"
 gem "connection_pool", "~> 2.4"
 # Windows does not include zoneinfo files, so bundle the tzinfo-data gem
 gem "tzinfo-data", platforms: %i[ windows jruby ]
 
 # Reduces boot times through caching; required in config/boot.rb
 gem "bootsnap", require: false
-gem 'devise'
+gem 'bcrypt', '~> 3.1'
 gem 'cancancan'
 gem 'kaminari'
-gem 'carrierwave', '~> 2.0'
+# 2.2.7 미만은 mimemagic 0.4 와 맞지 않아 부팅되지 않는다
+gem 'carrierwave', '~> 2.2', '>= 2.2.7'
 gem 'rmagick'
 gem 'sitemap_generator'
 gem 'meta-tags'
 gem 'gretel'
 gem 'nokogiri', '>= 1.18.9'
-gem 'impressionist'
 gem 'acts-as-taggable-on'
 gem 'acts_as_commentable_with_threading'
 gem 'acts_as_votable'
@@ -93,7 +91,7 @@ group :development do
 end
 
 group :test do
-  # minitest 6 은 Rails 7.1 의 테스트 실행기와 호환되지 않는다
+  # minitest 6 으로 올리기 전까지 5.x 로 고정한다
   gem "minitest", "~> 5.0"
 
   # Use system testing [https://guides.rubyonrails.org/testing.html#system-testing]

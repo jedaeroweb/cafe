@@ -6,7 +6,7 @@ module ClassMethods
     attributes = {
       email: params['info']['email'],
       name: params['info']['name'],
-      password: Devise.friendly_token,
+      password: SecureRandom.base58(24),
     }
     create(attributes)
   end
@@ -16,7 +16,7 @@ module ClassMethods
     attributes = {
       email: params['info']['email'],
       name: params['info']['name'],
-      password: Devise.friendly_token,
+      password: SecureRandom.base58(24),
     }
     create(attributes)
   end
@@ -26,7 +26,7 @@ module ClassMethods
     attributes = {
       email: params['info']['email'],
       name: params['info']['name'],
-      password: Devise.friendly_token,
+      password: SecureRandom.base58(24),
     }
     create(attributes)
   end
@@ -36,7 +36,7 @@ module ClassMethods
     attributes = {
       email: params['info']['email'],
       name: params['info']['name'],
-      password: Devise.friendly_token,
+      password: SecureRandom.base58(24),
     }
     create(attributes)
   end
@@ -46,7 +46,7 @@ module ClassMethods
     attributes = {
       email: params['info']['email'],
       name: params['info']['name'],
-      password: Devise.friendly_token,
+      password: SecureRandom.base58(24),
     }
     create(attributes)
   end
@@ -56,7 +56,7 @@ module ClassMethods
     attributes = {
       email: params['info']['email'],
       name: params['info']['name'],
-      password: Devise.friendly_token,
+      password: SecureRandom.base58(24),
     }
     create(attributes)
   end
@@ -66,7 +66,7 @@ module ClassMethods
     attributes = {
       email: params['info']['email'],
       name: params['info']['name'],
-      password: Devise.friendly_token,
+      password: SecureRandom.base58(24),
     }
     create(attributes)
   end

@@ -77,6 +77,10 @@ Rails.application.configure do
 
   config.action_mailer.perform_caching = false
 
+  # 메일에 넣는 링크의 주소 (config/sitemap.rb 와 같은 값)
+  site = URI.parse(ENV.fetch('SITE_URL', 'https://cafe.jedaeroweb.co.kr'))
+  config.action_mailer.default_url_options = { host: site.host, port: site.port, protocol: site.scheme }
+
   # Ignore bad email addresses and do not raise email delivery errors.
   # Set this to true and configure the email server for immediate delivery to raise delivery errors.
   # config.action_mailer.raise_delivery_errors = false

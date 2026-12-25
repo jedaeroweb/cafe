@@ -2,14 +2,23 @@ class User < ApplicationRecord
   after_initialize :default_values
 
   include OmniauthAttributesConcern
-  devise :database_authenticatable, :registerable, :recoverable, :validatable, :omniauthable, omniauth_providers: [:kakao, :naver, :twitter, :facebook, :apple, :google_oauth2, :github]
+  has_secure_password
+  include LegacyPassword
+
+  PASSWORD_MIN_LENGTH = 6
+
+  # 정보 수정 화면에서 본인 확인에 쓰는 현재 비밀번호 (저장하지 않는다)
+  attr_accessor :current_password
+
+  normalizes :email, with: ->(email) { email.strip.downcase }
 
   validates_length_of :name, within: 1..60
+  validates :email, presence: true
   validates :email, format: { with: URI::MailTo::EMAIL_REGEXP }, allow_blank: true
   validates_uniqueness_of :email
   validates_length_of :email, within: 4..150, allow_blank: true
   validates_uniqueness_of :phone, allow_blank: true
-  validates_confirmation_of :password, allow_blank: true
+  validates_length_of :password, minimum: PASSWORD_MIN_LENGTH, allow_nil: true
 
   belongs_to :branch
   has_one :point, dependent: :destroy
@@ -23,6 +32,7 @@ class User < ApplicationRecord
   has_many :orders, dependent: :nullify
   has_many :accounts, dependent: :nullify
   has_many :user_authentications, dependent: :destroy
+  has_many :sessions, dependent: :destroy
 
   accepts_nested_attributes_for :user_picture, allow_destroy: true, :reject_if => lambda { |c| c[:picture].blank? }
   accepts_nested_attributes_for :user_authentications, allow_destroy: true
