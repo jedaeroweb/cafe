@@ -1,0 +1,28 @@
+ja:
+  auth:
+    unauthenticated: 'ログインしてから続けてください。'
+    already_authenticated: 'すでにログインしています。'
+    invalid: 'メールアドレスまたはパスワードが正しくありません。'
+    too_many_requests: '試行回数が多すぎます。しばらくしてからもう一度お試しください。'
+    signed_in: 'ログインしました。'
+    signed_out: 'ログアウトしました。'
+    signed_up: 'ようこそ！会員登録が完了しました。'
+    account_updated: 'アカウント情報を更新しました。'
+    account_destroyed: 'アカウントを削除しました。またのご利用をお待ちしています。'
+    password_reset_sent: 'メールアドレスが登録されている場合、パスワード再設定用のリンクをまもなくお送りします。'
+    password_updated: 'パスワードを変更しました。'
+    password_token_invalid: 'パスワード再設定リンクが無効か、期限切れです。もう一度お申し込みください。'
+    omniauth_failure: '%{kind} での認証に失敗しました。理由：%{reason}'
+    mailer:
+      subject: 'パスワード再設定のご案内'
+      greeting: '%{name} 様'
+      instruction: '以下のリンクからパスワードを変更できます。リンクの有効期限は15分です。'
+      action: 'パスワードを変更する'
+      ignore: 'お心当たりがない場合は、このメールを無視してください。'
+  activerecord:
+    attributes:
+      user:
+        current_password: '現在のパスワード'
+  errors:
+    messages:
+      password_too_long: 'は72バイト以内で入力してください'

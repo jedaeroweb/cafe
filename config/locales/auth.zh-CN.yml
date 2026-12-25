@@ -1,0 +1,28 @@
+zh-CN:
+  auth:
+    unauthenticated: '继续操作前请确保您已登录。'
+    already_authenticated: '您已登录。'
+    invalid: '账号或密码错误'
+    too_many_requests: '尝试次数过多，请稍后再试。'
+    signed_in: '登录成功。'
+    signed_out: '退出成功。'
+    signed_up: '欢迎您！您已注册成功。'
+    account_updated: '帐号资料更新成功。'
+    account_destroyed: '再见！您的帐户已成功注销。我们希望很快可以再见到您。'
+    password_reset_sent: '如果您的邮箱存在于我们的数据库中，您将收到一封找回密码的邮件.'
+    password_updated: '密码修改成功。'
+    password_token_invalid: '密码重置链接无效或已过期，请重新申请。'
+    omniauth_failure: '因为%{reason}，所以您无法从%{kind}获得授权。'
+    mailer:
+      subject: '重置密码'
+      greeting: '您好 %{name}！'
+      instruction: '您可以通过下面的链接更改密码。链接在15分钟内有效。'
+      action: '更改我的密码'
+      ignore: '如果您没有要求更改密码，请忽略此电子邮件。'
+  activerecord:
+    attributes:
+      user:
+        current_password: '当前密码'
+  errors:
+    messages:
+      password_too_long: '不能超过72字节'

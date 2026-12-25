@@ -1,0 +1,28 @@
+ko:
+  auth:
+    unauthenticated: '먼저 로그인후 진행해주세요'
+    already_authenticated: '이미 로그인되어 있습니다.'
+    invalid: '아이디나 비밀번호가 맞지않습니다.'
+    too_many_requests: '시도 횟수가 너무 많습니다. 잠시 후 다시 시도해 주세요.'
+    signed_in: '성공적으로 로그인이 되었습니다.'
+    signed_out: '정상적으로 로그아웃 되었습니다.'
+    signed_up: '안녕하세요! 성공적으로 로그인되었습니다.'
+    account_updated: '당신의 계정을 성공적으로 업데이트 하였습니다.'
+    account_destroyed: '잘가세요! 계정이 성공적으로 제거 되었습니다. 다시 볼 수 있기를 바랍니다.'
+    password_reset_sent: '정상적으로 등록된 이메일 주소인 경우, 몇 분 안에 비밀번호 복구 링크주소를 이메일로 받으시게 됩니다.'
+    password_updated: '비밀번호가 성공적으로 변경되었습니다.'
+    password_token_invalid: '비밀번호 재설정 링크가 올바르지 않거나 만료되었습니다. 다시 요청해 주세요.'
+    omniauth_failure: '%{reason}과 같은 이유로 %{kind}로부터 인증받지 못했습니다.'
+    mailer:
+      subject: '비밀번호 재설정 안내'
+      greeting: '%{name}님, 안녕하세요.'
+      instruction: '아래 링크에서 비밀번호를 변경할 수 있습니다. 링크는 15분 동안 유효합니다.'
+      action: '비밀번호 변경'
+      ignore: '비밀번호 변경을 요청하지 않으셨다면 이 메일을 무시하십시오.'
+  activerecord:
+    attributes:
+      user:
+        current_password: '현재 비밀번호'
+  errors:
+    messages:
+      password_too_long: '은(는) 72바이트를 넘을 수 없습니다'
