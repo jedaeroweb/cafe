@@ -51,7 +51,7 @@ gem 'nokogiri', '>= 1.18.9'
 gem 'acts-as-taggable-on'
 gem 'acts_as_commentable_with_threading'
 gem 'acts_as_votable'
-gem 'globalize'
+gem 'globalize', '~> 7.2'
 
 gem 'omniauth'
 gem 'oauth2'
