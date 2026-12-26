@@ -1,0 +1,24 @@
+<%# 메인/관리자 푸터 공용 언어 선택기. 선택하면 language 컨트롤러가 현재 페이지를 그 언어로 다시 연다 %>
+<div id="language-selector" class="dropup" data-controller="language">
+  <% current_lang = current_site_language %>
+  <button type="button" class="footer-lang-toggle" data-bs-toggle="dropdown" aria-expanded="false"
+          aria-label="<%= t(:language_select) %>">
+    <%= lucide_icon(:languages) %>
+    <%= flag_icon(current_lang) %>
+    <span><%= current_lang[:label] %></span>
+    <%= lucide_icon(:chevron_up, size: 14, css: 'footer-lang-caret') %>
+  </button>
+  <ul class="dropdown-menu footer-lang-menu">
+    <% site_languages.each do |lang| %>
+      <% active = lang[:code] == current_lang[:code] %>
+      <li>
+        <%= tag.button type: 'button', class: "dropdown-item#{' active' if active}", lang: lang[:code],
+                       'aria-current': (active ? 'true' : nil),
+                       data: { language_target: 'option', action: 'language#select', language_locale_param: lang[:code] } do %>
+          <span class="d-flex align-items-center gap-2"><%= flag_icon(lang) %><%= lang[:label] %></span>
+          <%= lucide_icon(:check, size: 16) if active %>
+        <% end %>
+      </li>
+    <% end %>
+  </ul>
+</div>

@@ -1,0 +1,8 @@
+<%# 결제방법 이름표 %>
+<% if payments.any? %>
+  <span class="tag-list">
+    <% payments.each do |payment| %><span class="tag"><%= payment.title %></span><% end %>
+  </span>
+<% else %>
+  <%= t(:none) %>
+<% end %>

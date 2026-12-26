@@ -1,0 +1,13 @@
+// 상품 설명: 편집기로 쓴 내용의 공통 모양 (front.scss, admin.scss 양쪽에서 @use)
+
+.trix-content {
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+
+  img { max-width: 100%; height: auto; border-radius: .5rem; }
+  h1 { margin: 0 0 .5rem; font-size: 1.35rem; font-weight: 800; }
+  blockquote { margin: 0 0 1rem; padding-left: 1rem; border-left: 3px solid var(--kiosk-border); color: var(--bs-secondary-color); }
+  pre { padding: .75rem 1rem; border-radius: .5rem; background: var(--kiosk-surface-2); }
+  .attachment { margin: 0 0 1rem; }
+  .attachment__caption { color: var(--bs-secondary-color); font-size: .875rem; text-align: center; }
+}

@@ -1,0 +1,17 @@
+// 한 번만 보이는 메시지 (layouts/_notice, front.scss·admin.scss 양쪽에서 @use)
+
+.flash {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  box-sizing: border-box;
+  margin-bottom: 1rem;
+  padding: .75rem 1rem;
+  border-radius: var(--kiosk-radius);
+  font-weight: 600;
+
+  .material-icons { flex: 0 0 auto; font-size: 1.375rem; }
+  .btn-close { flex: 0 0 auto; padding: .5rem; font-size: .75rem; }
+}
+
+.flash__text { flex: 1; min-width: 0; margin: 0; overflow-wrap: anywhere; }

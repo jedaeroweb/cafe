@@ -1,0 +1,23 @@
+<%# 상세 화면 위쪽: 목록으로 돌아가기, 제목, 수정/삭제 버튼. 권한이 없는 버튼은 나오지 않는다.
+    badge: 제목 옆 상태 [이름, 켜짐] (기본은 표시함/숨김, nil 이면 없음), deletable: 삭제 버튼 여부, title: 제목 (기본은 record.title), delete_path: 삭제 주소 %>
+<% badge = local_assigns.fetch(:badge) { [record.enable ? t(:display) : t(:hidden), record.enable] } %>
+<% deletable = local_assigns.fetch(:deletable, true) && can?(:delete, record) %>
+<div class="page-head detail-head">
+  <div class="detail-head__title">
+    <%= link_to list_path, class: "detail-head__back", title: t(:link_list), "aria-label": t(:link_list) do %>
+      <i class="material-icons" aria-hidden="true">arrow_back</i>
+    <% end %>
+    <h2 class="page-head__title"><%= local_assigns.fetch(:title) { record.title } %></h2>
+    <% if badge %>
+      <span class="status-badge<%= ' status-badge--off' unless badge.last %>"><%= badge.first %></span>
+    <% end %>
+  </div>
+  <div class="detail-head__actions">
+    <% if can? :edit, record %>
+      <%= link_to edit_path, class: "btn btn-primary page-head__action" do %><i class="material-icons" aria-hidden="true">edit</i> <%= t(:edit) %><% end %>
+    <% end %>
+    <% if deletable %>
+      <%= link_to t(:delete), local_assigns.fetch(:delete_path) { url_for([:admin, record]) }, class: "btn btn-outline-danger", data: { turbo_method: :delete, turbo_confirm: confirm } %>
+    <% end %>
+  </div>
+</div>

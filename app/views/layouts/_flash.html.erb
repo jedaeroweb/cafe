@@ -1,0 +1,9 @@
+<%# 메시지 한 개. type: :notice(성공) 또는 :alert/:error(오류) %>
+<% success = type == :notice %>
+<div class="flash alert alert-<%= success ? 'success' : 'danger' %>" role="<%= success ? 'status' : 'alert' %>" data-turbo-temporary
+     data-controller="flash" data-flash-delay-value="<%= success ? 4000 : 8000 %>"
+     data-action="mouseenter->flash#pause mouseleave->flash#resume focusin->flash#pause focusout->flash#resume">
+  <span class="material-icons" aria-hidden="true"><%= success ? 'check_circle' : 'error' %></span>
+  <p id="message-<%= type %>" class="flash__text"><%= message %></p>
+  <button type="button" class="btn-close" data-action="flash#dismiss" aria-label="Close"></button>
+</div>

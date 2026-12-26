@@ -1,0 +1,11 @@
+<%# 목록의 표시/사용 스위치. 수정 권한이 없으면 상태만 보여준다. on, off: 상태 이름 (기본은 표시함/숨김) %>
+<% on = local_assigns.fetch(:on) { t(:display) } %>
+<% off = local_assigns.fetch(:off) { t(:hidden) } %>
+<% input_id = dom_id(record, :display) %>
+<div class="form-check form-switch" data-controller="display-switch"
+     data-display-switch-url-value="<%= url %>"
+     data-display-switch-on-value="<%= on %>" data-display-switch-off-value="<%= off %>">
+  <%= check_box_tag nil, record.id, record.enable, id: input_id, class: "form-check-input", role: "switch", disabled: cannot?(:edit, record),
+                    data: { display_switch_target: "input", action: "display-switch#save" } %>
+  <label class="form-check-label" for="<%= input_id %>" data-display-switch-target="label"><%= record.enable ? on : off %></label>
+</div>

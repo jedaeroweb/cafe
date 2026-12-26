@@ -1,0 +1,17 @@
+<%# 사진 한 장을 올리고, 바꾸고, 지우는 칸. form: 부모 폼, name: 연결 이름 (예: :user_picture) %>
+<% saved = form.object.public_send(name) %>
+<% saved = nil unless saved&.persisted? && saved.picture.present? %>
+<%= form.fields_for name, saved || form.object.class.reflect_on_association(name).klass.new, include_id: false do |pf| %>
+  <div class="form-group">
+    <%= pf.label :picture %>
+    <% if saved %>
+      <div class="picture-list">
+        <label class="picture-list__item">
+          <%= image_tag saved.picture.medium_thumb.url, alt: "" %>
+          <span><%= pf.check_box :_destroy, class: "form-check-input" %> <%= t(:delete) %></span>
+        </label>
+      </div>
+    <% end %>
+    <%= pf.file_field :picture, class: "form-control form-control-lg", accept: "image/png,image/jpeg,image/gif" %>
+  </div>
+<% end %>

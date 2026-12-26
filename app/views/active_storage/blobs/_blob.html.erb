@@ -1,0 +1,15 @@
+<%# 편집기에 넣은 파일. 이미지 변환 프로그램이 없어도 보이도록 원본을 그대로 쓴다 %>
+<figure class="attachment attachment--<%= blob.image? ? "preview" : "file" %> attachment--<%= blob.filename.extension %>">
+  <% caption = blob.try(:caption) %>
+  <% if blob.image? %>
+    <%= image_tag rails_blob_path(blob, only_path: true), alt: caption.presence || blob.filename.to_s, loading: "lazy" %>
+    <% if caption.present? %>
+      <figcaption class="attachment__caption"><%= caption %></figcaption>
+    <% end %>
+  <% else %>
+    <figcaption class="attachment__caption">
+      <%= link_to caption.presence || blob.filename, rails_blob_path(blob, disposition: "attachment", only_path: true) %>
+      <span class="attachment__size"><%= number_to_human_size blob.byte_size %></span>
+    </figcaption>
+  <% end %>
+</figure>

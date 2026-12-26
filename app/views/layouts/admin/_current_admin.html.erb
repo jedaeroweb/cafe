@@ -1,0 +1,6 @@
+<% if current_admin.user_picture&.picture.present? %>
+  <%= image_tag(current_admin.user_picture.picture.small_thumb.url, class: "admin-user__avatar", alt: "") %>
+<% else %>
+  <span class="admin-user__avatar"><%= current_admin.name.to_s.first %></span>
+<% end %>
+<span class="admin-user__name d-none d-sm-inline"><%= current_admin.name %></span>

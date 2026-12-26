@@ -1,0 +1,25 @@
+# 사진 올리기 오류 (carrierwave)
+ko:
+  errors:
+    messages:
+      extension_allowlist_error: "은(는) %{allowed_types} 파일만 올릴 수 있습니다"
+      processing_error: "을(를) 처리하지 못했습니다. 다른 사진을 올려 주세요"
+      rmagick_processing_error: "을(를) 처리하지 못했습니다. 다른 사진을 올려 주세요"
+en:
+  errors:
+    messages:
+      extension_allowlist_error: "must be one of these file types: %{allowed_types}"
+      processing_error: "could not be processed. Please try another picture"
+      rmagick_processing_error: "could not be processed. Please try another picture"
+ja:
+  errors:
+    messages:
+      extension_allowlist_error: "は %{allowed_types} のみアップロードできます"
+      processing_error: "を処理できませんでした。別の画像をお試しください"
+      rmagick_processing_error: "を処理できませんでした。別の画像をお試しください"
+zh-CN:
+  errors:
+    messages:
+      extension_allowlist_error: "只能上传 %{allowed_types} 文件"
+      processing_error: "无法处理，请更换图片"
+      rmagick_processing_error: "无法处理，请更换图片"

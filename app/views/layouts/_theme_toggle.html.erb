@@ -1,0 +1,6 @@
+<%# 메인/관리자 푸터 공용: 누를 때마다 밝은/어두운 테마를 바꾸는 둥근 버튼 %>
+<button type="button" class="footer-theme-toggle" data-controller="theme" data-action="theme#toggle"
+        aria-label="<%= t(:theme_toggle) %>" title="<%= t(:theme_toggle) %>">
+  <%= lucide_icon(:moon, size: 20, css: 'theme-icon-moon') %>
+  <%= lucide_icon(:sun, size: 20, css: 'theme-icon-sun') %>
+</button>
