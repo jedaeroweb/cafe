@@ -1,13 +1,7 @@
 <section id="edit-branch" class="col-12">
-  <div class="row">
-    <h2 class="col-12"><%= t(:edit_branch) %></h2>
+  <div class="page-head edit-form">
+    <h2 class="page-head__title"><%= t(:edit_branch) %></h2>
   </div>
-  <div class="row">
-    <%= render :partial => 'layouts/notice', :locals => { :errors => @branch.errors, :notice => notice, :alert => alert } %>
-  </div>
-  <div class="row">
-    <div class="col-12">
-      <%= render 'form', branch: @branch %>
-    </div>
-  </div>
+  <%= render 'layouts/notice', notice: notice, alert: alert %>
+  <%= render 'form', branch: @branch %>
 </section>

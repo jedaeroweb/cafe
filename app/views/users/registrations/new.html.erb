@@ -50,7 +50,7 @@
             <div>
               <%= pp.label :picture, class: 'form-label' %>
               <span class="text-body-secondary small">(<%= t('signup.optional') %>)</span>
-              <%= pp.file_field :picture, class: 'form-control', accept: 'image/*' %>
+              <%= pp.file_field :picture, class: 'form-control', accept: 'image/png,image/jpeg,image/gif' %>
             </div>
           <% end %>
         </div>

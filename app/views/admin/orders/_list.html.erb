@@ -37,12 +37,14 @@
         <% end  %>
       </tr>
       </thead>
-      <tbody data-i18n-edit="<%= t(:edit) %>" data-i18n-delete="<%= t(:delete) %>" data-i18n-confirm-delete="<%= t(:delete_confirm) %>">
+      <%# 조건으로 찾는 중에는 조건과 맞지 않는 새 주문이 끼어들지 않게 실시간 표시를 끈다 %>
+      <% filtered = %i[payment_id product_id min_payment max_payment].any? { |name| params[name].present? } %>
+      <tbody<% unless filtered %> data-controller="order-feed" data-order-feed-branch-value="<%= session[:branch_id] %>"<% end %> data-i18n-edit="<%= t(:edit) %>" data-i18n-delete="<%= t(:delete) %>" data-i18n-confirm-delete="<%= t(:delete_confirm) %>">
       <% unless @orders.empty? %>
         <% @orders.each do |order| %>
       <tr>
         <td><%=order.id %></td>
-        <td><%=order.user.name %></td>
+        <td><%= order.user&.name || t(:deleted_user) %></td>
         <td>
             <% order.payments.each do |p| %>
             <%=p.title %>
@@ -50,7 +52,7 @@
         </td>
         <td>
           <% order.order_products.each do |op| %>
-          <%=op.product.title %>
+          <%= op.product&.title %>
             <% end  %>
         </td>
         <td class="text-end"<% unless order.enable %> style="text-decoration:line-through"<% end %>>

@@ -38,6 +38,19 @@ class AuthenticationTest < ActionDispatch::IntegrationTest
     assert_redirected_to new_user_session_path
   end
 
+  test "signs out by visiting the logout address" do
+    login
+    get "/users/logout"
+    assert_redirected_to new_user_session_path
+    assert_equal 0, @user.sessions.count
+    get root_path
+    assert_redirected_to new_user_session_path
+
+    # 로그인하지 않은 상태에서 열어도 오류가 나지 않는다
+    get "/users/logout"
+    assert_redirected_to new_user_session_path
+  end
+
   test "rejects wrong passwords and malformed parameters" do
     [{ user: { email: @user.email, password: "wrong" } }, { user: { email: @user.email } }, { user: "x" }, {}].each do |params|
       post user_session_path, params: params
@@ -64,9 +77,10 @@ class AuthenticationTest < ActionDispatch::IntegrationTest
   end
 
   test "admin access ends with the login session" do
-    admin = Admin.create!(branch: @branch, name: "관리자", role_admin_attributes: { role_id: 1 })
-    UserAdmin.create!(user: @user, admin: admin)
+    UserAdmin.create!(user: @user, role_id: 1)
     login
+    get root_path
+    assert_select ".site-header a#admin-link[href=?]", admin_admin_root_path
     get admin_admin_root_path
     assert_response :success
     assert_select "#p_logout"
@@ -76,13 +90,58 @@ class AuthenticationTest < ActionDispatch::IntegrationTest
     assert_redirected_to new_user_session_path
   end
 
+  test "admins edit their own information from the header" do
+    Role.create!(id: 4, title: "운영자", role: "operator")
+    UserAdmin.create!(user: @user, role_id: 1)
+    login
+    get admin_admin_root_path
+    assert_select "a#admin-info[href=?]", edit_admin_admin_path(@user)
+    assert_select ".admin-footer .footer-lang-menu button", 4
+
+    get edit_admin_admin_path(@user)
+    assert_response :success
+    assert_select "input[type=email][name='user[email]']"
+    assert_select ".edit-form__who strong", @user.name
+
+    patch admin_admin_path(@user), params: { user: { name: "바뀜", phone: "010-1234-5678", birthday: "1990-01-02" } }
+    assert_redirected_to admin_admin_path(@user)
+    @user.reload
+    assert_equal ["바뀜", "010-1234-5678", Date.new(1990, 1, 2)], [@user.name, @user.phone, @user.birthday]
+
+    patch admin_admin_path(@user), params: { user: { name: "" } }
+    assert_response :unprocessable_content
+    assert_select ".alert-danger"
+    assert_select ".edit-form__who strong", "바뀜"
+
+    # 관리자 수정 권한이 없는 역할은 이름만 보인다
+    @user.user_admin.update!(role_id: 4)
+    get admin_admin_root_path
+    assert_select "span#admin-info", /바뀜/
+    assert_select "a#admin-info", 0
+  end
+
+  test "members without an admin do not see the admin link" do
+    get new_user_session_path
+    assert_select "#admin-link", 0
+    assert_select "#logout-link", 0
+    assert_select "footer .footer-lang-menu button", 4
+
+    login
+    get root_path
+    assert_response :success
+    assert_select "#admin-link", 0
+    assert_select ".site-header a#user-info[href=?]", edit_user_registration_path, /회원/
+    assert_select ".site-header #logout-link[title][data-turbo-method=delete]"
+    assert_select "footer .footer-lang-menu button.active", text: /한국어/
+  end
+
   test "signs up with a new store" do
     params = { title: "새 매장", user: { name: "점주", email: "new@example.com", password: "a12345", password_confirmation: "nope" } }
     assert_no_difference(["User.count", "Company.count"]) { post user_registration_path, params: params }
     assert_response :unprocessable_content
 
     params[:user][:password_confirmation] = "a12345"
-    assert_difference(["User.count", "Company.count", "Admin.count"]) { post user_registration_path, params: params }
+    assert_difference(["User.count", "Company.count", "UserAdmin.count"]) { post user_registration_path, params: params }
     assert_redirected_to root_path
     get admin_admin_root_path
     assert_response :success
@@ -150,16 +209,26 @@ class AuthenticationTest < ActionDispatch::IntegrationTest
   end
 
   test "signs in with a linked social account" do
-    provider = AuthenticationProvider.create!(name: "google_oauth2")
-    UserAuthentication.create!(user: @user, authentication_provider: provider, uid: "42")
-    OmniAuth.config.test_mode = true
-    OmniAuth.config.mock_auth[:google_oauth2] = OmniAuth::AuthHash.new(provider: "google_oauth2", uid: "42", info: { email: "x@example.com", name: "x" })
-
-    post user_omniauth_authorize_path(:google_oauth2)
-    assert_redirected_to user_omniauth_callback_url(:google_oauth2)
-    follow_redirect!
+    social_login
     assert_redirected_to root_path
     assert_equal 1, @user.sessions.count
+
+    # 관리자와 연결되지 않은 회원은 SNS 로그인으로도 관리자 화면에 들어갈 수 없다
+    get root_path
+    assert_select "#admin-link", 0
+    get admin_admin_root_path
+    assert_redirected_to new_user_session_path
+  end
+
+  test "admins can open the admin page after a social login" do
+    UserAdmin.create!(user: @user, role_id: 1)
+    social_login
+    assert_equal @branch.id, session[:branch_id]
+
+    get root_path
+    assert_select "#admin-link"
+    get admin_admin_root_path
+    assert_response :success
   end
 
   test "social login failure returns to the login page" do
@@ -171,6 +240,17 @@ class AuthenticationTest < ActionDispatch::IntegrationTest
   end
 
   private
+
+  def social_login
+    provider = AuthenticationProvider.create!(name: "google_oauth2")
+    UserAuthentication.create!(user: @user, authentication_provider: provider, uid: "42")
+    OmniAuth.config.test_mode = true
+    OmniAuth.config.mock_auth[:google_oauth2] = OmniAuth::AuthHash.new(provider: "google_oauth2", uid: "42", info: { email: "x@example.com", name: "x" })
+
+    post user_omniauth_authorize_path(:google_oauth2)
+    assert_redirected_to user_omniauth_callback_url(:google_oauth2)
+    follow_redirect!
+  end
 
   def login(email: @user.email, password: "a12345")
     post user_session_path, params: { user: { email: email, password: password } }

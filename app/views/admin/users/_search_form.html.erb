@@ -45,7 +45,7 @@
     <label for="s_product"><%=t(:group,scope:[:activerecord,:models]) %></label>
     <div class="row">
       <div class="col-12 col-lg-6">
-      <%= select_tag :product_category_id,options_from_collection_for_select(ProductCategory.where(:branch_id=>session[:branch_id],:enable=>true).all, 'id', 'title',nil),{:class=>"form-select",include_blank: t(:all)} %>
+      <%= select_tag :product_category_id,options_from_collection_for_select(ProductCategory.where(:branch_id=>session[:branch_id],:enable=>true).ordered, 'id', 'title',nil),{:class=>"form-select",include_blank: t(:all)} %>
       </div>
     </div>
   </div>

@@ -21,6 +21,7 @@ module OmniConcern
 
   def sign_in_and_redirect(user)
     start_new_session_for(user)
+    start_admin_session_for(user)
     redirect_to after_authentication_path
   end
 

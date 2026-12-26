@@ -69,7 +69,7 @@ class Admin::GroupsController < Admin::AdminController
 
   # Use callbacks to share common setup or constraints between actions.
   def set_group
-    @group = Group.find(params[:id])
+    @group = Group.where(branch_id: session[:branch_id]).find(params[:id])
   end
 
   # Only allow a list of trusted parameters through.

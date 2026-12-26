@@ -1,16 +1,6 @@
-<div id="messages" class="row">
-  <div class="col-12">
-    <% if notice %>
-      <div class="alert alert-success" role="alert">
-        <button type="button" class="btn-close close" data-bs-dismiss="alert" aria-label="Close"></button>
-        <p id="message-notice"><%= notice %></p>
-      </div>
-    <% end %>
-    <% if alert %>
-      <div class="alert alert-danger" role="alert">
-        <button type="button" class="btn-close close" data-bs-dismiss="alert" aria-label="Close"></button>
-        <p id="message-alert"><%= alert %></p>
-      </div>
-    <% end %>
-  </div>
+<%# 저장 완료, 오류 등 한 번만 보이는 메시지. 몇 초 뒤 flash 컨트롤러가 흐려지게 한 다음 접어서 없앤다 %>
+<div id="messages">
+  <% %i[notice alert error].each do |type| %>
+    <%= render 'layouts/flash', type: type, message: flash[type] if flash[type].present? %>
+  <% end %>
 </div>

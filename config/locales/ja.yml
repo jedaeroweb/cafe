@@ -27,9 +27,49 @@ ja:
     error_header: '%{count}件の項目を確認してください。'
     default_company: 'マイストア'
     default_branch: '本店'
-    default_admin_name: '%{company} 管理者'
 
   title: 'ちゃんとweb カフェ'
+  theme_toggle: 'ライト/ダークテーマ切り替え'
+  go_to_admin: '管理画面へ'
+  language_select: '言語を選択'
+  edit_my_info: '自分の情報を編集'
+  message_saved: '保存しました。'
+  edit_user: '会員編集'
+  new_member: '会員追加'
+  recent_orders: '最近の注文'
+  password_change_hint: '変更するときだけ入力してください。'
+  no_group: 'グループなし'
+  message_deleted: '削除しました。'
+  regular_member: '一般会員'
+  role_hint: '権限を選ぶと管理画面に入れるようになります。'
+  admin_revoke_confirm: '管理者権限を解除しますか？会員アカウントと注文は残ります。'
+  admin_revoked: '管理者権限を解除しました。'
+  search_filter_count: '条件 %{count}件'
+  current_branch: '現在使用中'
+  switch_branch: 'この支店に切り替え'
+  switch_branch_hint: '現在は別の支店を管理しています。切り替えると、この支店の注文・商品・会員を管理できます。'
+  branch_switched: '支店を切り替えました。'
+  branch_settings: '支店設定'
+  branch_list: '支店一覧'
+  there_are_n_branches: "支店が <strong class=\"mark\">%{count}件</strong> あります"
+  payment_amount: '決済額'
+  min_amount: '最小'
+  max_amount: '最大'
+  reset_search: 'リセット'
+  user_type_without_points: '会員メニューとポイント決済を使いません'
+  use_product_category_hint: '商品を分類ごとに表示します'
+  use_group_hint: '会員をグループに分けて管理します'
+  use_unique_number_hint: '固有番号で会員を検索できます'
+  new_branch: '支店登録'
+  edit_branch: '支店編集'
+  deleted_user: '削除された会員'
+  product_has_orders: '注文履歴のある商品は削除できません。代わりに表示をオフにしてください。'
+  product_category_has_orders: '注文履歴のある商品を含む分類は削除できません。代わりに表示をオフにしてください。'
+  branch_has_orders: '注文履歴のある支店は削除できません。'
+  cannot_delete_self: 'ログイン中の自分のアカウントはここでは削除できません。'
+  cannot_delete_own_branch: '自分のアカウントが属する支店は削除できません。'
+  sort_handle: 'ドラッグして並べ替え'
+  save_failed: '保存できませんでした。もう一度お試しください。'
   language: '言語'
   theme : '테마'
   korean: '한국어'
@@ -69,7 +109,6 @@ ja:
   search_user : "회원검색"
   select_user : "회원선택"
   select_product : "商品選択"
-  deleted_user: '삭제된 회원'
   unique_number : '고유번호'
   name : "이름"
   phone : "전화번호"
@@ -80,6 +119,8 @@ ja:
   transaction_date: '거래일'
   display: '표시함'
   hidden: '숨김'
+  enabled: '使用する'
+  disabled: '使用しない'
   none: '없음'
   use: '사용'
   not_use: '사용안함'
@@ -128,10 +169,8 @@ ja:
   next_month : '다음달'
 
   no_data : '해당 데이터가 없습니다.'
-  no_group: '그룹없음'
   no_phone: '전화번호 미입력'
   not_insert : '미입력'
-  there_are_n_accounts: "정산 내역이 <strong class=\"mark\">%{count}개</strong> 있습니다"
   there_are_n_orders: "주문 내역이 <strong class=\"mark\">%{count}개</strong> 있습니다"
   there_are_n_products : "상품 내역이 <strong class=\"mark\">%{count}개</strong> 있습니다"
   there_are_n_product_categories : "상품분류 내역이 <strong class=\"mark\">%{count}개</strong> 있습니다"
@@ -139,7 +178,6 @@ ja:
   there_are_n_groups: "그룹이 <strong class=\"mark\">%{count}개</strong> 있습니다"
   there_are_n_users : "회원이 <strong class=\"mark\">%{count}명</strong> 있습니다"
   there_are_n_admins : "관리자가 <strong class=\"mark\">%{count}명</strong> 있습니다"
-  there_are_n_branches : "지점이 <strong class=\"mark\">%{count}개</strong> 있습니다"
 
   success_title : '처리되었습니다'
   error_title : '죄송합니다'
@@ -151,29 +189,24 @@ ja:
   link_new: '새로작성'
   link_show: '상세보기'
 
-  new_product_category: '상품분류등록'
-  edit_product_category:  '상품분류수정'
-  new_product: '상품등록'
-  edit_product:  '상품수정'
-  new_admin: '관리자등록'
-  edit_admin:  '관리자수정'
+  new_product_category: '商品分類登録'
+  edit_product_category: '商品分類編集'
+  new_product: '商品登録'
+  edit_product: '商品編集'
+  new_admin: '管理者登録'
+  edit_admin: '管理者編集'
   new_point: '포인트등록'
   edit_point:  '포인트수정'
   new_user: '会員登録'
-  new_branch: '지점등록'
   new_group: '그룹등록'
   edit_group: '그룹수정'
 
-  edit_user: ''
-  edit_branch: '지점수정'
 
   group_list: '그룹목록'
   product_list: '상품목록'
-  product_category_list: '상품분류목록'
-  account_list: '정산목록'
+  product_category_list: '商品分類一覧'
   point_list: '포인트목록'
   user_list: '회원목록'
-  branch_list: '지점목록'
   admin_list: '관리자목록'
 
   views :
@@ -391,36 +424,36 @@ ja:
       point : '포인트'
       admin : '관리자'
     attributes :
+      user_admin:
+        role: '権限'
+        role_id: '権限'
+      user/user_admin:
+        role: '権限'
+      user/user_picture:
+        picture: 'プロフィール写真'
+      branch/branch_picture:
+        picture: '画像'
+      branch_picture:
+        picture: '画像'
+      branch_setting:
+        use_unique_number: '固有番号を使用'
+        use_product_category: '商品分類を使用'
+        use_group: '会員グループを使用'
+      branch_setting_user_type:
+        user_type_id: '会員の利用形態'
+      branch/branch_setting:
+        branch_setting_payments: '決済方法'
       company :
         title : '会社(団体)名'
       branch :
-        title : '지점명'
-        admins_count: '관리자수'
-        users_count: '회원수'
-        products_count: '제품수'
-        orders_count: '주문수'
-        enable : '사용여부'
-        updated_at: '수정일시'
-        created_at: '생성일시'
-      branch_picture:
-        picture: '이미지'
-      branch_setting:
-        use_unique_number: '고유번호사용'
-        use_product_category: '상품분류사용'
-        use_group: '회원그룹사용'
-      branch_setting_user_type:
-        user_type_id: '사용회원형태'
-      admin :
-        name : '이름'
-        email : '이메일'
-        password : '비밀번호'
-        password_confirmation : '비밀번호확인'
-        current_password : '현재비밀번호'
-        sign_in_count : '로그인수'
-        updated_at: '수정일시'
-        created_at: '생성일시'
-      admin_picture :
-        picture : '사진'
+        title : '支店名'
+        admins_count: '管理者数'
+        users_count: '会員数'
+        products_count: '商品数'
+        orders_count: '注文数'
+        enable: '使用状態'
+        updated_at: '更新日'
+        created_at: '作成日'
       account :
         account_category_id : '거래내용'
         user_id : '회원'
@@ -431,20 +464,21 @@ ja:
         updated_at : '수정일시'
         created_at : '생성일시'
       product_category :
-        title : '분류명'
-        order_no : '순서'
-        products_count : '해당상품수'
-        enable : '표시'
+        title : '分類名'
+        order_no : '順序'
+        products_count : '商品数'
+        enable : '表示'
         updated_at : '수정일시'
         created_at : '생성일시'
       product :
-        product_category_id: '상품분류'
-        title : '상품명'
-        price : '가격'
-        order_no : '순서'
-        enable : '표시'
+        product_category_id : '商品分類'
+        title : '商品名'
+        price : '価格'
+        order_no : '順序'
+        enable : '表示'
         updated_at : '수정일시'
         created_at : '생성일시'
+        content : '商品説明'
       product_picture :
         picture : '이미지'
       point :
@@ -452,11 +486,12 @@ ja:
         updated_at : '수정일시'
         created_at : '생성일시'
       order :
+        payment: '決済額'
         user_id : '회원'
         original_price : '원가'
         discount : '할인'
         total_price : '판매가'
-        total_payment : '결재액'
+        total_payment : '決済額'
         last_transaction_date : '최종거래일'
         updated_at : '수정일시'
         created_at : '생성일시'
@@ -476,7 +511,7 @@ ja:
         password_confirmation : 'パスワード(確認)'
         birthday : '誕生日'
         address : '住所'
-        enable : '표시'
+        enable : '使用'
         updated_at : '수정일시'
         created_at : '생성일시'
       user_picture:

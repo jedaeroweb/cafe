@@ -10,10 +10,10 @@ class ProductsController < ApplicationController
     condition = { branch_id: current_user[:branch_id] }
 
     if @current_branch_setting.use_product_category
-      @product_categories = ProductCategory.where(condition)
+      @product_categories = ProductCategory.where(condition).ordered
 
       if params[:product_category_id]
-        @product_category = ProductCategory.find(params[:product_category_id])
+        @product_category = @product_categories.find(params[:product_category_id])
       else
         unless @product_categories.empty?
           @product_category = @product_categories.first
@@ -26,7 +26,7 @@ class ProductsController < ApplicationController
     end
 
     @product_count = Product.where(condition).count
-    @products = Product.where(condition).page(params[:page]).per(params[:per_page]).order('id desc')
+    @products = Product.where(condition).page(params[:page]).per(params[:per_page]).ordered
   end
 
   # GET /Products/1
@@ -48,7 +48,7 @@ class ProductsController < ApplicationController
   end
 
   def set_product
-    @product = Product.find(params[:id])
+    @product = Product.where(branch_id: current_user.branch_id).find(params[:id])
   end
 
 end

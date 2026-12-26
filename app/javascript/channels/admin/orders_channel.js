@@ -1,21 +1,25 @@
 import consumer from "channels/consumer"
 
-consumer.subscriptions.create(
-    { channel: "Admin::OrdersChannel" },
-    {
-      received(data) {
-        console.log("New order received:", data)
-
-        if (data.event === "order_created") {
-          prependOrderRow(data)
+// 열려 있는 주문 목록의 지점 주문만 받는다 (controllers/order_feed_controller.js)
+export function subscribeToOrders(branchId, tbody) {
+    return consumer.subscriptions.create(
+        { channel: "Admin::OrdersChannel", branch_id: branchId },
+        {
+            received(data) {
+                if (data.event === "order_created") prependOrderRow(tbody, data)
+            }
         }
-      }
-    }
-)
+    )
+}
 
-function prependOrderRow(order) {
-    const container = document.querySelector("#orders-table tbody")
+// 회원 이름은 회원이 직접 정하는 값이므로 HTML 로 해석되지 않게 한다
+function escapeHtml(value) {
+    const element = document.createElement("div")
+    element.textContent = value ?? ""
+    return element.innerHTML
+}
 
+function prependOrderRow(container, order) {
     const tEdit   = container.dataset.i18nEdit
     const tDelete = container.dataset.i18nDelete
     const tConfirmDelete = container.dataset.i18nConfirmDelete
@@ -24,14 +28,14 @@ function prependOrderRow(order) {
 
     row.innerHTML = `
     <td>${order.order_id}</td>
-    <td>${order.user_name}</td>
-    <td>${order.payments.join(" ")}</td>
-    <td>${order.products.join(" ")}</td>
+    <td>${escapeHtml(order.user_name)}</td>
+    <td>${escapeHtml(order.payments.join(" "))}</td>
+    <td>${escapeHtml(order.products.join(" "))}</td>
     <td class="text-right">${order.payment}</td>
     <td class="text-right d-none d-sm-table-cell">${order.created_at}</td>
     <td class="text-center">
-        <a class="btn btn-secondary" href="/admin/orders/${order.id}/edit">${tEdit}</a>
-        <a data-turbo-confirm="${tConfirmDelete}" data-turbo-method="delete" class="btn btn-danger" rel="nofollow" href="/admin/orders/${order.id}">${tDelete}</a>
+        <a class="btn btn-secondary" href="/admin/orders/${order.order_id}/edit">${tEdit}</a>
+        <a data-turbo-confirm="${tConfirmDelete}" data-turbo-method="delete" class="btn btn-danger" rel="nofollow" href="/admin/orders/${order.order_id}">${tDelete}</a>
     </td>
   `
 

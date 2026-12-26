@@ -76,19 +76,8 @@ branch_setting.save!
 #User.create!(id: 28, branch_id: 1, email: nil, password: nil, password_confirmation: nil, name: '사용자3', phone: '333-7777')
 #User.create!(id: 29, branch_id: 1, email: nil, password: nil, password_confirmation: nil, name: '사용자4', phone: '444-8888')
 
-Admin.create!(id: 1, branch_id: 1, name: '잠자는-사자', role_admin_attributes: { role_id: 1 })
-Admin.create!(id: 2, branch_id: 1, name: '트레이너', role_admin_attributes: { role_id: 3 })
-Admin.create!(id: 3, branch_id: 1, name: 'FC',role_admin_attributes: { role_id: 3 })
-
-RoleAdmin.create!(role_id: 1, admin_id: 1)
-RoleAdmin.create!(role_id: 1, admin_id: 2)
-RoleAdmin.create!(role_id: 2, admin_id: 3)
-#RoleAdmin.create!(role_id: 3, admin_id: 4)
-#RoleAdmin.create!(role_id: 4, admin_id: 5)
-
-UserAdmin.create!(user_id: 1, admin_id: 1)
-#UserAdmin.create!(user_id: 5, admin_id: 2)
-#UserAdmin.create!(user_id: 9, admin_id: 3)
+# UserAdmin 이 있는 회원이 관리자다
+UserAdmin.create!(user_id: 1, role_id: 1)
 
 AccountCategory.create!(id: 1, title: '구입', enable: true)
 AccountCategory.create!(id: 2, title: '수정', enable: true)
@@ -114,7 +103,7 @@ Product.create!(id: 4, branch_id: 1, product_category_id: 2, title: '콜라', pr
 Product.create!(id: 5, branch_id: 1, product_category_id: 2, title: '사이다', price: 2000, enable: true)
 Product.create!(id: 6, branch_id: 1, product_category_id: 3, title: '라면', price: 2000, enable: true)
 Product.create!(id: 7, branch_id: 1, product_category_id: 3, title: '빵', price: 2000, enable: true)
-Product.create!(id: 8, branch_id: 2, product_category_id: 3, title: '과자', price: 2000, enable: true)
+Product.create!(id: 8, branch_id: 1, product_category_id: 3, title: '과자', price: 2000, enable: true)
 Product.create!(id: 9, branch_id: 2, product_category_id: 4, title: '아메리카노', price: 2000, enable: true)
 Product.create!(id: 10, branch_id: 2, product_category_id: 4, title: '라떼', price: 2000, enable: true)
 Product.create!(id: 11, branch_id: 2, product_category_id: 5, title: '사이다', price: 2000, enable: true)

@@ -2,7 +2,7 @@ import { Controller } from "@hotwired/stimulus"
 
 // 기간 라디오(오늘/1주/1개월/…/전체) 선택 시 시작일·종료일 채우기
 export default class extends Controller {
-  static targets = ["start", "end"]
+  static targets = ["start", "end", "period"]
 
   select(event) {
     const value = event.target.value
@@ -20,6 +20,16 @@ export default class extends Controller {
     start.setDate(end.getDate() - days)
 
     this.fill(this.format(start), this.format(end))
+  }
+
+  // 기간을 고르면 바로 검색한다 (이 동작을 연결한 화면만)
+  submit() {
+    this.element.requestSubmit()
+  }
+
+  // 날짜를 직접 바꾸면 고른 기간과 맞지 않으므로 선택을 푼다
+  clearPeriod() {
+    this.periodTargets.forEach((radio) => { radio.checked = false })
   }
 
   fill(start, end) {

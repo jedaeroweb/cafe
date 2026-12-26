@@ -47,10 +47,10 @@ class DemoLoginTest < ActionDispatch::IntegrationTest
     admin = create_user("owner@example.com", @branch)
     make_admin(admin)
     post user_session_path, params: { user: { email: admin.email, password: "a12345" } }
-    assert session[:admin_id]
+    assert session[:branch_id]
 
     post demo_session_path
-    assert_nil session[:admin_id]
+    assert_nil session[:branch_id]
   end
 
   test "demo account cannot be deleted or edited" do
@@ -94,7 +94,6 @@ class DemoLoginTest < ActionDispatch::IntegrationTest
 
   def make_admin(user)
     Role.create!(id: 1, title: "전체관리자", role: "super_administrator")
-    admin = Admin.create!(branch: user.branch, name: "관리자", role_admin_attributes: { role_id: 1 })
-    UserAdmin.create!(user: user, admin: admin)
+    UserAdmin.create!(user: user, role_id: 1)
   end
 end

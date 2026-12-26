@@ -31,8 +31,55 @@ en:
       other: 'Please check the following %{count} items:'
     default_company: 'My Store'
     default_branch: 'Main Store'
-    default_admin_name: '%{company} Admin'
 
+  theme_toggle: 'Toggle light/dark theme'
+  go_to_admin: 'Go to admin'
+  language_select: 'Select language'
+  edit_my_info: 'Edit my info'
+  message_saved: 'Saved.'
+  edit_user: 'Edit member'
+  new_member: 'New member'
+  recent_orders: 'Recent orders'
+  password_change_hint: 'Fill in only to change it.'
+  no_group: 'No group'
+  message_deleted: 'Deleted.'
+  regular_member: 'Regular member'
+  role_hint: 'Choosing a role gives access to the admin pages.'
+  admin_revoke_confirm: 'Remove admin access? The member account and orders are kept.'
+  admin_revoked: 'Admin access removed.'
+  search_filter_count: 'Filters: %{count}'
+  current_branch: 'Current'
+  switch_branch: 'Switch to this branch'
+  switch_branch_hint: 'You are managing another branch. Switch to manage the orders, products and members of this one.'
+  branch_switched: 'Switched branch.'
+  branch_settings: 'Branch settings'
+  branch_list: 'Branches'
+  there_are_n_branches: "<strong class=\"mark\">%{count}</strong> branches"
+  payment_amount: 'Payment amount'
+  min_amount: 'Min'
+  max_amount: 'Max'
+  reset_search: 'Reset'
+  user_type_without_points: 'Without the member menu and point payment'
+  use_product_category_hint: 'Show products by category'
+  use_group_hint: 'Organize members into groups'
+  use_unique_number_hint: 'Find members by unique number'
+  new_branch: 'Add branch'
+  edit_branch: 'Edit branch'
+  deleted_user: 'Deleted member'
+  product_has_orders: 'Products with past orders cannot be deleted. Turn off display to hide them instead.'
+  product_category_has_orders: 'Categories containing products with past orders cannot be deleted. Turn off display to hide them instead.'
+  branch_has_orders: 'Branches with orders cannot be deleted.'
+  cannot_delete_self: 'You cannot delete your own account here.'
+  cannot_delete_own_branch: 'You cannot delete the branch your account belongs to.'
+  sort_handle: 'Drag to reorder'
+  save_failed: 'Could not save. Please try again.'
+  new_product_category: 'New category'
+  edit_product_category: 'Edit category'
+  product_category_list: 'Categories'
+  new_product: 'New product'
+  edit_product: 'Edit product'
+  edit_admin: 'Edit admin'
+  new_admin: 'New admin'
   language: 'language'
   korean: '한국어'
   chineses: '汉语'
@@ -61,6 +108,8 @@ en:
   transaction_date : 'transaction date'
   display : 'display'
   hidden : 'hidden'
+  enabled: 'Enabled'
+  disabled: 'Disabled'
 
   confirm : 'confirm'
   sign : 'sign'
@@ -120,7 +169,6 @@ en:
 
   no_data : '해당 데이터가 없습니다.'
   not_insert : '미입력'
-  there_are_n_accounts: "정산 내역이 <strong class=\"mark\">%{count}개</strong> 있습니다"
   there_are_n_orders: "주문 내역이 <strong class=\"mark\">%{count}개</strong> 있습니다"
   there_are_n_products : "상품 내역이 <strong class=\"mark\">%{count}개</strong> 있습니다"
   there_are_n_product_categories : "상품분류 내역이 <strong class=\"mark\">%{count}개</strong> 있습니다"
@@ -359,24 +407,43 @@ en:
       product_category: 'product category'
       product: 'product'
       order: 'order'
+      group: 'group'
       user: 'user'
       account: 'account'
       point : 'point'
       operator : 'operator'
       branch : 'branch'
     attributes :
+      user_admin:
+        role: 'Role'
+        role_id: 'Role'
+      user/user_admin:
+        role: 'Role'
+      user/user_picture:
+        picture: 'Profile photo'
+      branch/branch_picture:
+        picture: 'Image'
+      branch_picture:
+        picture: 'Image'
+      branch_setting:
+        use_unique_number: 'Use unique numbers'
+        use_product_category: 'Use product categories'
+        use_group: 'Use member groups'
+      branch_setting_user_type:
+        user_type_id: 'Member type'
+      branch/branch_setting:
+        branch_setting_payments: 'Payment method'
       company :
         title : 'Company name'
       branch :
-        title : 'branch'
-      admin :
-        name : 'name'
-        email : 'email'
-        password : 'password'
-        password_confirmation : 'password confirmation'
-        password_confirmation : 'current password'
-      admin_picture :
-        picture : 'picture'
+        title : 'Branch name'
+        admins_count: 'Admins'
+        users_count: 'Members'
+        products_count: 'Products'
+        orders_count: 'Orders'
+        enable: 'In use'
+        updated_at: 'Updated'
+        created_at: 'Created'
       operator :
         name : ' name'
         email : 'E-Mail'
@@ -399,7 +466,7 @@ en:
         title : 'product category'
         order_no : 'order no'
         products_count : 'products count'
-        display : 'display'
+        enable : 'display'
         updated_at : 'updated at'
         created_at : 'created at'
       product :
@@ -407,9 +474,10 @@ en:
         title : 'title'
         price : 'price'
         order_no : 'order no'
-        display : 'display'
+        enable : 'display'
         updated_at : 'updated at'
         created_at : 'created at'
+        content : 'description'
       product_picture :
         picture : 'picture'
       point :
@@ -435,7 +503,7 @@ en:
         password_confirmation : 'Password confirmation'
         birthday : 'Birthday'
         address : 'Address'
-        display : 'display'
+        enable : 'Enabled'
         updated_at : 'updated at'
         created_at : 'created at'
       user_picture :

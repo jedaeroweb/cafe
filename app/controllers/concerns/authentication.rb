@@ -3,7 +3,7 @@ module Authentication
   extend ActiveSupport::Concern
 
   included do
-    helper_method :current_user, :user_signed_in?
+    helper_method :current_user, :user_signed_in?, :current_admin, :admin_signed_in?
   end
 
   private
@@ -14,6 +14,15 @@ module Authentication
 
   def user_signed_in?
     current_user.present?
+  end
+
+  # UserAdmin 이 있는 회원이 관리자다. 권한을 해제하면 바로 관리자 화면을 쓸 수 없다
+  def current_admin
+    current_user if current_user&.admin?
+  end
+
+  def admin_signed_in?
+    current_admin.present?
   end
 
   def resume_session
@@ -39,7 +48,7 @@ module Authentication
     session.delete(:return_to_after_authenticating) || root_path
   end
 
-  # 이전 로그인의 admin_id 등이 남지 않도록 세션을 비우고 시작한다
+  # 이전 로그인의 branch_id 등이 남지 않도록 세션을 비우고 시작한다
   def start_new_session_for(user)
     keep = session.to_hash.slice('locale', 'return_to_after_authenticating')
     Current.session&.destroy
@@ -51,12 +60,9 @@ module Authentication
     cookies.signed[:session_id] = { value: Current.session.id, httponly: true, same_site: :lax }
   end
 
-  # 관리자와 연결된 회원이면 관리자 화면도 쓸 수 있게 한다
+  # 관리자 화면은 본인 지점에서 시작한다
   def start_admin_session_for(user)
-    return unless user.admin
-
-    session[:branch_id] = user.branch_id
-    session[:admin_id] = user.admin.id
+    session[:branch_id] = user.branch_id if user.admin?
   end
 
   def terminate_session

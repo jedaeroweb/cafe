@@ -20,6 +20,9 @@
   $border-radius-lg: .75rem
 );
 @use "order";
+@use "footer_controls";
+@use "rich_text";
+@use "flash";
 
 @font-face {
   font-family: 'Nanum Gothic';
@@ -248,7 +251,6 @@ mark, rp, rt, ruby, summary, time {display:inline;}
 .show-bottom-menu {border-top:1px solid #ccc;padding:10px 0}
 .login-box {margin:10px auto}
 #sl_login_form {margin-top:10px }
-#account_search_form {margin-top:10px}
 .form-submit {padding:0;}
 .sub-nav {
   margin-bottom:20px
@@ -375,7 +377,7 @@ mark, rp, rt, ruby, summary, time {display:inline;}
 .site-header__side--end { justify-content: flex-end; }
 
 .site-header__back,
-#language-selector > a {
+.site-header__icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -388,7 +390,46 @@ mark, rp, rt, ruby, summary, time {display:inline;}
   &:hover { background: var(--kiosk-surface-2); color: var(--bs-body-color); text-decoration: none; }
 }
 
-.site-header__back { width: 2.5rem; padding: 0; }
+.site-header__back,
+.site-header__icon { width: 2.5rem; padding: 0; }
+
+.site-header__user {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  min-width: 0;
+  min-height: 2.5rem;
+  padding: 0 .6rem 0 .35rem;
+  border-radius: 999px;
+  font-weight: 600;
+
+  &, &:visited { color: var(--bs-body-color); }
+  &:hover { background: var(--kiosk-surface-2); color: var(--bs-body-color); text-decoration: none; }
+}
+
+.site-header__avatar {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: rgba(var(--bs-primary-rgb), .14);
+  color: var(--bs-primary-text-emphasis);
+  font-weight: 800;
+  object-fit: cover;
+}
+
+.site-header__name {
+  max-width: 10rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  // 좁은 화면에서는 첫 글자(사진)만 보인다
+  @media (max-width: 767px) { display: none; }
+}
 
 #mom { flex: 1 0 auto; width: 100%; }
 #main { padding-top: 1.5rem; padding-bottom: 2rem; }
@@ -402,7 +443,6 @@ footer {
 
   address { margin: 0; line-height: 1.8; }
   a, a:visited { color: var(--bs-secondary-color); }
-  #theme-selector > a { color: var(--bs-secondary-color); }
 }
 
 @media (min-width: 1200px) {

@@ -29,8 +29,55 @@ zh-CN:
     error_header: '请检查以下 %{count} 项内容。'
     default_company: '我的店铺'
     default_branch: '总店'
-    default_admin_name: '%{company} 管理员'
 
+  theme_toggle: '切换明暗主题'
+  go_to_admin: '前往管理页面'
+  language_select: '选择语言'
+  edit_my_info: '修改我的信息'
+  message_saved: '已保存。'
+  edit_user: '修改会员'
+  new_member: '新建会员'
+  recent_orders: '最近订单'
+  password_change_hint: '仅在修改时填写。'
+  no_group: '无分组'
+  message_deleted: '已删除。'
+  regular_member: '普通会员'
+  role_hint: '选择权限后即可进入管理页面。'
+  admin_revoke_confirm: '要取消管理员权限吗？会员账户和订单会保留。'
+  admin_revoked: '已取消管理员权限。'
+  search_filter_count: '%{count} 个条件'
+  current_branch: '当前使用'
+  switch_branch: '切换到此分店'
+  switch_branch_hint: '当前正在管理其他分店。切换后可管理此分店的订单、产品和会员。'
+  branch_switched: '已切换分店。'
+  branch_settings: '分店设置'
+  branch_list: '分店列表'
+  there_are_n_branches: "共有 <strong class=\"mark\">%{count}</strong> 家分店"
+  payment_amount: '付款金额'
+  min_amount: '最低'
+  max_amount: '最高'
+  reset_search: '重置'
+  user_type_without_points: '不使用会员菜单和积分支付'
+  use_product_category_hint: '按分类显示产品'
+  use_group_hint: '将会员分组管理'
+  use_unique_number_hint: '可通过唯一编号查找会员'
+  new_branch: '添加分店'
+  edit_branch: '编辑分店'
+  deleted_user: '已删除的会员'
+  product_has_orders: '有订单记录的产品无法删除，请关闭显示将其隐藏。'
+  product_category_has_orders: '包含有订单记录产品的分类无法删除，请关闭显示将其隐藏。'
+  branch_has_orders: '有订单记录的分店无法删除。'
+  cannot_delete_self: '不能在此删除当前登录的账户。'
+  cannot_delete_own_branch: '不能删除当前账户所属的分店。'
+  sort_handle: '拖动以调整顺序'
+  save_failed: '无法保存，请重试。'
+  new_product_category: '添加产品分类'
+  edit_product_category: '修改产品分类'
+  product_category_list: '产品分类列表'
+  new_product: '添加产品'
+  edit_product: '修改产品'
+  edit_admin: '修改管理员'
+  new_admin: '添加管理员'
   language: '语言'
   korean: '한국어'
   chineses: '汉语'
@@ -70,7 +117,6 @@ zh-CN:
   search_order : "주문내역"
   search_user : "회원검색"
   select_product : "选择商品"
-  deleted_user: '삭제된 회원'
   unique_number : '고유번호'
   name : "이름"
   phone : "전화번호"
@@ -81,6 +127,8 @@ zh-CN:
   transaction_date: '거래일'
   display: '표시함'
   hidden: '숨김'
+  enabled: '使用'
+  disabled: '不使用'
   none: '없음'
   use: '사용'
   not_use: '사용안함'
@@ -131,7 +179,6 @@ zh-CN:
 
   no_data : '无内容'
   not_insert : '未输入'
-  there_are_n_accounts : "정산 내역이 <strong class=\"mark\">%{count}개</strong> 있습니다"
   there_are_n_orders : "주문 내역이 <strong class=\"mark\">%{count}개</strong> 있습니다"
   there_are_n_products : "상품 내역이 <strong class=\"mark\">%{count}개</strong> 있습니다"
   there_are_n_product_categories : "상품분류 내역이 <strong class=\"mark\">%{count}개</strong> 있습니다"
@@ -359,25 +406,43 @@ zh-CN:
       product : '产品'
       product_picture : '产品图片'
       order: '订购'
+      group: '分组'
       user: '会员'
       account: '帐户'
       point : '포인트'
       operator : '管理者'
       branch : 'branch'
     attributes :
+      user_admin:
+        role: '权限'
+        role_id: '权限'
+      user/user_admin:
+        role: '权限'
+      user/user_picture:
+        picture: '头像'
+      branch/branch_picture:
+        picture: '图片'
+      branch_picture:
+        picture: '图片'
+      branch_setting:
+        use_unique_number: '使用唯一编号'
+        use_product_category: '使用产品分类'
+        use_group: '使用会员分组'
+      branch_setting_user_type:
+        user_type_id: '会员使用方式'
+      branch/branch_setting:
+        branch_setting_payments: '付款方法'
       company :
         title : '公司名'
       branch :
-        title : '지점명'
-      admin :
-        login_id : '登录账户'
-        name : '用户名'
-        email : '电子邮件'
-        password : '密码'
-        password_confirmation : ' 密码确认'
-        current_password : '现在密码'
-      admin_picture :
-        picture : '图片'
+        title : '分店名称'
+        admins_count: '管理员数'
+        users_count: '会员数'
+        products_count: '产品数'
+        orders_count: '订单数'
+        enable: '使用状态'
+        updated_at: '修改日期'
+        created_at: '创建日期'
       operator :
         name : ' 用户名'
         email : '电子邮件'
@@ -398,19 +463,20 @@ zh-CN:
         created_at : '注册日期'
       product_category :
         title : '标题'
-        order_no : '순서'
-        products_count : '해당상품수'
-        display : '显示'
+        order_no : '顺序'
+        products_count : '产品数'
+        enable : '显示'
         updated_at : '修改日期'
         created_at : '注册日期'
       product :
         product_category_id: '产品分类'
         title : '标题'
         price : '金额'
-        order_no : '순서'
-        display : '显示'
+        order_no : '顺序'
+        enable : '显示'
         updated_at : '修改日期'
         created_at : '注册日期'
+        content : '产品说明'
       product_picture :
         picture : '图片'
       point :
@@ -436,7 +502,7 @@ zh-CN:
         password_confirmation : '确认密码'
         birthday : '生日'
         address : '地址'
-        display : '显示'
+        enable : '使用'
         updated_at : '修改日期'
         created_at : '注册日期'
       user_picture :

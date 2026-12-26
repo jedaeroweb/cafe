@@ -15,14 +15,11 @@
   </div>
   <div id="top-menu" class="admin-topbar__user">
     <% if admin_signed_in? %>
-      <span id="admin-info" class="admin-user">
-        <% if current_admin.admin_picture.present? %>
-          <%= image_tag(current_admin.admin_picture.picture.small_thumb.url, class: "admin-user__avatar", alt: "") %>
-        <% else %>
-          <span class="admin-user__avatar"><%= current_admin.name.to_s.first %></span>
-        <% end %>
-        <span class="admin-user__name d-none d-sm-inline"><%= current_admin.name %></span>
-      </span>
+      <%# 관리자 수정 권한이 없는 역할(운영자 등)은 링크 없이 이름만 보여준다 %>
+      <%= link_to_if can?(:edit, current_admin.user_admin), render('layouts/admin/current_admin'), edit_admin_admin_path(current_admin),
+                     id: "admin-info", class: "admin-user", title: t(:edit_my_info), "aria-label": "#{current_admin.name} - #{t(:edit_my_info)}" do |content| %>
+        <span id="admin-info" class="admin-user"><%= content %></span>
+      <% end %>
       <%= link_to destroy_user_session_path, { id: "p_logout", class: "admin-topbar__icon", title: t(:logout), "aria-label": t(:logout), data: { turbo_method: :delete } } do %>
         <i class="material-icons">logout</i>
       <% end %>

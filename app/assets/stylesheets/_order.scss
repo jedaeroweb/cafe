@@ -384,7 +384,8 @@
 }
 
 @media (max-width: 991.98px) {
-  .kiosk { padding-bottom: 6rem; }
+  // 고정된 주문 바가 푸터(테마·언어 선택, 주소)를 가리지 않게 페이지 맨 아래에 자리를 남긴다
+  body:has(.order-bar) { padding-bottom: calc(5rem + env(safe-area-inset-bottom)); }
 }
 
 // ---------------------------------------------------------------- 결제

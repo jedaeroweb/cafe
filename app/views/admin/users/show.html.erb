@@ -1,31 +1,87 @@
 <section id="show-user" class="col-12">
-  <div class="row">
-    <%= render :partial => 'layouts/notice', :locals => { :errors => @user.errors, :notice => notice, :alert => alert } %>
-  </div>
-  <div class="row">
-    <div class="col-12">
-      <div class="card">
-        <h3 class="card-header"><%=@user.name %></h3>
-        <div class="card-body">
+  <div class="detail">
+    <%= render 'layouts/notice' %>
+    <%= render 'admin/shared/show_head', record: @user, title: @user.name, list_path: members_path, edit_path: edit_member_path(@user),
+               delete_path: member_path(@user), confirm: (admin_screen? ? t(:admin_revoke_confirm) : t(:delete_confirm)), badge: [@user.enable ? t(:enabled) : t(:disabled), @user.enable], deletable: @user != current_user %>
+    <div class="row g-3 mb-3">
+      <div class="col">
+        <div class="stat-card">
+          <span class="stat-card__label"><%= t(:orders_count, scope: [:activerecord, :attributes, :branch]) %></span>
+          <strong class="stat-card__value"><%= number_with_delimiter @user.orders.count %></strong>
+        </div>
+      </div>
+      <div class="col">
+        <div class="stat-card">
+          <span class="stat-card__label"><%= t(:total_payment, scope: [:activerecord, :attributes, :order]) %></span>
+          <strong class="stat-card__value"><%= number_to_currency @user.orders.sum(:payment), locale: I18n.default_locale %></strong>
+        </div>
+      </div>
+      <% if @use_point %>
+        <div class="col">
+          <div class="stat-card">
+            <span class="stat-card__label"><%= t(:point, scope: [:activerecord, :models]) %></span>
+            <strong class="stat-card__value"><%= link_to number_with_delimiter(@user.user_point&.point.to_i), admin_points_path(user_id: @user) %></strong>
+          </div>
+        </div>
+      <% end %>
+    </div>
+    <div class="card">
+      <div class="card-body detail__body">
+        <div class="detail__media">
+          <% if @user.user_picture&.picture.present? %>
+            <%= image_tag @user.user_picture.picture.url, alt: @user.name, class: "detail__picture" %>
+          <% else %>
+            <div class="detail__picture detail__picture--empty"><i class="material-icons" aria-hidden="true">person</i></div>
+          <% end %>
+        </div>
+        <div class="detail__info">
           <dl>
-            <dt><%= t(:phone, scope: [:activerecord, :attributes, :user]) %></dt>
-            <dd><%= @user.phone %></dd>
-            <dt><%= t(:created_at, scope: [:activerecord, :attributes, :user]) %></dt>
-            <dd><%= I18n.l @user.created_at.to_date, :format => :long %></dd>
-            <dt><%= t(:updated_at, scope: [:activerecord, :attributes, :user]) %></dt>
-            <dd><%= I18n.l @user.updated_at.to_date, :format => :long %></dd>
+            <% if @user.role %>
+              <dt><%= UserAdmin.human_attribute_name(:role) %></dt>
+              <dd><%= @user.role.title %></dd>
+            <% end %>
+            <% if @current_branch_setting.use_group %>
+              <dt><%= t(:group, scope: [:activerecord, :models]) %></dt>
+              <dd>
+                <% if @user.group %>
+                  <%= link_to_if can?(:read, @user.group), @user.group.title, admin_group_path(@user.group) %>
+                <% else %>
+                  <%= t(:no_group) %>
+                <% end %>
+              </dd>
+            <% end %>
+            <dt><%= User.human_attribute_name(:email) %></dt>
+            <dd><%= @user.email.present? ? mail_to(@user.email) : t(:not_insert) %></dd>
+            <dt><%= User.human_attribute_name(:phone) %></dt>
+            <dd><%= @user.phone.present? ? phone_to(@user.phone) : t(:not_insert) %></dd>
+            <% if @current_branch_setting.use_unique_number && @user.user_unique_number %>
+              <dt><%= t(:unique_number) %></dt>
+              <dd><%= @user.user_unique_number.unique_number %></dd>
+            <% end %>
+            <dt><%= User.human_attribute_name(:birthday) %></dt>
+            <dd><%= @user.birthday ? I18n.l(@user.birthday, format: :long) : t(:not_insert) %></dd>
+            <dt><%= User.human_attribute_name(:created_at) %></dt>
+            <dd><%= I18n.l @user.created_at.to_date, format: :long %></dd>
+            <dt><%= User.human_attribute_name(:updated_at) %></dt>
+            <dd><%= I18n.l @user.updated_at.to_date, format: :long %></dd>
           </dl>
         </div>
       </div>
-    </div>
-  </div>
-  <div class="row">
-    <div class="col-12 col-xl-6">
-      <%= link_to t(:link_list), admin_users_path, class: 'btn btn-secondary' %>
-    </div>
-    <div class="col-12 col-xl-6 text-end">
-      <%= link_to t(:edit), edit_admin_user_path(@user), class: 'btn btn-secondary' %>
-      <%= link_to t(:delete), admin_user_path(@user), class: 'btn btn-danger', data: { turbo_method: :delete, turbo_confirm: t(:delete_confirm) } %>
+      <div class="detail__section">
+        <h3><%= t(:recent_orders) %></h3>
+        <% if @orders.any? %>
+          <ul class="setting-list">
+            <% @orders.each do |order| %>
+              <li>
+                <span><strong><%= link_to "#{t(:order, scope: [:activerecord, :models])} ##{order.id}", admin_order_path(order) %></strong><small><%= I18n.l order.transaction_date, format: :long %></small></span>
+                <strong><%= number_to_currency order.payment, locale: I18n.default_locale %></strong>
+              </li>
+            <% end %>
+          </ul>
+        <% else %>
+          <p class="detail__empty"><%= t(:no_data) %></p>
+        <% end %>
+      </div>
     </div>
   </div>
 </section>

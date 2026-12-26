@@ -1,31 +1,49 @@
 <section id="show-product" class="col-12">
-  <div class="row">
-    <%= render :partial => 'layouts/notice', :locals => { :errors => @product.errors, :notice => notice, :alert => alert } %>
-  </div>
-  <div class="row">
-    <div class="col-12">
-      <div class="card">
-        <h3 class="card-header"><%=@product.title %></h3>
-        <div class="card-body">
+  <div class="detail">
+    <%= render 'layouts/notice' %>
+    <%= render 'admin/shared/show_head', record: @product, list_path: admin_products_path(product_category_id: @product.product_category_id),
+               edit_path: edit_admin_product_path(@product), confirm: t(:delete_confirm) %>
+    <div class="card">
+      <div class="card-body detail__body">
+        <% pictures = @product.product_pictures.to_a %>
+        <div class="detail__media">
+          <% if pictures.any? %>
+            <%= image_tag pictures.first.picture.url, alt: @product.title, class: "detail__picture" %>
+            <% if pictures.many? %>
+              <div class="detail__thumbs">
+                <% pictures.drop(1).each do |product_picture| %>
+                  <%= link_to product_picture.picture.url, target: "_blank", rel: "noopener" do %>
+                    <%= image_tag product_picture.picture.small_thumb.url, alt: "" %>
+                  <% end %>
+                <% end %>
+              </div>
+            <% end %>
+          <% else %>
+            <div class="detail__picture detail__picture--empty"><i class="material-icons" aria-hidden="true">local_cafe</i></div>
+          <% end %>
+        </div>
+        <div class="detail__info">
+          <p class="detail__price"><%= number_to_currency @product.price, locale: I18n.default_locale %></p>
           <dl>
-            <dt><%= t(:price, scope: [:activerecord, :attributes, :product]) %></dt>
-            <dd><%= number_to_currency @product.price %></dd>
+            <% if @current_branch_setting.use_product_category && @product.product_category %>
+              <dt><%= t(:product_category_id, scope: [:activerecord, :attributes, :product]) %></dt>
+              <dd><%= link_to @product.product_category.title, admin_product_category_path(@product.product_category) %></dd>
+            <% end %>
             <dt><%= t(:created_at, scope: [:activerecord, :attributes, :product]) %></dt>
-            <dd><%= I18n.l @product.created_at.to_date, :format => :long %></dd>
+            <dd><%= I18n.l @product.created_at.to_date, format: :long %></dd>
             <dt><%= t(:updated_at, scope: [:activerecord, :attributes, :product]) %></dt>
-            <dd><%= I18n.l @product.updated_at.to_date, :format => :long %></dd>
+            <dd><%= I18n.l @product.updated_at.to_date, format: :long %></dd>
           </dl>
         </div>
       </div>
-    </div>
-  </div>
-  <div class="row">
-    <div class="col-12 col-xl-6">
-      <%= link_to t(:link_list), admin_products_path, class: 'btn btn-secondary' %>
-    </div>
-    <div class="col-12 col-xl-6 text-end">
-      <%= link_to t(:edit), edit_admin_product_path(@product), class: 'btn btn-secondary' %>
-      <%= link_to t(:delete), admin_product_path(@product), class: 'btn btn-danger', data: { turbo_method: :delete, turbo_confirm: t(:delete_confirm) } %>
+      <div class="detail__section">
+        <h3><%= t(:content, scope: [:activerecord, :attributes, :product]) %></h3>
+        <% if @product.content.present? %>
+          <div id="product-content"><%= @product.content %></div>
+        <% else %>
+          <p class="detail__empty"><%= t(:not_insert) %></p>
+        <% end %>
+      </div>
     </div>
   </div>
 </section>

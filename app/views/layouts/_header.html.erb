@@ -9,56 +9,27 @@
     </div>
     <h1 class="site-header__title"><%= link_to @title, root_path %></h1>
     <div class="site-header__side site-header__side--end">
-      <div id="language-selector" class="dropdown d-flex align-items-center" data-controller="language">
-        <%= link_to '#', { class: 'dropdown-toggle d-flex align-items-center gap-2',
-                           role: "button",
-                           'data-bs-toggle': "dropdown",
-                           'aria-expanded': "false" } do %>
-          <span class="visually-hidden"><%=t(:language) %></span>
-          <span class="material-icons globe-icon">language</span>
-          <span class="lang-text d-none d-sm-inline">
-            <% case I18n.locale.to_s %>
-            <% when 'ko' %>
-              🇰🇷 한국어
-            <% when 'en' %>
-              🇬🇧 English
-            <% when 'ja' %>
-              🇯🇵 日本語
-            <% when 'zh-CN' %>
-              🇨🇳 简体中文
-            <% else %>
-              🇰🇷 한국어
-            <% end %>
-          </span>
+      <% if admin_signed_in? %>
+        <%= link_to admin_admin_root_path, id: "admin-link", class: "site-header__icon", title: t(:go_to_admin), "aria-label": t(:go_to_admin),
+                    data: { controller: "tooltip", bs_placement: "bottom", bs_fallback_placements: ['bottom'] } do %>
+          <span class="material-icons" aria-hidden="true">admin_panel_settings</span>
         <% end %>
-
-        <ul class="dropdown-menu dropdown-menu-end">
-          <li>
-            <button class="dropdown-item d-flex align-items-center gap-2" type="button" data-language-target="option" data-action="language#select" data-language-locale-param="ko">
-              <span class="icon">🇰🇷</span>
-              한국어
-            </button>
-          </li>
-          <li>
-            <button class="dropdown-item d-flex align-items-center gap-2" type="button" data-language-target="option" data-action="language#select" data-language-locale-param="en">
-              <span class="icon">🇬🇧</span>
-              English
-            </button>
-          </li>
-          <li>
-            <button class="dropdown-item d-flex align-items-center gap-2" type="button" data-language-target="option" data-action="language#select" data-language-locale-param="ja">
-              <span class="icon">🇯🇵</span>
-              日本語
-            </button>
-          </li>
-          <li>
-            <button class="dropdown-item d-flex align-items-center gap-2" type="button" data-language-target="option" data-action="language#select" data-language-locale-param="zh-CN">
-              <span class="icon">🇨🇳</span>
-              简体中文
-            </button>
-          </li>
-        </ul>
-      </div>
+      <% end %>
+      <% if user_signed_in? %>
+        <%= link_to edit_user_registration_path, id: "user-info", class: "site-header__user", title: t(:edit_my_info), "aria-label": "#{current_user.name} - #{t(:edit_my_info)}",
+                    data: { controller: "tooltip", bs_placement: "bottom", bs_fallback_placements: ['bottom'] } do %>
+          <% if current_user.user_picture&.picture.present? %>
+            <%= image_tag current_user.user_picture.picture.small_thumb.url, class: "site-header__avatar", alt: "" %>
+          <% else %>
+            <span class="site-header__avatar" aria-hidden="true"><%= current_user.name.to_s.first %></span>
+          <% end %>
+          <span class="site-header__name"><%= current_user.name %></span>
+        <% end %>
+        <%= link_to destroy_user_session_path, id: "logout-link", class: "site-header__icon", title: t(:logout), "aria-label": t(:logout),
+                    data: { turbo_method: :delete, controller: "tooltip", bs_placement: "bottom", bs_fallback_placements: ['bottom'] } do %>
+          <span class="material-icons" aria-hidden="true">logout</span>
+        <% end %>
+      <% end %>
     </div>
   </div>
 </header>

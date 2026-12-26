@@ -41,10 +41,10 @@ class OrdersController < ApplicationController
     condition = { branch_id: current_user.branch_id, enable: true }
 
     if @current_branch_setting.use_product_category
-      @product_categories = ProductCategory.where(condition)
+      @product_categories = ProductCategory.where(condition).ordered
 
       if params[:product_category_id]
-        @product_category = ProductCategory.find(params[:product_category_id])
+        @product_category = @product_categories.find(params[:product_category_id])
       else
         unless @product_categories.empty?
           @product_category = @product_categories.first
@@ -90,7 +90,7 @@ class OrdersController < ApplicationController
       end
     end
 
-    @products = Product.where(condition).order('id desc').page(params[:page]).per(params[:per_page])
+    @products = Product.where(condition).ordered.page(params[:page]).per(params[:per_page])
 
     @payment_count = Payment.joins(:branch_setting_payments).where({ :branch_setting_payments => { branch_setting_id: @current_branch_setting, enable: true }, enable: true }).count
     @payments = Payment.joins(:branch_setting_payments).where({ :branch_setting_payments => { branch_setting_id: @current_branch_setting, enable: true }, enable: true })
@@ -112,7 +112,7 @@ class OrdersController < ApplicationController
       @order.update(price: ca[:total_price], payment: ca[:total_price])
 
       ActionCable.server.broadcast(
-        "admin_orders",
+        Admin::OrdersChannel.stream_name_for(@order.branch_id),
         {
           event: "order_created",
           order_id: @order.id,
@@ -167,7 +167,7 @@ class OrdersController < ApplicationController
 
   # Use callbacks to share common setup or constraints between actions.
   def set_order
-    @order = Order.find(params[:id])
+    @order = Order.where(branch_id: current_user.branch_id).find(params[:id])
   end
 
   # Only allow a list of trusted parameters through.

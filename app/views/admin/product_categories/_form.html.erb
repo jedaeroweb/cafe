@@ -1,17 +1,23 @@
-<%= form_with(model: [:admin, product_category], local: true) do |form| %>
+<%= form_with(model: [:admin, product_category], local: true, html: { id: "product_category_form", class: "edit-form" }) do |form| %>
+  <%= render 'users/errors', user: product_category %>
   <div class="card">
     <div class="card-body">
-      <div class="form-group">
-        <%= form.label :title %>
-        <%= form.text_field :title, :class => "form-control", :required => "required" %>
-      </div>
-      <div class="form-group">
-        <%= form.label :order_no %>
-        <%= form.number_field :order_no, :class => "form-control" %>
+      <div class="row">
+        <div class="form-group col-12 col-md-6">
+          <%= form.label :title %>
+          <%= form.text_field :title, class: "form-control form-control-lg", required: true %>
+        </div>
+        <div class="form-group col-12 col-md-6">
+          <%= form.label :enable %>
+          <div class="form-check form-switch edit-form__switch">
+            <%= form.check_box :enable, class: "form-check-input", role: "switch" %>
+          </div>
+        </div>
       </div>
     </div>
-  </div>
-  <div class="d-grid gap-2 mt-3">
-    <%= form.submit :class => 'btn btn-primary btn-lg' %>
+    <div class="edit-form__actions">
+      <%= link_to t(:cancel), (product_category.persisted? ? admin_product_category_path(product_category) : admin_product_categories_path), class: "btn btn-outline-secondary btn-lg" %>
+      <%= form.submit class: "btn btn-primary btn-lg" %>
+    </div>
   </div>
 <% end %>

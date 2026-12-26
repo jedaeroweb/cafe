@@ -17,8 +17,7 @@ class DemoFormTest < ActionDispatch::IntegrationTest
     @owner = create_user("user1@jedaeroweb.co.kr")
     @member = create_user("user2@jedaeroweb.co.kr")
     Role.create!(id: 1, title: "전체관리자", role: "super_administrator")
-    @admin = Admin.create!(branch: @branch, name: "관리자", role_admin_attributes: { role_id: 1 })
-    UserAdmin.create!(user: @owner, admin: @admin)
+    UserAdmin.create!(user: @owner, role_id: 1)
   end
 
   teardown { KEYS.each { |key| ENV[key] = @env[key] } }
@@ -47,7 +46,7 @@ class DemoFormTest < ActionDispatch::IntegrationTest
 
     post user_session_path, params: { user: { email: email, password: password } }
     assert_redirected_to root_path
-    assert_nil session[:admin_id]
+    assert_nil session[:branch_id]
 
     # 공개된 계정이므로 수정하거나 탈퇴할 수 없다
     assert_no_difference("User.count") { delete user_registration_path }
@@ -59,7 +58,7 @@ class DemoFormTest < ActionDispatch::IntegrationTest
     email, password = form_values(:admin)
     post admin_session_path, params: { admin: { email: email, password: password } }
     assert_redirected_to admin_admin_root_path
-    assert_equal @admin.id, session[:admin_id]
+    assert_equal @branch.id, session[:branch_id]
     follow_redirect!
     assert_response :success
   end
@@ -69,7 +68,7 @@ class DemoFormTest < ActionDispatch::IntegrationTest
       post admin_session_path, params: { admin: { email: email, password: password } }
       assert_response :unprocessable_entity
       assert_select "input[name='admin[email]'][value=?]", email
-      assert_nil session[:admin_id]
+      assert_nil session[:branch_id]
     end
     post admin_session_path
     assert_response :unprocessable_entity

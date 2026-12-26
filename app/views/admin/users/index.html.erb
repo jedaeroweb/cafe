@@ -1,4 +1,6 @@
 <article class="col-12">
+  <%= render 'layouts/notice' %>
+  <%= render 'admin/shared/save_failed' %>
   <div class="page-head">
     <div>
       <h2 class="page-head__title"><%= t(:user_list) %></h2>
@@ -49,18 +51,10 @@
     </thead>
     <tbody>
     <% unless @user_count.zero? %>
-      <% @users.each_with_index do |user, index| %>
+      <% @users.each do |user| %>
         <tr>
           <td>
-            <div class="form-check form-switch">
-              <input type="checkbox" class="form-check-input" id="user_display<%= index %>" value="<%= user.id %>"
-                     <% if user.enable %> checked
-              <% end %>>
-              <label class="form-check-label" for="user_display<%= index %>">
-                <% if user.enable %> <%= t(:display) %>
-                <% else %><%= t(:hidden) %>
-                <% end %> </label>
-            </div>
+            <%= render 'admin/shared/display_switch', record: user, url: toggle_enable_admin_user_path(user), on: t(:enabled), off: t(:disabled) %>
           </td>
           <td><%= link_to user.name, admin_user_path(user) %></td>
           <% if @current_branch_setting.use_group %>
@@ -72,7 +66,7 @@
               <% end %>
             </td>
           <% end %>
-          <td class="text-end"><%= link_to user.phone, admin_user_path(user) %></td>
+          <td class="text-end"><%= user.phone.present? ? link_to(user.phone, admin_user_path(user)) : t(:not_insert) %></td>
           <td class="text-end">
             <% if user.birthday.present? %>
               <%= I18n.l user.birthday.to_date, :format => :long %>

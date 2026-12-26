@@ -38,7 +38,7 @@
         <%= f.fields_for :user_picture, UserPicture.new do |pp| %>
           <div class="form-group">
             <%= pp.label :picture, class: 'form-label' %>
-            <%= pp.file_field :picture, class: 'form-control', accept: 'image/*' %>
+            <%= pp.file_field :picture, class: 'form-control', accept: 'image/png,image/jpeg,image/gif' %>
           </div>
         <% end %>
       </div>

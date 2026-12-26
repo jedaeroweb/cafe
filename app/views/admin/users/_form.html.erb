@@ -1,25 +1,83 @@
-<%= form_with(model: [:admin, user], local: true, :html => { :id => "user_form" }) do |form| %>
+<%= form_with(model: user, url: (user.persisted? ? member_path(user) : members_path), local: true, html: { id: "user_form", class: "edit-form" }) do |form| %>
+  <%= render 'users/errors', user: user %>
   <div class="card">
+    <% if user.persisted? %>
+      <div class="edit-form__profile">
+        <% if user.user_picture&.persisted? && user.user_picture.picture.present? %>
+          <%= image_tag user.user_picture.picture.small_thumb.url, class: "admin-user__avatar edit-form__avatar", alt: "" %>
+        <% else %>
+          <span class="admin-user__avatar edit-form__avatar" aria-hidden="true"><%= user.name_was.to_s.first %></span>
+        <% end %>
+        <div class="edit-form__who">
+          <strong><%= user.name_was %></strong>
+          <span><%= [user.role&.title, user.email_was].compact_blank.join(' · ') %></span>
+        </div>
+      </div>
+    <% end %>
     <div class="card-body">
-      <div class="form-group">
-        <%= form.label :name %>
-        <%= form.text_field :name, :class => "form-control", :required => "required" %>
+      <div class="row">
+        <div class="form-group col-12 col-md-6">
+          <%= form.label :name %>
+          <%= form.text_field :name, class: "form-control form-control-lg", required: true, maxlength: 60, autocomplete: "off" %>
+        </div>
+        <div class="form-group col-12 col-md-6">
+          <%= form.label :phone %>
+          <%= form.telephone_field :phone, class: "form-control form-control-lg", maxlength: 20, autocomplete: "off" %>
+        </div>
+        <% if login_editable?(user) %>
+          <div class="form-group col-12 col-md-6">
+            <%= form.label :email %>
+            <%= form.email_field :email, class: "form-control form-control-lg", required: true, maxlength: 60, autocomplete: "off" %>
+          </div>
+          <div class="form-group col-12 col-md-6">
+            <%= form.label :password %>
+            <%= form.password_field :password, class: "form-control form-control-lg", required: user.new_record?, minlength: User::PASSWORD_MIN_LENGTH, autocomplete: "new-password" %>
+            <% if user.persisted? %><div class="form-text"><%= t(:password_change_hint) %></div><% end %>
+          </div>
+        <% end %>
+        <div class="form-group col-12 col-md-6">
+          <%= form.label :birthday %>
+          <%= form.date_field :birthday, class: "form-control form-control-lg" %>
+        </div>
+        <% if role_editable?(user) %>
+          <%= form.fields_for :user_admin, user.user_admin || UserAdmin.new, include_id: false do |ua| %>
+            <div class="form-group col-12 col-md-6">
+              <%= ua.label :role_id, UserAdmin.human_attribute_name(:role) %>
+              <%# 회원 화면에서는 비워서 일반 회원으로 둘 수 있고, 관리자 화면에서는 꼭 골라야 한다 %>
+              <% blank = admin_screen? ? (user.role ? {} : { include_blank: true }) : { include_blank: t(:regular_member) } %>
+              <%= ua.collection_select :role_id, assignable_roles, :id, :title, blank, { class: "form-select form-select-lg", required: admin_screen? && user.role.nil? } %>
+              <% unless admin_screen? %><div class="form-text"><%= t(:role_hint) %></div><% end %>
+            </div>
+          <% end %>
+        <% elsif user.role %>
+          <div class="form-group col-12 col-md-6">
+            <label for="current_role"><%= UserAdmin.human_attribute_name(:role) %></label>
+            <input type="text" id="current_role" class="form-control form-control-lg" value="<%= user.role.title %>" disabled>
+          </div>
+        <% end %>
+        <%# 지점 설정에서 그룹을 쓸 때만. 사용을 끈 그룹이라도 지금 들어 있는 그룹은 목록에 남긴다 %>
+        <% if @current_branch_setting.use_group %>
+          <% groups = Group.where(branch_id: session[:branch_id]) %>
+          <% selectable_groups = groups.where(enable: true).or(groups.where(id: user.user_group&.group_id)) %>
+          <%= form.fields_for :user_group, user.user_group || UserGroup.new, include_id: false do |ug| %>
+            <div class="form-group col-12 col-md-6">
+              <%= ug.label :group_id, t(:group, scope: [:activerecord, :models]) %>
+              <%= ug.collection_select :group_id, selectable_groups.order(:title), :id, :title, { include_blank: t(:no_group) }, { class: "form-select form-select-lg" } %>
+            </div>
+          <% end %>
+        <% end %>
+        <div class="form-group col-12 col-md-6">
+          <%= form.label :enable %>
+          <div class="form-check form-switch edit-form__switch">
+            <%= form.check_box :enable, class: "form-check-input", role: "switch" %>
+          </div>
+        </div>
       </div>
-      <div class="form-group">
-        <%= form.label :phone %>
-        <%= form.text_field :phone, :class => "form-control" %>
-      </div>
-      <div class="form-group">
-        <%= form.label :email %>
-        <%= form.email_field :phone, :class => "form-control" %>
-      </div>
-      <div class="form-group">
-        <%= form.label :birthday %>
-        <%= form.date_field :birthday, :class => "form-control" %>
-      </div>
+      <%= render 'admin/shared/picture_field', form: form, name: :user_picture %>
     </div>
-  </div>
-  <div class="d-grid gap-2 mt-3">
-  <%= form.submit :class => "btn btn-primary btn-lg" %>
+    <div class="edit-form__actions">
+      <%= link_to t(:cancel), (user.persisted? ? member_path(user) : members_path), class: "btn btn-outline-secondary btn-lg" %>
+      <%= form.submit class: "btn btn-primary btn-lg" %>
+    </div>
   </div>
 <% end %>

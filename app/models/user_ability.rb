@@ -6,7 +6,7 @@ class UserAbility
     if user
       can :read, Order, branch_id: user.branch_id
       can :create, [Order]
-      unless user.user_admins_count.zero?
+      if user.admin?
         can :manage, :all
       end
     end

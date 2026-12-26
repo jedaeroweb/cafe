@@ -7,7 +7,7 @@
     <p><%= number_to_currency @product.price %>
     </p>
     <% if @product.content.present? %>
-    <p><%=simple_format @product.content.to_s %></p>
+    <%= @product.content %>
     <% end%>
   </div>
   <div class="modal-footer">

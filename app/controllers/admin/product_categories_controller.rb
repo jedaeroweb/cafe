@@ -1,4 +1,6 @@
 class Admin::ProductCategoriesController < Admin::AdminController
+  include AdminListEditing
+
   before_action :set_product_category, only: [:show, :edit, :update, :destroy]
 
   # GET /Products
@@ -9,12 +11,14 @@ class Admin::ProductCategoriesController < Admin::AdminController
     condition = { branch_id: session[:branch_id] }
 
     @product_category_count = ProductCategory.where(condition).count
-    @product_categories = ProductCategory.where(condition).page(params[:page]).per(params[:per_page]).order('id desc')
+    @product_categories = ProductCategory.where(condition).page(params[:page]).per(params[:per_page]).ordered
   end
 
   # GET /Products/1
   # GET /Products/1.json
   def show
+    # 많으면 앞의 12개만 보여주고 나머지는 상품 목록에서 본다
+    @products = @product_category.products.ordered.includes(:product_pictures).limit(12)
   end
 
   # GET /Products/new
@@ -31,14 +35,12 @@ class Admin::ProductCategoriesController < Admin::AdminController
   def create
     @product_category = ProductCategory.new(product_category_params)
 
-    puts 'good'
-
     respond_to do |format|
       if @product_category.save
-        format.html { redirect_to admin_product_categories_path, notice: 'product category was successfully created.' }
+        format.html { redirect_to admin_product_categories_path, notice: t(:message_saved) }
         format.json { render :show, status: :created, location: @product_category }
       else
-        format.html { render :new }
+        format.html { render :new, status: :unprocessable_content }
         format.json { render json: @product_category.errors, status: :unprocessable_content }
       end
     end
@@ -49,10 +51,10 @@ class Admin::ProductCategoriesController < Admin::AdminController
   def update
     respond_to do |format|
       if @product_category.update(product_category_params)
-        format.html { redirect_to admin_product_category_path(@product_category), notice: 'product category was successfully updated.' }
+        format.html { redirect_to admin_product_category_path(@product_category), notice: t(:message_saved) }
         format.json { render :show, status: :ok, location: @product_category }
       else
-        format.html { render :edit }
+        format.html { render :edit, status: :unprocessable_content }
         format.json { render json: @product_category.errors, status: :unprocessable_content }
       end
     end
@@ -61,10 +63,10 @@ class Admin::ProductCategoriesController < Admin::AdminController
   # DELETE /Products/1
   # DELETE /Products/1.json
   def destroy
-    @product_category.destroy
-    respond_to do |format|
-      format.html { redirect_to admin_product_categories_url, notice: 'product category was successfully destroyed.' }
-      format.json { head :no_content }
+    if @product_category.destroy
+      redirect_to admin_product_categories_url, notice: t(:message_deleted), status: :see_other
+    else
+      redirect_to admin_product_categories_url, alert: @product_category.errors.full_messages.to_sentence, status: :see_other
     end
   end
 
@@ -72,11 +74,12 @@ class Admin::ProductCategoriesController < Admin::AdminController
 
   # Use callbacks to share common setup or constraints between actions.
   def set_product_category
-    @product_category = ProductCategory.find(params[:id])
+    # 저장할 때 현재 지점의 분류가 되므로 다른 지점 분류는 열지 못하게 한다
+    @product_category = ProductCategory.where(branch_id: session[:branch_id]).find(params[:id])
   end
 
   # Only allow a list of trusted parameters through.
   def product_category_params
-    params.require(:product_category).permit(:title, :order_no, :enable).merge(branch_id: session[:branch_id])
+    params.require(:product_category).permit(:title, :enable).merge(branch_id: session[:branch_id])
   end
 end

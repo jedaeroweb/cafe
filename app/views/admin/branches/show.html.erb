@@ -1,51 +1,65 @@
+<% setting = @branch.branch_setting %>
+<% current = session[:branch_id].to_i == @branch.id %>
 <section id="show-branch" class="col-12">
-  <div class="row">
-    <%= render :partial => 'layouts/notice', :locals => { :errors => @branch.errors, :notice => notice, :alert => alert } %>
-  </div>
-  <div class="row">
-    <div class="col-12">
-      <article class="card">
-        <h3 class="card-header"><%=@branch.title %></h3>
-        <div class="card-body">
+  <div class="detail">
+    <%= render 'layouts/notice' %>
+    <%# 본인이 속한 지점은 지울 수 없으므로 삭제 버튼을 내지 않는다 %>
+    <%= render 'admin/shared/show_head', record: @branch, list_path: admin_branches_path, edit_path: edit_admin_branch_path(@branch),
+               confirm: t(:delete_cascade_confirm), badge: ([t(:current_branch), true] if current), deletable: @branch.id != current_user.branch_id %>
+    <% unless current %>
+      <div class="card branch-switch">
+        <p><%= t(:switch_branch_hint) %></p>
+        <%= link_to t(:switch_branch), admin_branch_switch_path(@branch), class: "btn btn-outline-primary" %>
+      </div>
+    <% end %>
+    <div class="row g-3 mb-3">
+      <% %i[orders_count products_count users_count admins_count].each do |name| %>
+        <div class="col-6 col-md-3">
+          <div class="stat-card">
+            <span class="stat-card__label"><%= t(name, scope: [:activerecord, :attributes, :branch]) %></span>
+            <strong class="stat-card__value"><%= number_with_delimiter(name == :admins_count ? @branch.admins.count : @branch.public_send(name)) %></strong>
+          </div>
+        </div>
+      <% end %>
+    </div>
+    <div class="card">
+      <div class="card-body detail__body">
+        <div class="detail__media">
+          <% if @branch.branch_picture %>
+            <%= image_tag @branch.branch_picture.picture.url, alt: @branch.title, class: "detail__picture" %>
+          <% else %>
+            <div class="detail__picture detail__picture--empty"><i class="material-icons" aria-hidden="true">storefront</i></div>
+          <% end %>
+        </div>
+        <div class="detail__info">
           <dl>
+            <dt><%= t(:title, scope: [:activerecord, :attributes, :company]) %></dt>
+            <dd><%= @branch.company.title %></dd>
             <dt><%= t(:user_type_id, scope: [:activerecord, :attributes, :branch_setting_user_type]) %></dt>
-            <dd><%= @branch.branch_setting.user_type.title %></dd>
+            <dd><%= setting&.user_type&.title %></dd>
             <dt><%= t(:payment_method) %></dt>
-            <dd>
-              <% @branch.branch_setting.payments.each do |payment| %>
-                <%= payment.title %>
-              <% end %>
-            </dd>
-            <dt><%= t(:admins_count, scope: [:activerecord, :attributes, :branch]) %></dt>
-            <dd><%= @branch.admins_count %></dd>
-            <dt><%= t(:users_count, scope: [:activerecord, :attributes, :branch]) %></dt>
-            <dd><%= @branch.users_count %></dd>
-            <dt><%= t(:products_count, scope: [:activerecord, :attributes, :branch]) %></dt>
-            <dd><%= @branch.products_count %></dd>
-            <dt><%= t(:orders_count, scope: [:activerecord, :attributes, :branch]) %></dt>
-            <dd><%= @branch.orders_count %></dd>
-            <dt><%= t(:use_group, scope: [:activerecord, :attributes, :branch_setting]) %></dt>
-            <dd><%= display_use_trans(@branch.branch_setting.use_group) %></dd>
-            <dt><%= t(:use_unique_number, scope: [:activerecord, :attributes, :branch_setting]) %></dt>
-            <dd><%= display_use_trans(@branch.branch_setting.use_unique_number) %></dd>
-            <dt><%= t(:use_product_category, scope: [:activerecord, :attributes, :branch_setting]) %></dt>
-            <dd><%= display_use_trans(@branch.branch_setting.use_product_category) %></dd>
-            <dt><%= t(:created_at, scope: [:activerecord, :attributes, :product]) %></dt>
-            <dd><%= I18n.l @branch.created_at.to_date, :format => :long %></dd>
-            <dt><%= t(:updated_at, scope: [:activerecord, :attributes, :product]) %></dt>
-            <dd><%= I18n.l @branch.updated_at.to_date, :format => :long %></dd>
+            <dd><%= render 'payments', payments: setting&.payments.to_a.sort_by(&:id) %></dd>
+            <dt><%= t(:created_at, scope: [:activerecord, :attributes, :branch]) %></dt>
+            <dd><%= I18n.l @branch.created_at.to_date, format: :long %></dd>
+            <dt><%= t(:updated_at, scope: [:activerecord, :attributes, :branch]) %></dt>
+            <dd><%= I18n.l @branch.updated_at.to_date, format: :long %></dd>
           </dl>
         </div>
-      </article>
-    </div>
-  </div>
-  <div class="row">
-    <div class="col-12 col-xl-6">
-      <%= link_to t(:link_list), admin_branches_path, class: 'btn btn-secondary' %>
-    </div>
-    <div class="col-12 col-xl-6 text-end">
-      <%= link_to t(:edit), edit_admin_branch_path(@branch), class: 'btn btn-secondary' %>
-      <%= link_to t(:delete), admin_branch_path(@branch), class: 'btn btn-danger', data: { turbo_method: :delete, turbo_confirm: t(:delete_confirm) } %>
+      </div>
+      <% if setting %>
+        <div class="detail__section">
+          <h3><%= t(:branch_settings) %></h3>
+          <ul class="setting-list">
+            <% %i[use_product_category use_group use_unique_number].each do |name| %>
+              <% used = setting.public_send(name) %>
+              <li>
+                <span><strong><%= BranchSetting.human_attribute_name(name) %></strong><small><%= t("#{name}_hint") %></small></span>
+                <span class="status-badge<%= ' status-badge--off' unless used %>"><%= display_use_trans(used) %></span>
+              </li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
     </div>
   </div>
 </section>

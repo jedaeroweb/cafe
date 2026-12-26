@@ -46,7 +46,7 @@ class ApplicationController < ActionController::Base
       return false
     end
 
-    @current_branch = Branch.where(id: current_user.branch_id, enable: true).first
+    @current_branch = find_current_branch
     @current_branch_setting = BranchSetting.where(branch_id: @current_branch, enable: true).first
 
     @use_point = false
@@ -58,5 +58,9 @@ class ApplicationController < ActionController::Base
         end
       end
     end
+  end
+
+  def find_current_branch
+    Branch.where(id: current_user.branch_id, enable: true).first
   end
 end

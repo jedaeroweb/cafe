@@ -1,49 +1,73 @@
-<%= form_with(model: [:admin, branch], local: true) do |form| %>
+<% setting = branch.branch_setting || branch.build_branch_setting %>
+<% member_type = setting.branch_setting_user_type || setting.build_branch_setting_user_type %>
+<% picture = branch.branch_picture if branch.branch_picture&.persisted? %>
+<%= form_with(model: [:admin, branch], local: true, html: { id: "branch_form", class: "edit-form" }) do |form| %>
+  <%= render 'users/errors', user: branch %>
   <div class="card">
-    <div class="card-body">
-      <div class="row">
-        <div class="col-12 form-group">
-          <%= form.label :title %>
-          <%= form.text_field :title, :class => 'form-control', :required => 'required' %>
+    <% if branch.persisted? %>
+      <%# 이름을 비워 저장에 실패했을 때는 원래 이름을 보여준다 %>
+      <% saved_title = branch.title.presence || branch.translation.title_was %>
+      <div class="edit-form__profile">
+        <% if picture %>
+          <%= image_tag picture.picture.small_thumb.url, class: "admin-user__avatar edit-form__avatar", alt: "" %>
+        <% else %>
+          <span class="admin-user__avatar edit-form__avatar" aria-hidden="true"><i class="material-icons">storefront</i></span>
+        <% end %>
+        <div class="edit-form__who">
+          <strong><%= saved_title %></strong>
+          <span><%= branch.company&.title %></span>
         </div>
-        <%= form.fields_for :branch_setting do |bs| %>
-          <!-- <div class="col-12 form-group">
-            <%= bs.label :locale %>
-            <%= bs.select :locale,  options_for_select([[t(:korean), 'ko'], [t(:english), 'en'], [t(:chineses), 'zh-CN']], @branch.branch_setting.locale), {}, { :class => "form-select" } %>
-          </div> -->
-          <%= bs.fields_for :branch_setting_user_type do |ut| %>
-            <div class="col-12 form-group">
-              <%= ut.label :user_type_id %>
-              <%= ut.select :user_type_id, options_from_collection_for_select(UserType.where(:enable => true), 'id', 'title', @branch.branch_setting.branch_setting_user_type.user_type_id), {}, { :class => "form-select" } %>
+      </div>
+    <% end %>
+    <div class="card-body">
+      <div class="form-group">
+        <%= form.label :title %>
+        <%= form.text_field :title, class: "form-control form-control-lg", required: true, autocomplete: "off" %>
+      </div>
+      <%= form.fields_for :branch_setting, setting, include_id: false do |bs| %>
+        <%= bs.fields_for :branch_setting_user_type, member_type, include_id: false do |ut| %>
+          <fieldset class="form-group">
+            <legend class="choice-legend"><%= BranchSettingUserType.human_attribute_name(:user_type_id) %></legend>
+            <div class="choice-grid choice-grid--wide">
+              <%= ut.collection_radio_buttons :user_type_id, UserType.where(enable: true).order(:id), :id, :title, {}, { required: true } do |b| %>
+                <%= b.radio_button class: "btn-check" %>
+                <%= b.label class: "choice-tile" do %>
+                  <i class="material-icons choice-tile__mark" aria-hidden="true">check_circle</i>
+                  <span><%= b.text %><% if b.value == UserType::WITHOUT_POINTS %><small><%= t(:user_type_without_points) %></small><% end %></span>
+                <% end %>
+              <% end %>
+            </div>
+          </fieldset>
+        <% end %>
+        <fieldset class="form-group">
+          <legend class="choice-legend"><%= t(:payment_method) %></legend>
+          <div class="choice-grid">
+            <%= bs.collection_check_boxes :payment_ids, Payment.where(enable: true).order(:id), :id, :title do |b| %>
+              <%= b.check_box class: "btn-check" %>
+              <%= b.label class: "choice-tile" do %>
+                <i class="material-icons choice-tile__mark" aria-hidden="true">check_circle</i>
+                <span><%= b.text %></span>
+              <% end %>
+            <% end %>
+          </div>
+        </fieldset>
+        <div class="form-group option-list">
+          <% %i[use_product_category use_group use_unique_number].each do |name| %>
+            <div class="option-list__item form-check form-switch">
+              <%= bs.label name do %>
+                <strong><%= BranchSetting.human_attribute_name(name) %></strong>
+                <small><%= t("#{name}_hint") %></small>
+              <% end %>
+              <%= bs.check_box name, class: "form-check-input", role: "switch" %>
             </div>
           <% end %>
-          <div class="col-12 form-group">
-            <%= label_tag t(:payment_method) %>
-            <div class="form-check">
-            <%= bs.collection_check_boxes(:payment_ids, Payment.where(:enable => true),:id,:title) %>
-            </div>
-          </div>
-          <div class="col-12 col-lg-6 form-group">
-            <%= bs.label :use_group %>
-            <%= bs.check_box :use_group %>
-          </div>
-          <div class="col-12 col-lg-6 form-group">
-            <%= bs.label :use_unique_number %>
-            <%= bs.check_box :use_unique_number %>
-          </div>
-          <div class="col-12 col-lg-6 form-group">
-            <%= bs.label :use_product_category %>
-            <%= bs.check_box :use_product_category %>
-          </div>
-        <% end %>
-        <%= form.fields_for :branch_picture do |bp| %>
-          <div class="col-12 form-group">
-            <%= bp.label :picture %>
-            <%= bp.file_field :picture, :class => "form-control" %>
-          </div>
-        <% end %>
-      </div>
+        </div>
+      <% end %>
+      <%= render 'admin/shared/picture_field', form: form, name: :branch_picture %>
+    </div>
+    <div class="edit-form__actions">
+      <%= link_to t(:cancel), (branch.persisted? ? admin_branch_path(branch) : admin_branches_path), class: "btn btn-outline-secondary btn-lg" %>
+      <%= form.submit class: "btn btn-primary btn-lg" %>
     </div>
   </div>
-    <%= form.submit :class => 'btn btn-primary btn-block btn-lg' %>
 <% end %>

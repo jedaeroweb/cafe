@@ -1,4 +1,7 @@
-<article id="product_categories" class="col-12">
+<% sortable = can?(:edit, ProductCategory) && @product_category_count > 1 %>
+<article id="product_categories" class="col-12"<% if sortable %> data-controller="sortable" data-sortable-url-value="<%= sort_admin_product_categories_path %>"<% end %>>
+  <%= render 'layouts/notice' %>
+  <%= render 'admin/shared/save_failed' %>
   <div class="page-head">
     <div>
       <h2 class="page-head__title"><%= t(:product_category_list) %></h2>
@@ -14,8 +17,10 @@
   <div class="table-card">
   <table id="prepare_list" class="table table-striped table-hover">
     <colgroup>
+      <% if sortable %>
+      <col style="width:56px">
+      <% end %>
       <col style="width:120px">
-      <col>
       <col>
       <col>
       <col style="width:200px">
@@ -25,9 +30,11 @@
     </colgroup>
     <thead class="thead-default">
     <tr>
+      <% if sortable %>
+      <th><span class="visually-hidden"><%= t(:order_no, scope: [:activerecord, :attributes, :product_category]) %></span></th>
+      <% end %>
       <th class="text-center"><%= t(:enable, scope: [:activerecord, :attributes, :product_category]) %></th>
       <th><%= t(:title, scope: [:activerecord, :attributes, :product_category]) %></th>
-      <th><%= t(:order_no, scope: [:activerecord, :attributes, :product_category]) %></th>
       <th class="text-end"><%= t(:products_count, scope: [:activerecord, :attributes, :product_category]) %></th>
       <th class="text-end"><%= t(:updated_at, scope: [:activerecord, :attributes, :product_category]) %></th>
       <% if can?(:update, ProductCategory) || can?(:delete, ProductCategory) %>
@@ -37,21 +44,13 @@
     </thead>
     <tbody>
     <% unless @product_category_count.zero? %>
-      <% @product_categories.each_with_index do |product_category, index| %>
-        <tr>
+      <% @product_categories.each do |product_category| %>
+        <tr<% if sortable %> data-sortable-target="row" data-id="<%= product_category.id %>"<% end %>>
+          <%= render 'admin/shared/sort_handle', record: product_category if sortable %>
           <td>
-            <div class="form-check form-switch">
-              <input type="checkbox" class="form-check-input" id="product_category_display<%= index %>" value="<%= product_category.id %>"
-                     <% if product_category.enable %> checked
-              <% end %>>
-              <label class="form-check-label" for="product_category_display<%= index %>">
-                <% if product_category.enable %> <%= t(:display) %>
-                <% else %><%= t(:hidden) %>
-                <% end %> </label>
-            </div>
+            <%= render 'admin/shared/display_switch', record: product_category, url: toggle_enable_admin_product_category_path(product_category) %>
           </td>
           <td><%= link_to product_category.title, admin_product_category_path(product_category) %></td>
-          <td><%= product_category.order_no %></td>
           <td class="text-end">
             <% if product_category.products_count.zero? %>
               <%= t(:none) %>
@@ -61,7 +60,7 @@
           </td>
           <td class="text-end"><%= I18n.l product_category.created_at.to_date, :format => :long %></td>
           <% if can?(:update, product_category) or can?(:delete, product_category) %>
-            <td class="text-end">
+            <td class="text-center">
               <% if can? :update, product_category %>
                 <%= link_to edit_admin_product_category_path(product_category), :class => "btn btn-secondary" do %>
                   <%= t(:edit) %>

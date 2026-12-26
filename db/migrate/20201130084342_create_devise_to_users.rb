@@ -3,7 +3,7 @@ class CreateDeviseToUsers < ActiveRecord::Migration[6.0]
     create_table :users do |t|
       t.references :branch, null: false
       t.string :name, null: false, limit: 60
-      t.string :encrypted_password, null: false, limit: 60
+      t.string :password_digest, null: false, limit: 60
       t.string :email, limit: 60
       t.string :phone, limit: 20
       t.date :birthday
@@ -47,5 +47,13 @@ class CreateDeviseToUsers < ActiveRecord::Migration[6.0]
 
     add_index :users, :email, unique: true
     add_index :users, :phone, unique: true
+
+    # 로그인 세션 (Rails 기본 인증)
+    create_table :sessions do |t|
+      t.references :user, null: false, foreign_key: true
+      t.string :ip_address
+      t.string :user_agent
+      t.timestamps null: false
+    end
   end
 end

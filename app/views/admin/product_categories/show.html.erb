@@ -1,31 +1,45 @@
 <section id="show-product-category" class="col-12">
-  <div class="row">
-    <%= render :partial => 'layouts/notice', :locals => { :errors => @product_category.errors, :notice => notice, :alert => alert } %>
-  </div>
-  <div class="row">
-    <div class="col-12">
-      <div class="card">
-        <h3 class="card-header"><%=@product_category.title %></h3>
-        <div class="card-body">
-          <dl>
-            <dt><%= t(:products_count, scope: [:activerecord, :attributes, :product_category]) %></dt>
-            <dd><%=  @product_category.products_count.to_s + '개' %></dd>
-            <dt><%= t(:created_at, scope: [:activerecord, :attributes, :product_category]) %></dt>
-            <dd><%= I18n.l @product_category.created_at.to_date, :format => :long %></dd>
-            <dt><%= t(:updated_at, scope: [:activerecord, :attributes, :product_category]) %></dt>
-            <dd><%= I18n.l @product_category.updated_at.to_date, :format => :long %></dd>
-          </dl>
-        </div>
+  <div class="detail">
+    <%= render 'layouts/notice' %>
+    <%# 분류를 지우면 안에 든 상품도 함께 지워지므로 목록과 같은 경고를 쓴다 %>
+    <%= render 'admin/shared/show_head', record: @product_category, list_path: admin_product_categories_path,
+               edit_path: edit_admin_product_category_path(@product_category), confirm: t(:delete_cascade_confirm) %>
+    <div class="card">
+      <div class="card-body">
+        <dl>
+          <dt><%= t(:products_count, scope: [:activerecord, :attributes, :product_category]) %></dt>
+          <dd><%= number_with_delimiter @product_category.products_count %></dd>
+          <dt><%= t(:created_at, scope: [:activerecord, :attributes, :product_category]) %></dt>
+          <dd><%= I18n.l @product_category.created_at.to_date, format: :long %></dd>
+          <dt><%= t(:updated_at, scope: [:activerecord, :attributes, :product_category]) %></dt>
+          <dd><%= I18n.l @product_category.updated_at.to_date, format: :long %></dd>
+        </dl>
       </div>
-    </div>
-  </div>
-  <div class="row">
-    <div class="col-12 col-xl-6">
-      <%= link_to t(:link_list), admin_product_categories_path, class: 'btn btn-secondary' %>
-    </div>
-    <div class="col-12 col-xl-6 text-end">
-      <%= link_to t(:edit), edit_admin_product_category_path(@product_category), class: 'btn btn-secondary' %>
-      <%= link_to t(:delete), admin_product_category_path(@product_category), class: 'btn btn-danger', data: { turbo_method: :delete, turbo_confirm: t(:delete_confirm) } %>
+      <div class="detail__section">
+        <div class="detail__section-head">
+          <h3><%= t(:product, scope: [:activerecord, :models]) %></h3>
+          <%= link_to t(:product_list), admin_products_path(product_category_id: @product_category.id) %>
+        </div>
+        <% if @products.any? %>
+          <ul class="detail__products">
+            <% @products.each do |product| %>
+              <li>
+                <%= link_to admin_product_path(product), class: ("is-off" unless product.enable) do %>
+                  <% if (product_picture = product.product_pictures.first) %>
+                    <%= image_tag product_picture.picture.small_thumb.url, alt: "", loading: "lazy" %>
+                  <% else %>
+                    <span class="detail__noimage"><i class="material-icons" aria-hidden="true">local_cafe</i></span>
+                  <% end %>
+                  <span class="detail__product-title"><%= product.title %></span>
+                  <span class="detail__product-price"><%= number_to_currency product.price, locale: I18n.default_locale %></span>
+                <% end %>
+              </li>
+            <% end %>
+          </ul>
+        <% else %>
+          <p class="detail__empty"><%= t(:no_data) %></p>
+        <% end %>
+      </div>
     </div>
   </div>
 </section>

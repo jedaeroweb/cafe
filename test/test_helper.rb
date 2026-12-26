@@ -4,6 +4,9 @@ require "rails/test_help"
 
 module ActiveSupport
   class TestCase
+    # 앞 테스트에서 바꾼 언어가 다음 테스트로 넘어가지 않게 한다
+    setup { I18n.locale = I18n.default_locale }
+
     # Run tests in parallel with specified workers
     parallelize(workers: :number_of_processors)
 

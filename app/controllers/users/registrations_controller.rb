@@ -48,8 +48,7 @@ class Users::RegistrationsController < ApplicationController
       @user.branch_id = @branch.id
       @user.save!
 
-      @admin = Admin.create!(branch_id: @branch.id, name: t('signup.default_admin_name', company: title), role_admin_attributes: { role_id: 1 })
-      UserAdmin.create!(user_id: @user.id, admin_id: @admin.id)
+      UserAdmin.create!(user: @user, role_id: 1)
 
       @branch.branch_setting.user_id = @user.id
       @branch.branch_setting.save!
@@ -57,7 +56,6 @@ class Users::RegistrationsController < ApplicationController
 
     start_new_session_for(@user)
     session[:branch_id] = @branch.id
-    session[:admin_id] = @admin.id
     redirect_to after_authentication_path, notice: t('auth.signed_up')
   end
 

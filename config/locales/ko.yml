@@ -27,10 +27,46 @@ ko:
     error_header: '%{count}개 항목을 확인해 주세요.'
     default_company: '내 가게'
     default_branch: '본점'
-    default_admin_name: '%{company} 관리자'
 
   title: '제대로웹 카페'
 
+  theme_toggle: '밝은/어두운 테마 전환'
+  go_to_admin: '관리자 화면으로 이동'
+  language_select: '언어 선택'
+  edit_my_info: '내 정보 수정'
+  message_saved: '저장했습니다.'
+  edit_user: '회원 수정'
+  new_member: '회원 추가'
+  recent_orders: '최근 주문'
+  password_change_hint: '변경할 때만 입력하세요.'
+  no_group: '그룹없음'
+  message_deleted: '삭제했습니다.'
+  regular_member: '일반 회원'
+  role_hint: '권한을 고르면 관리자 화면에 들어갈 수 있습니다.'
+  admin_revoke_confirm: '관리자 권한을 해제할까요? 회원 계정과 주문은 그대로 남습니다.'
+  admin_revoked: '관리자 권한을 해제했습니다.'
+  search_filter_count: '조건 %{count}개'
+  current_branch: '현재 사용 중'
+  switch_branch: '이 지점으로 전환'
+  switch_branch_hint: '지금은 다른 지점을 관리하고 있습니다. 전환하면 이 지점의 주문, 상품, 회원을 관리할 수 있습니다.'
+  branch_switched: '지점을 전환했습니다.'
+  branch_settings: '지점 설정'
+  payment_amount: '결제액'
+  min_amount: '최소'
+  max_amount: '최대'
+  reset_search: '초기화'
+  user_type_without_points: '회원 메뉴와 포인트결제를 쓰지 않습니다'
+  use_product_category_hint: '상품을 분류별로 나누어 보여줍니다'
+  use_group_hint: '회원을 그룹으로 나누어 관리합니다'
+  use_unique_number_hint: '고유번호로 회원을 찾을 수 있습니다'
+  deleted_user: '삭제된 회원'
+  product_has_orders: '주문 기록이 있는 상품은 삭제할 수 없습니다. 대신 표시를 꺼서 숨겨 주세요.'
+  product_category_has_orders: '주문 기록이 있는 상품이 든 분류는 삭제할 수 없습니다. 대신 표시를 꺼서 숨겨 주세요.'
+  branch_has_orders: '주문 기록이 있는 지점은 삭제할 수 없습니다.'
+  cannot_delete_self: '로그인한 본인의 계정은 여기서 삭제할 수 없습니다.'
+  cannot_delete_own_branch: '로그인한 계정이 속한 지점은 삭제할 수 없습니다.'
+  sort_handle: '끌어서 순서 변경'
+  save_failed: '저장하지 못했습니다. 다시 시도해 주세요.'
   language: '언어'
   korean: '한국어'
   chineses: '汉语'
@@ -75,7 +111,6 @@ ko:
   search_user : "회원 검색"
   select_user : "회원 선택"
   select_product : "상품 선택"
-  deleted_user: '삭제된 회원'
   unique_number : '고유번호'
   name : "이름"
   phone : "전화번호"
@@ -86,6 +121,8 @@ ko:
   transaction_date: '거래일'
   display: '표시함'
   hidden: '숨김'
+  enabled: '사용함'
+  disabled: '사용안함'
   none: '없음'
   use: '사용'
   not_use: '사용안함'
@@ -135,10 +172,8 @@ ko:
   next_month : '다음달'
 
   no_data : '해당 데이터가 없습니다.'
-  no_group: '그룹없음'
   no_phone: '전화번호 미입력'
   not_insert : '미입력'
-  there_are_n_accounts: "정산 내역이 <strong class=\"mark\">%{count}개</strong> 있습니다"
   there_are_n_orders: "주문 내역이 <strong class=\"mark\">%{count}개</strong> 있습니다"
   there_are_n_products : "상품 내역이 <strong class=\"mark\">%{count}개</strong> 있습니다"
   there_are_n_product_categories : "상품분류 내역이 <strong class=\"mark\">%{count}개</strong> 있습니다"
@@ -159,9 +194,9 @@ ko:
   link_show: '상세보기'
 
   new_product_category: '상품분류등록'
-  edit_product_category:  '상품분류수정'
+  edit_product_category: '상품분류수정'
   new_product: '상품등록'
-  edit_product:  '상품수정'
+  edit_product: '상품수정'
   new_admin: '관리자등록'
   edit_admin:  '관리자수정'
   new_point: '포인트등록'
@@ -171,13 +206,11 @@ ko:
   new_group: '그룹등록'
   edit_group: '그룹수정'
 
-  edit_user: ''
   edit_branch: '지점수정'
 
   group_list: '그룹목록'
   product_list: '상품목록'
   product_category_list: '상품분류목록'
-  account_list: '정산목록'
   point_list: '포인트목록'
   user_list: '회원목록'
   branch_list: '지점목록'
@@ -398,6 +431,17 @@ ko:
       point : '포인트'
       admin : '관리자'
     attributes :
+      user_admin:
+        role: '권한'
+        role_id: '권한'
+      user/user_admin:
+        role: '권한'
+      user/user_picture:
+        picture: '프로필 사진'
+      branch/branch_picture:
+        picture: '이미지'
+      branch/branch_setting:
+        branch_setting_payments: '결제방법'
       company :
         title : '회사(단체)명'
       branch :
@@ -417,17 +461,6 @@ ko:
         use_group: '회원그룹사용'
       branch_setting_user_type:
         user_type_id: '사용회원형태'
-      admin :
-        name : '이름'
-        email : '이메일'
-        password : '비밀번호'
-        password_confirmation : '비밀번호확인'
-        current_password : '현재비밀번호'
-        sign_in_count : '로그인수'
-        updated_at: '수정일시'
-        created_at: '생성일시'
-      admin_picture :
-        picture : '사진'
       account :
         account_category_id : '거래내용'
         user_id : '회원'
@@ -452,6 +485,7 @@ ko:
         enable : '표시'
         updated_at : '수정일시'
         created_at : '생성일시'
+        content : '상품 설명'
       product_picture :
         picture : '이미지'
       point :
@@ -459,11 +493,12 @@ ko:
         updated_at : '수정일시'
         created_at : '생성일시'
       order :
+        payment: '결제액'
         user_id : '회원'
         original_price : '원가'
         discount : '할인'
         total_price : '판매가'
-        total_payment : '결재액'
+        total_payment : '결제액'
         last_transaction_date : '최종거래일'
         updated_at : '수정일시'
         created_at : '생성일시'
@@ -483,7 +518,7 @@ ko:
         password_confirmation : '비밀번호 확인'
         birthday : '생일'
         address : '주소'
-        enable : '표시'
+        enable : '사용'
         updated_at : '수정일시'
         created_at : '생성일시'
       user_picture:

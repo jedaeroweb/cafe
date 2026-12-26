@@ -1,4 +1,6 @@
 <article class="col-12">
+  <%= render 'layouts/notice' %>
+  <%= render 'admin/shared/save_failed' %>
   <div class="page-head">
     <div>
       <h2 class="page-head__title"><%= t(:admin_list) %></h2>
@@ -7,7 +9,7 @@
       <%= raw t(:there_are_n_admins, count: @admin_count) %>
     </p>
     </div>
-    <% if can? :create, Admin %>
+    <% if can? :create, UserAdmin %>
       <%= link_to new_admin_admin_path, class: "btn btn-primary page-head__action" do %><i class="material-icons">add</i> <%= t(:add) %><% end %>
     <% end %>
   </div>
@@ -19,41 +21,36 @@
       <col>
       <col>
       <col>
-      <% if can?(:update, User) || can?(:delete, User) %>
-        <col<%= manage_width(User) %>>
+      <col>
+      <% if can?(:update, UserAdmin) || can?(:delete, UserAdmin) %>
+        <col<%= manage_width(UserAdmin) %>>
       <% end %>
     </colgroup>
     <thead class="thead-default">
     <tr>
       <th class="text-center"><%= t(:enable, scope: [:activerecord, :attributes, :user]) %></th>
       <th><%= t(:name, scope: [:activerecord, :attributes, :user]) %></th>
+      <th><%= UserAdmin.human_attribute_name(:role) %></th>
       <th class="text-end"><%= t(:phone, scope: [:activerecord, :attributes, :user]) %></th>
       <th class="text-end"><%= t(:birthday, scope: [:activerecord, :attributes, :user]) %></th>
       <th class="text-end"><%= t(:updated_at, scope: [:activerecord, :attributes, :user]) %></th>
-      <% if can?(:update, User) || can?(:delete, User) %>
+      <% if can?(:update, UserAdmin) || can?(:delete, UserAdmin) %>
         <th class="text-center"><%= t(:manage) %></th>
       <% end %>
     </tr>
     </thead>
     <tbody>
     <% unless @admin_count.zero? %>
-      <% @admins.each_with_index do |admin, index| %>
+      <% @admins.each do |admin| %>
         <tr>
           <td>
-            <div class="form-check form-switch">
-              <input type="checkbox" class="form-check-input" id="user_display<%= index %>" value="<%= admin.id %>"
-                     <% if admin.enable %> checked
-              <% end %>>
-              <label class="form-check-label" for="user_display<%= index %>">
-                <% if admin.enable %> <%= t(:display) %>
-                <% else %><%= t(:hidden) %>
-                <% end %> </label>
-            </div>
+            <%= render 'admin/shared/display_switch', record: admin, url: toggle_enable_admin_admin_path(admin), on: t(:enabled), off: t(:disabled) %>
           </td>
           <td><%= link_to admin.name, admin_admin_path(admin) %></td>
+          <td><%= admin.role&.title %></td>
           <td class="text-end">
             <% if admin.phone.present? %>
-            <%= link_to admin.phone, admin_user_path(admin) %>
+            <%= link_to admin.phone, admin_admin_path(admin) %>
               <% else %>
             <%=t(:not_insert) %>
             <% end %>
@@ -66,15 +63,16 @@
             <% end %>
           </td>
           <td class="text-end"><%= I18n.l admin.created_at.to_date, :format => :long %></td>
-          <% if can?(:update, admin) or can?(:delete, user) %>
+          <% if can?(:update, UserAdmin) || can?(:delete, UserAdmin) %>
             <td class="text-center">
-              <% if can? :update, admin %>
+              <% if can? :update, admin.user_admin %>
                 <%= link_to edit_admin_admin_path(admin), :class => "btn btn-secondary" do %>
                   <%= t(:edit) %>
                 <% end %>
               <% end %>
-              <% if can? :delete, admin %>
-                <%= link_to admin_admin_path(admin), :data => { :turbo_method => :delete, :turbo_confirm => t(:delete_confirm) }, :class => "btn btn-danger" do %>
+              <%# 본인의 관리자 권한은 해제할 수 없다 %>
+              <% if can?(:delete, admin.user_admin) && admin != current_admin %>
+                <%= link_to admin_admin_path(admin), :data => { :turbo_method => :delete, :turbo_confirm => t(:admin_revoke_confirm) }, :class => "btn btn-danger" do %>
                   <%= t(:delete) %>
                 <% end %>
               <% end %>
@@ -84,7 +82,7 @@
       <% end %>
     <% else %>
       <tr>
-        <td colspan="7" class="text-center"><%= t(:no_data) %></td>
+        <td colspan="8" class="text-center"><%= t(:no_data) %></td>
       </tr>
     <% end %>
     </tbody>

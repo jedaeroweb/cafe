@@ -2,6 +2,7 @@ class User < ApplicationRecord
   after_initialize :default_values
 
   include OmniauthAttributesConcern
+  include SinglePicture
   has_secure_password
   include LegacyPassword
 
@@ -11,6 +12,8 @@ class User < ApplicationRecord
   attr_accessor :current_password
 
   normalizes :email, with: ->(email) { email.strip.downcase }
+  # 전화번호에는 유니크 인덱스가 있으므로 빈 값은 nil 로 저장한다
+  normalizes :phone, with: ->(phone) { phone.strip.presence }
 
   validates_length_of :name, within: 1..60
   validates :email, presence: true
@@ -21,21 +24,26 @@ class User < ApplicationRecord
   validates_length_of :password, minimum: PASSWORD_MIN_LENGTH, allow_nil: true
 
   belongs_to :branch
-  has_one :point, dependent: :destroy
   has_one :user_admin, dependent: :destroy
-  has_one :admin, through: :user_admin
+  has_one :role, through: :user_admin
   has_one :user_picture, -> { order id: :desc }, dependent: :destroy
   has_one :user_group, dependent: :destroy
   has_one :user_unique_number, dependent: :destroy
   has_one :group, through: :user_group
   has_one :user_point, dependent: :destroy
   has_many :orders, dependent: :nullify
-  has_many :accounts, dependent: :nullify
   has_many :user_authentications, dependent: :destroy
   has_many :sessions, dependent: :destroy
 
-  accepts_nested_attributes_for :user_picture, allow_destroy: true, :reject_if => lambda { |c| c[:picture].blank? }
+  accepts_picture :user_picture
+  accepts_nested_attributes_for :user_admin, allow_destroy: true, update_only: true
   accepts_nested_attributes_for :user_authentications, allow_destroy: true
+  accepts_nested_attributes_for :user_group, allow_destroy: true, update_only: true
+
+  # 그룹을 비워서 보내면 그룹에서 뺀다
+  def user_group_attributes=(attributes)
+    super(attributes.merge(_destroy: attributes[:group_id].blank?))
+  end
 
   def self.create_from_omniauth(params)
     self.__send__(params.provider, params)
@@ -47,7 +55,15 @@ class User < ApplicationRecord
     return if email.blank?
 
     user = find_by(email: email)
-    user if user && user.user_admin.nil? && user.user_admins_count.zero?
+    user if user && !user.admin?
+  end
+
+  def admin?
+    user_admin.present?
+  end
+
+  def role?(name)
+    role&.role == name.to_s
   end
 
   def demo?

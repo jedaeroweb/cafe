@@ -13,7 +13,7 @@ class Admin::PointsController < Admin::AdminController
     end
 
     @point_count = Point.joins(:users).where(condition).count
-    @points = Point.joins(:users).where(condition).page(params[:page]).per(params[:per_page]).order('id desc')
+    @points = Point.joins(:users).where(condition).page(params[:page]).per(params[:per_page]).order('points.id desc')
   end
 
   # GET /users/1
@@ -21,53 +21,35 @@ class Admin::PointsController < Admin::AdminController
   def show
   end
 
-  # GET /users/new
+  # GET /points/new
   def new
     @point = Point.new
-    @point.build_user_point
-
-    if params[:user_id]
-      @selected_user = User.where(id: params[:user_id], enable: true).first
-    end
+    @member = branch_members.find_by(id: params[:user_id])
   end
 
-  # GET /users/1/edit
+  # GET /points/1/edit
   def edit
   end
 
-  # POST /users
-  # POST /users.json
+  # POST /points
   def create
     @point = Point.new(point_params)
+    @member = branch_members.find_by(id: params[:point][:user_id])
+    @point.user_point = @member.user_point || @member.build_user_point if @member
 
-    respond_to do |format|
-      if @point.save
-        @user_point = UserPoint.find_by_user_id(@point.user_point.user_id)
-        @user_point.update(:point => @user_point.point.to_i + @point.point.to_i)
-        account = Account.create!(account_category_id: 3, branch_id: session[:branch_id], user_id: @user_point.user_id)
-
-        format.html { redirect_to admin_point_path(@point), notice: 'point was successfully created.' }
-        format.json { render :show, status: :created, location: @point }
-      else
-        @point.build_user_point
-
-        format.html { render :new }
-        format.json { render json: @point.errors, status: :unprocessable_content }
-      end
+    if @point.save
+      redirect_to admin_point_path(@point), notice: t(:message_saved)
+    else
+      render :new, status: :unprocessable_content
     end
   end
 
-  # PATCH/PUT /users/1
-  # PATCH/PUT /users/1.json
+  # PATCH/PUT /points/1
   def update
-    respond_to do |format|
-      if @point.update(point_params)
-        format.html { redirect_to admin_point_path(@point), notice: 'point was successfully updated.' }
-        format.json { render :show, status: :ok, location: @point }
-      else
-        format.html { render :edit }
-        format.json { render json: @point.errors, status: :unprocessable_content }
-      end
+    if @point.update(point_params)
+      redirect_to admin_point_path(@point), notice: t(:message_saved)
+    else
+      render :edit, status: :unprocessable_content
     end
   end
 
@@ -76,7 +58,7 @@ class Admin::PointsController < Admin::AdminController
   def destroy
     @point.destroy
     respond_to do |format|
-      format.html { redirect_to admin_points_url, notice: 'point was successfully destroyed.' }
+      format.html { redirect_to admin_points_url, notice: t(:message_deleted) }
       format.json { head :no_content }
     end
   end
@@ -85,11 +67,17 @@ class Admin::PointsController < Admin::AdminController
 
   # Use callbacks to share common setup or constraints between actions.
   def set_point
-    @point = Point.find(params[:id])
+    @point = Point.joins(:users).where(users: { branch_id: session[:branch_id] }).find(params[:id])
   end
+
+  # 포인트를 줄 수 있는 회원
+  def branch_members
+    User.where(branch_id: session[:branch_id], enable: true)
+  end
+  helper_method :branch_members
 
   # Only allow a list of trusted parameters through.
   def point_params
-    params.require(:point).permit(:point, :enable, user_point_attributes: [:user_id])
+    params.require(:point).permit(:point, :enable)
   end
 end

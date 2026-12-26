@@ -12,7 +12,8 @@ Rails.application.routes.draw do
   # 회원 인증
   get 'users/login', to: 'users/sessions#new', as: :new_user_session
   post 'users/login', to: 'users/sessions#create', as: :user_session
-  delete 'users/logout', to: 'users/sessions#destroy', as: :destroy_user_session
+  # 주소창에 직접 입력해도(GET) 로그아웃된다
+  match 'users/logout', to: 'users/sessions#destroy', via: [:get, :delete], as: :destroy_user_session
   resource :user_password, path: 'users/password', controller: 'users/passwords', only: [:new, :create, :edit, :update]
   resource :user_registration, path: 'users', controller: 'users/registrations', except: [:show]
 
@@ -29,13 +30,22 @@ Rails.application.routes.draw do
     get '/' => 'orders#index', as: 'admin_root'
     get 'branches/switch/:id', :to=>'branches#switch', as: 'branch_switch'
 
-    resources :admins
-    resources :accounts
-    resources :product_categories
-    resources :products
+    resources :admins do
+      patch :toggle_enable, on: :member
+    end
+    resources :product_categories do
+      patch :sort, on: :collection
+      patch :toggle_enable, on: :member
+    end
+    resources :products do
+      patch :sort, on: :collection
+      patch :toggle_enable, on: :member
+    end
     resources :orders
     resources :groups
-    resources :users
+    resources :users do
+      patch :toggle_enable, on: :member
+    end
     resources :points
     resources :branches
   end

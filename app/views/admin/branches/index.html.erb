@@ -1,85 +1,69 @@
+<% manageable = can?(:update, Branch) || can?(:delete, Branch) %>
 <article id="branches" class="col-12">
-  <div class="row">
-    <%= render :partial => 'layouts/notice', :locals => { :errors => nil, :notice => notice, :alert => alert } %>
-  </div>
+  <%= render 'layouts/notice' %>
   <div class="page-head">
     <div>
       <h2 class="page-head__title"><%= t(:branch_list) %></h2>
       <p class="summary">
-      <span id="list_count" style="display:none"><%= @branch_count %></span>
-      <%= raw t(:there_are_n_branches, count: @branch_count) %>
-    </p>
+        <span id="list_count" style="display:none"><%= @branch_count %></span>
+        <%= raw t(:there_are_n_branches, count: @branch_count) %>
+      </p>
     </div>
     <% if can? :create, Branch %>
-      <%= link_to new_admin_branch_path, class: "btn btn-primary page-head__action" do %><i class="material-icons">add</i> <%= t(:add) %><% end %>
+      <%= link_to new_admin_branch_path, class: "btn btn-primary page-head__action" do %><i class="material-icons" aria-hidden="true">add</i> <%= t(:add) %><% end %>
     <% end %>
   </div>
   <div class="table-card">
-  <table class="table table-hover">
-    <colgroup>
-      <col style="width:150px">
-      <col>
-      <col>
-      <col>
-      <col>
-      <% if can?(:update, Branch) or can?(:delete, Branch) %>
-        <col<%= manage_width(Branch) %>>
-      <% end %>
-    </colgroup>
-    <thead class="thead-default">
-    <tr>
-      <th><%= t(:enable, scope: [:activerecord, :attributes, :branch]) %></th>
-      <th><%= t(:title, scope: [:activerecord, :attributes, :branch]) %></th>
-      <th class="text-center"><%= t(:user_type_id, scope: [:activerecord, :attributes, :branch_setting_user_type]) %></th>
-      <th class="text-center"><%= t(:payment_method) %></th>
-      <th class="text-end"><%= t(:picture, scope: [:activerecord, :attributes, :branch_picture]) %></th>
-      <th class="text-center"><%= t(:manage) %></th>
-    </tr>
-    </thead>
-    <tbody>
-    <% unless @branch_count.zero? %>
-      <% @branches.each_with_index do |branch, index| %>
+    <table class="table table-hover">
+      <thead class="thead-default">
         <tr>
-          <td>
-            <% if session[:branch_id].to_i == branch.id.to_i %>
-              현재 사용중
-            <% else %>
-              <%= link_to '지점변경', admin_branch_switch_path(branch.id.to_i), :class => 'btn btn-secondary' %>
-            <% end %>
-          </td>
-          <td><%= link_to branch.title, admin_branch_path(branch) %></td>
-          <td class="text-center"><%= branch.branch_setting.user_type.title %></td>
-          <td class="text-center">
-            <% branch.branch_setting.payments.each do |payment| %>
-              <%= payment.title %>
-            <% end %>
-          </td>
-          <td class="text-end">
-            <% if branch.branch_picture.present? %>
-              <%= image_tag branch.branch_picture.picture.small_thumb.url %>
-            <% else %>
-              <%= t(:not_insert) %>
-            <% end %>
-          </td>
-          <% if can?(:update, branch) or can?(:delete, branch) %>
-            <td class="text-center">
-              <% if can? :update, branch %>
-                <%= link_to edit_admin_branch_path(branch), :class => "btn btn-secondary" do %>
-                  <%= t(:edit) %>
-                <% end %>
-              <% end %>
-              <% if can? :delete, branch %>
-                <%= link_to admin_branch_path(branch), :data => { :turbo_method => :delete, :turbo_confirm => t(:delete_cascade_confirm) }, :class => "btn btn-danger" do %>
-                  <%= t(:delete) %>
-                <% end %>
-              <% end %>
-            </td>
+          <th><%= t(:title, scope: [:activerecord, :attributes, :branch]) %></th>
+          <th class="text-center"><%= t(:enable, scope: [:activerecord, :attributes, :branch]) %></th>
+          <th><%= t(:user_type_id, scope: [:activerecord, :attributes, :branch_setting_user_type]) %></th>
+          <th><%= t(:payment_method) %></th>
+          <% if manageable %>
+            <th class="text-center"<%= manage_width(Branch) %>><%= t(:manage) %></th>
           <% end %>
         </tr>
-      <% end %>
-    <% end %>
-    </tbody>
-  </table>
+      </thead>
+      <tbody>
+        <% @branches.each do |branch| %>
+          <% current = session[:branch_id].to_i == branch.id %>
+          <tr>
+            <td>
+              <%= link_to admin_branch_path(branch), class: "branch-link" do %>
+                <% if branch.branch_picture %>
+                  <%= image_tag branch.branch_picture.picture.small_thumb.url, alt: "", loading: "lazy" %>
+                <% else %>
+                  <span class="branch-link__noimage"><i class="material-icons" aria-hidden="true">storefront</i></span>
+                <% end %>
+                <strong><%= branch.title %></strong>
+              <% end %>
+            </td>
+            <td class="text-center">
+              <% if current %>
+                <span class="status-badge"><%= t(:current_branch) %></span>
+              <% else %>
+                <%= link_to t(:switch_branch), admin_branch_switch_path(branch), class: "btn btn-outline-primary btn-sm text-nowrap" %>
+              <% end %>
+            </td>
+            <td><%= branch.branch_setting&.user_type&.title %></td>
+            <td><%= render 'payments', payments: branch.branch_setting&.payments.to_a.sort_by(&:id) %></td>
+            <% if manageable %>
+              <td class="text-center">
+                <% if can? :update, branch %>
+                  <%= link_to t(:edit), edit_admin_branch_path(branch), class: "btn btn-secondary" %>
+                <% end %>
+                <%# 본인이 속한 지점은 지울 수 없다 %>
+                <% if can?(:delete, branch) && branch.id != current_user.branch_id %>
+                  <%= link_to t(:delete), admin_branch_path(branch), class: "btn btn-danger", data: { turbo_method: :delete, turbo_confirm: t(:delete_cascade_confirm) } %>
+                <% end %>
+              </td>
+            <% end %>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
   </div>
   <%= paginate @branches %>
 </article>

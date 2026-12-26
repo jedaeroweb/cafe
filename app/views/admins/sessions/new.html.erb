@@ -3,14 +3,7 @@
     <section class="col-12 col-md-8 col-lg-6 col-xl-5 col-xxl-4 login-box">
       <div class="login-box__brand"><i class="material-icons">local_cafe</i></div>
       <h2 class="login-box__title"><%= t(:service_name) %> <%= t(:login_title) %></h2>
-      <% if flash.count > 0 %>
-        <div id="sl_message" class="alert alert-danger col-xs-10 col-xs-offset-1" role="alert">
-          <button type="button" class="btn-close close" data-bs-dismiss="alert" aria-label="Close"></button>
-          <% flash.each do |name, msg| %>
-            <%= content_tag :p, msg, id: "flash_#{name}" %>
-          <% end %>
-        </div>
-      <% end %>
+      <%= render 'layouts/notice' %>
 
       <%= render :partial => 'layouts/ad' %>
       <%= form_with(scope: :admin, url: admin_session_path, html: { class: "form-horizontal", id: "sl_login_form", role: "form", data: { turbo: false } }) do |f| %>

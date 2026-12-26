@@ -1,37 +1,58 @@
-<%= form_with(model: [:admin, product], local: true) do |form| %>
+<%= form_with(model: [:admin, product], local: true, html: { id: "product_form", class: "edit-form" }) do |form| %>
+  <%= render 'users/errors', user: product %>
   <div class="card">
     <div class="card-body">
-      <% if @current_branch_setting.use_product_category %>
-      <div class="form-group">
-        <%= form.label :product_category_id %>
-        <%= form.select :product_category_id, options_from_collection_for_select(ProductCategory.where(:branch_id => session[:branch_id], :enable => true).order('order_no desc'), 'id', 'title', product.product_category_id), {}, { :class => "form-select" } %>
-      </div>
-      <% end %>
-      <div class="form-group">
-        <%= form.label :title %>
-        <%= form.text_field :title, :class => "form-control", :required => "required" %>
-      </div>
-      <div class="form-group">
-        <%= form.label :price %>
-        <%= form.number_field :price, :class => "form-control", :required => "required" %>
-      </div>
-      <div class="form-group">
-        <%= form.label :order_no %>
-        <%= form.number_field :order_no, :class => "form-control" %>
-      </div>
-      <div class="form-group">
-        <h3><%= form.label :content %></h3>
-        <%= form.rich_text_area :content, style: 'min-height:20em' %>
-      </div>
-      <%= form.fields_for :product_picture do |pp| %>
-        <div class="form-group">
-          <%= pp.label :picture %>
-          <%= pp.file_field :picture, :class => "form-control" %>
+      <div class="row">
+        <% if @current_branch_setting.use_product_category %>
+          <%# 숨긴 분류의 상품을 저장할 때 분류가 바뀌지 않게, 지금 분류는 숨겨졌어도 넣는다 %>
+          <% categories = ProductCategory.where(branch_id: session[:branch_id]).ordered %>
+          <% selectable_categories = categories.where(enable: true).or(categories.where(id: product.product_category_id)) %>
+          <div class="form-group col-12 col-md-6">
+            <%= form.label :product_category_id %>
+            <%= form.collection_select :product_category_id, selectable_categories, :id, :title, {}, { class: "form-select form-select-lg" } %>
+          </div>
+        <% end %>
+        <div class="form-group col-12 col-md-6">
+          <%= form.label :title %>
+          <%= form.text_field :title, class: "form-control form-control-lg", required: true %>
         </div>
-      <% end %>
+        <div class="form-group col-12 col-md-6">
+          <%= form.label :price %>
+          <%= form.number_field :price, class: "form-control form-control-lg", required: true, min: 0 %>
+        </div>
+        <div class="form-group col-12 col-md-6">
+          <%= form.label :enable %>
+          <div class="form-check form-switch edit-form__switch">
+            <%= form.check_box :enable, class: "form-check-input", role: "switch" %>
+          </div>
+        </div>
+      </div>
+      <div class="form-group">
+        <%= form.label :content %>
+        <%= form.rich_text_area :content %>
+      </div>
+      <div class="form-group">
+        <% pictures = product.product_pictures.select(&:persisted?) %>
+        <% if pictures.any? %>
+          <div class="picture-list">
+            <%= form.fields_for :product_pictures, pictures do |pp| %>
+              <label class="picture-list__item">
+                <%= image_tag pp.object.picture.medium_thumb.url, alt: "" %>
+                <span><%= pp.check_box :_destroy, class: "form-check-input" %> <%= t(:delete) %></span>
+              </label>
+            <% end %>
+          </div>
+        <% end %>
+        <%# 새로 올리는 사진. 기존 사진과 번호가 겹치지 않게 뒤 번호를 쓴다 %>
+        <%= form.fields_for :product_pictures, ProductPicture.new, child_index: pictures.size do |pp| %>
+          <%= pp.label :picture %>
+          <%= pp.file_field :picture, class: "form-control form-control-lg", accept: "image/png,image/jpeg,image/gif" %>
+        <% end %>
+      </div>
     </div>
-  </div>
-  <div class="d-grid gap-2 mt-3">
-  <%= form.submit :class => 'btn btn-primary btn-lg' %>
+    <div class="edit-form__actions">
+      <%= link_to t(:cancel), (product.persisted? ? admin_product_path(product) : admin_products_path), class: "btn btn-outline-secondary btn-lg" %>
+      <%= form.submit class: "btn btn-primary btn-lg" %>
+    </div>
   </div>
 <% end %>
