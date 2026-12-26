@@ -65,14 +65,10 @@
         </div>
       </div>
 
-      <% if Rails.env.production? %>
-        <div class="mb-3">
-          <%= recaptcha_tags %>
-        </div>
-      <% end %>
+      <%= render 'users/registrations/turnstile' if turnstile_site_key %>
 
       <div class="d-grid">
-        <%= f.submit t('signup.submit'), class: 'btn btn-primary btn-lg' %>
+        <%= f.submit t('signup.submit'), id: 'signup-submit', class: 'btn btn-primary btn-lg', disabled: turnstile_site_key.present? %>
       </div>
     <% end %>
 

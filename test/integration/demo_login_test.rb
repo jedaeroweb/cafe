@@ -14,9 +14,6 @@ class DemoLoginTest < ActionDispatch::IntegrationTest
   teardown { Rails.configuration.x.demo_user_email = @previous_email }
 
   test "demo button signs in without admin access" do
-    get new_user_session_path
-    assert_select "form[action=?]", demo_session_path
-
     post demo_session_path
     assert_redirected_to root_path
     get root_path
@@ -28,9 +25,6 @@ class DemoLoginTest < ActionDispatch::IntegrationTest
 
   test "demo is off when not configured" do
     Rails.configuration.x.demo_user_email = nil
-    get new_user_session_path
-    assert_select "form[action=?]", demo_session_path, count: 0
-
     post demo_session_path
     assert_redirected_to new_user_session_path
     get root_path

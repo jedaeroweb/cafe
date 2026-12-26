@@ -2,9 +2,10 @@ class ApplicationController < ActionController::Base
   include Authentication
 
   layout :layout
+  helper_method :order_screen_path
 
-  before_action :set_title
   before_action :set_locale
+  before_action :set_title
   before_action :set_branch_setting
 
   def set_title
@@ -40,6 +41,11 @@ class ApplicationController < ActionController::Base
 
 
   protected
+
+  # 주문 화면 주소. DEMO=true 이면 첫 화면이 안내 화면이라 따로 연다
+  def order_screen_path(options = {})
+    DemoHelper.demo? ? new_order_path(options) : root_path(options)
+  end
 
   def set_branch_setting
     unless current_user

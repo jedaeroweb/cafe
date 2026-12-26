@@ -2,7 +2,7 @@
   <div id="language-select-layer" class="col-12 col-xl-10 mx-auto kiosk" data-controller="locale-select">
     <h1 class="kiosk-title text-center" data-locale-select-target="title"><%= t(:select_language) %></h1>
     <%= render :partial => 'layouts/notice', :locals => {  :notice => notice, :alert => alert } %>
-    <%= form_tag root_path, method: 'get' do %>
+    <%= form_tag order_screen_path, method: 'get' do %>
       <div class="row g-3 locale-tiles">
         <div class="col-6 col-lg-3">
           <%= radio_button_tag 'locale', "ko", (session[:locale].to_s== 'ko' ? true : false), class: "btn-check", autocomplete: "off", data: { action: "change->locale-select#change", locale_select_title_param: t(:select_language, locale: :ko), locale_select_submit_param: t(:start_order, locale: :ko) } %>

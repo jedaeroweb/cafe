@@ -3,16 +3,26 @@ zh-CN:
   seo:
     title: '面向咖啡馆、餐厅和小卖部的免费订单管理系统'
     description: '顾客点单界面、实时订单、商品、会员与积分管理。专为小型店铺打造的简洁开源点单系统。'
+    signup:
+      title: '注册会员 - 免费店铺点单系统'
+      description: '使用邮箱注册，为您的店铺设置商品和点单界面。面向咖啡馆、餐厅和小卖部的订单管理系统。'
+    # DEMO=true 일 때 쓰는 문구 (무료 프로그램 홍보)
+    demo:
+      title: '免费咖啡馆与店铺点单系统 - 无需注册即可体验'
+      description: '无需支付使用费的免费开源点单系统。点单界面、实时订单、商品、会员与积分管理，无需注册即可立即体验。'
+      signup:
+        title: '免费注册点单系统 - 立即开设您的店铺'
+        description: '注册免费的开源点单系统，立即开设您的店铺。统一管理咖啡馆、餐厅和小卖部的商品、订单、会员与积分。'
 
   demo:
-    button: '立即体验'
-    help: '无需注册，即可体验顾客点单界面。'
     unavailable: '体验功能目前不可用。'
     protected: '体验账号无法修改或注销。'
 
   hello: "Hello world"
-  title: '正确网 咖啡'
+  title: '正确网 点单'
   login_title: '登录'
+  sns_login: '使用社交账号登录'
+  no_sns_account: '没有社交账号'
 
   signup:
     title: '注册会员'
@@ -102,7 +112,7 @@ zh-CN:
   display : '표시함'
   hidden : '표시안함'
 
-  setting: '설정'
+  setting: '设置'
 
   confirm : '确认'
   sign : '등록'
@@ -134,7 +144,7 @@ zh-CN:
   not_use: '사용안함'
   order_complete_description: '订单(订单号码 %{order_id})已完成  <br><span id="timer_span">10</span>秒后关闭'
 
-  add_order : "주문추가"
+  add_order : "添加订单"
   order : "订单"
   product : "商品"
   price : "金额"
@@ -405,13 +415,14 @@ zh-CN:
       product_category: '产品分类'
       product : '产品'
       product_picture : '产品图片'
-      order: '订购'
+      order: '订单'
       group: '分组'
       user: '会员'
       account: '帐户'
-      point : '포인트'
+      point : '积分'
+      admin : '管理员'
       operator : '管理者'
-      branch : 'branch'
+      branch : '分店'
     attributes :
       user_admin:
         role: '权限'

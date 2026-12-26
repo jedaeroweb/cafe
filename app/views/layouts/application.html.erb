@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <%= seo_meta_tags %>
+  <%= yield :head %>
   <meta name="author" content="Sleeping-Lion" />
   <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=yes" />
   <%= stylesheet_link_tag "front", "data-turbo-track": "reload" %>

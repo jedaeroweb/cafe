@@ -1,0 +1,33 @@
+<div id="turnstile-container" class="mb-3" data-sitekey="<%= turnstile_site_key %>"></div>
+<script>
+  (function () {
+    // 로봇 확인이 끝나야 가입 버튼을 누를 수 있다
+    const toggle = (enabled) => {
+      const button = document.getElementById("signup-submit");
+      if (button) button.disabled = !enabled;
+    };
+
+    window.turnstileLoaded = function () {
+      const el = document.getElementById("turnstile-container");
+      if (!el) return;
+
+      el.innerHTML = "";
+      window.turnstile.render(el, {
+        sitekey: el.dataset.sitekey,
+        callback: () => toggle(true),
+        "expired-callback": () => toggle(false),
+        "error-callback": () => toggle(false)
+      });
+    };
+
+    // Turbo 로 다시 들어오면 스크립트가 이미 있으므로 바로 그린다
+    if (window.turnstile) return window.turnstileLoaded();
+    if (document.getElementById("turnstile-script")) return;
+
+    const script = document.createElement("script");
+    script.id = "turnstile-script";
+    script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?onload=turnstileLoaded&render=explicit";
+    script.async = true;
+    document.head.appendChild(script);
+  })();
+</script>

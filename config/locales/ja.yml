@@ -3,10 +3,18 @@ ja:
   seo:
     title: 'カフェ・飲食店・売店向けの無料注文管理システム'
     description: '注文画面、リアルタイムの注文確認、商品・会員・ポイント管理まで。小規模店舗のためのシンプルなオープンソース注文システムです。'
+    signup:
+      title: '会員登録 - 無料の店舗向け注文システム'
+      description: 'メールアドレスで登録して、お店の商品と注文画面を作りましょう。カフェ・飲食店・売店向けの注文管理システムです。'
+    # DEMO=true 일 때 쓰는 문구 (무료 프로그램 홍보)
+    demo:
+      title: '無料のカフェ・店舗向け注文システム - 登録なしで体験'
+      description: '利用料なしで使える無料のオープンソース注文システムです。注文画面、リアルタイムの注文確認、商品・会員・ポイント管理を会員登録なしで今すぐお試しください。'
+      signup:
+        title: '無料注文システムの会員登録 - すぐにお店を開始'
+        description: '利用料なしのオープンソース注文システムに登録して、すぐにお店を始めましょう。カフェ・飲食店・売店の商品、注文、会員、ポイントをまとめて管理できます。'
 
   demo:
-    button: '体験する'
-    help: '会員登録なしで注文画面をすぐにお試しいただけます。'
     unavailable: '現在、体験機能は利用できません。'
     protected: '体験用アカウントは変更・退会できません。'
 
@@ -28,7 +36,7 @@ ja:
     default_company: 'マイストア'
     default_branch: '本店'
 
-  title: 'ちゃんとweb カフェ'
+  title: 'ちゃんとweb 注文'
   theme_toggle: 'ライト/ダークテーマ切り替え'
   go_to_admin: '管理画面へ'
   language_select: '言語を選択'
@@ -76,24 +84,17 @@ ja:
   chineses: '汉语'
   english: 'english'
 
-  cafe_program_description: '매점,카페 주문 프로그램'
-  cafe_program_content: '매점 및 카페등에서 판매,매출 기록을 남겨 내역을 분석,통계로 볼 수 있는 프로그램입니다'
-  use_it_now: '지금 사용하기'
 
-  it_is_free_program: '<span class="text-success">무료</span>프로그램입니다'
-  free_prgram_description: '사용하는데 아무런 비용을 지불할필요가 없습니다'
 
-  source_download: '소스내려받기'
-  source_download_description: '프로그램은 완전한 오픈소스로 공개되어 있으며 따라서 소스(RoR)를 내려받어 마음껏 수정하여 사용할 수도 있습니다. <br /><span class="text-success">fdf</span>'
-  use_method: '사용방법'
-  use_method_description: '프로그램 사용에 관한 상세정보를 보고 싶으시면 여기를 클릭해주세요'
 
   login_title: 'ログイン'
+  sns_login: 'SNSアカウントでログイン'
+  no_sns_account: 'SNSアカウントがない方'
   search : "검색"
   submit : "제출"
   choose_file: 'ファイルを選択'
   browse: '参照'
-  setting: '설정'
+  setting: '設定'
 
   confirm : '確認'
   sign : '登録'
@@ -126,8 +127,8 @@ ja:
   not_use: '사용안함'
   order_complete_description: 'ご注文(注文番号 %{order_id})が完了しました. <br><span id="timer_span">10</span>秒後に閉まります'
 
-  add_order : "주문추가"
-  order : "主文"
+  add_order : "注文追加"
+  order : "注文"
   product : "商品"
   price : "価格"
   quantity : "数量"
@@ -147,7 +148,7 @@ ja:
   login_first : "먼저 로그인 해주세요"
   no_exists_order : "주문이 없습니다"
 
-  add : "신규"
+  add : "新規"
   edit: "수정"
   delete: "삭제"
   manage : '관리'
@@ -414,15 +415,15 @@ ja:
   activerecord:
     models:
       company : '会社(団体)'
-      branch : '지점'
-      product_category: '상품분류'
-      product: '상품'
-      order: '주문'
-      group: '그룹'
+      branch : '店舗'
+      product_category: '商品分類'
+      product: '商品'
+      order: '注文'
+      group: 'グループ'
       user: '会員'
       account: '정산'
-      point : '포인트'
-      admin : '관리자'
+      point : 'ポイント'
+      admin : '管理者'
     attributes :
       user_admin:
         role: '権限'

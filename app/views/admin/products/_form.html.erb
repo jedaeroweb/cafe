@@ -46,7 +46,7 @@
         <%# 새로 올리는 사진. 기존 사진과 번호가 겹치지 않게 뒤 번호를 쓴다 %>
         <%= form.fields_for :product_pictures, ProductPicture.new, child_index: pictures.size do |pp| %>
           <%= pp.label :picture %>
-          <%= pp.file_field :picture, class: "form-control form-control-lg", accept: "image/png,image/jpeg,image/gif" %>
+          <%= pp.file_field :picture, class: "form-control form-control-lg", accept: "image/png,image/jpeg,image/gif,image/webp" %>
         <% end %>
       </div>
     </div>

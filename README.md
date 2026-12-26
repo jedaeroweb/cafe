@@ -72,7 +72,7 @@ Online payment gateways are not included.
 
 [Demo page](https://cafe.jedaeroweb.co.kr)
 
-> 실제 동작 화면을 확인할 수 있는 데모 페이지입니다. 로그인 화면의 **체험하기**를 누르면 가입 없이 주문 화면을 써볼 수 있습니다.
+> 실제 동작 화면을 확인할 수 있는 데모 페이지입니다. 첫 화면의 **가입 없이 체험하기**를 누르면 가입 없이 주문 화면을 써볼 수 있습니다.
 
 ---
 
@@ -104,16 +104,27 @@ Click **SNS계정 없음** (no SNS account) on the login page and sign in with t
 > 로그인 화면에서 **SNS계정 없음**을 누른 뒤 위 샘플 계정으로 로그인하면
 > 주문 화면과 관리자 화면을 모두 볼 수 있습니다.
 
-To show the **체험하기** (Try the demo) button in production, set `DEMO_USER_EMAIL`
-to a regular member account. Admin accounts are refused.
+In demo mode the **가입 없이 체험하기** (Try without signing up) button on the home page signs in as the demo member.
+Set `DEMO_USER_EMAIL` to use another regular member. Admin accounts are refused.
 
-> 운영 환경에서 체험하기 버튼을 쓰려면 `DEMO_USER_EMAIL`에 일반 회원 이메일을 설정하세요. 관리자 계정은 사용할 수 없습니다.
+> 데모 모드의 첫 화면에 있는 **가입 없이 체험하기**를 누르면 체험 회원으로 바로 로그인됩니다. 다른 회원을 쓰려면 `DEMO_USER_EMAIL`에 일반 회원 이메일을 설정하세요. 관리자 계정은 사용할 수 없습니다.
+
+### Sign-up bot protection
+
+Set `TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY` to protect the sign-up form with [Cloudflare Turnstile](https://developers.cloudflare.com/turnstile/). It is off when the keys are empty.
+
+> 회원가입 로봇 차단을 쓰려면 Cloudflare Turnstile 키를 설정하세요. 비워 두면 로봇 차단 없이 가입됩니다.
 
 ### Demo mode
 
 Set `DEMO=true` in `.env` (copy [`.env.example`](.env.example)) and restart the server.
 The member login (`/users/login`) and admin login (`/admins/login`) forms are then pre-filled, so visitors only press the login button.
 The sample accounts are used by default. Use `DEMO_USER_LOGIN`, `DEMO_USER_PASSWORD`, `DEMO_ADMIN_LOGIN` and `DEMO_ADMIN_PASSWORD` to change them.
+
+In demo mode `/` is an introduction page, with an FAQ (`/faqs`) and a manual (`/manual`) in the menu, and the order screen is at `/orders/new`. After login the menu is hidden and `/` opens the order screen. Otherwise `/` is the order screen and these pages do not exist. The texts are in `config/locales/support.*.yml`.
+
+> 데모 모드에서는 첫 화면이 안내 페이지가 되고 메뉴에 자주 묻는 질문과 사용 설명서가 나옵니다. 주문 화면은 `/orders/new`입니다. 로그인하면 메뉴가 사라지고 첫 화면도 주문 화면이 됩니다.
+> 데모 모드가 아니면 첫 화면이 주문 화면이고 안내 페이지는 열리지 않습니다.
 
 > `.env`에 `DEMO=true`를 넣고 서버를 재시작하면 회원·관리자 로그인 폼이 채워져 로그인 버튼만 누르면 됩니다.
 > 비밀번호가 누구에게나 보이므로 실제 회원 정보가 있는 서버에서는 켜지 마세요.

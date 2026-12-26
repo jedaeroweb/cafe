@@ -1,0 +1,178 @@
+# DEMO=true 일 때의 안내 화면(intro), 자주 묻는 질문(faq), 사용 설명서(manual)와 검색용 문구
+en:
+  support:
+    menu:
+      label: Guide menu
+      home: Home
+      manual: Manual
+      faq: FAQ
+    help_title: Didn't find your answer?
+    help_text: Leave a question or suggestion on GitHub.
+    contact: Ask on GitHub
+  intro:
+    badge: No fees, open source
+    title: Free order software for small stores
+    lead: Customers choose on the screen and staff see each order right away. Just the features a cafe, restaurant or small shop needs.
+    try: Try without signing up
+    source: Get it free on GitHub
+    note: All you need is a browser on a computer, tablet or phone.
+    order_image: Customer order screen for choosing products and quantities
+    admin_image: Admin screen showing incoming orders
+    features_title: What you get for free
+    features:
+      order:
+        title: Customer order screen
+        body: Pick products by picture, set quantities, choose a payment method, and the order is done.
+      live:
+        title: Live orders
+        body: New orders appear on the admin screen without a refresh.
+      products:
+        title: Products and categories
+        body: Add pictures, prices and descriptions, drag to reorder, and hide items that are sold out.
+      members:
+        title: Members and points
+        body: Organize members into groups and see their points and recent orders.
+      branches:
+        title: Branches and staff roles
+        body: Keep products, members and payment methods per branch, and set permissions for each staff member.
+      languages:
+        title: Four languages
+        body: Switch between Korean, English, Japanese and Chinese.
+    admin_title: Try the admin screen too
+    admin_body: A demo account is already filled in, so just press the login button. Look around orders, products, members and settings.
+    admin_try: Try the admin screen
+    start_title: Two ways to start
+    signup_title: Sign up and use it now
+    signup_body: Signing up creates your store. Add your products and you can start taking orders.
+    install_title: Install it on your server
+    install_body: The full source code is public, so you can install it and adapt it to your store.
+    install_link: See how to install
+  faq:
+    title: Frequently asked questions
+    lead: What people usually ask before they start.
+    categories:
+      start:
+        name: Price and getting started
+        items:
+        - q: Is it really free?
+          a: Yes. There is no fee for the software and the source code is public. If you host it yourself, you may pay for a server and domain.
+        - q: Do I have to install anything?
+          a: No. Sign up on this site and use it in your browser. You can also install the source code on your own server.
+        - q: Can I try it before signing up?
+          a: Yes. On the home page, 'Try without signing up' opens the order screen and 'Try the admin screen' opens the admin side. Demo accounts are shared, so do not enter real customer details.
+        - q: Does it work on phones and tablets?
+          a: Yes. The layout adapts to the screen, so any device with a browser works.
+      usage:
+        name: Using it
+        items:
+        - q: Can it take card payments?
+          a: There is no online payment gateway or card terminal integration. The payment method, such as card or cash, is recorded with the order, and you take the payment separately.
+        - q: Are points deducted automatically when a customer pays with points?
+          a: No. Point payment is only recorded as the payment method. Add or subtract a member's points yourself on the admin screen.
+        - q: Do customers need to sign up?
+          a: No. They order on a device that is logged in to the store account. Signing up on this site creates a new store.
+        - q: How do I know when an order comes in?
+          a: Keep the 'order' menu open on the admin screen. New orders appear at the top of the list.
+        - q: What if I stop selling a product for a while?
+          a: Turn off its display switch in the product list and it disappears from the order screen. Past orders are kept.
+      manage:
+        name: Running and installing
+        items:
+        - q: Can I manage several branches?
+          a: Yes. Each branch has its own products, members and payment methods, and you can switch branches on the admin screen.
+        - q: Can I give staff limited permissions?
+          a: Yes. Choose a role when you add an admin and the permissions for that role apply.
+        - q: What do I need to install it myself?
+          a: A server that can run Ruby on Rails. See the install step in the manual and the README on GitHub.
+        - q: May I modify the software?
+          a: Yes. The source code is public, so you can adapt it to your store. See the license file in the repository for the exact terms.
+  manual:
+    title: Manual
+    lead: Follow these steps from sign-up to your first order.
+    toc: Contents
+    steps:
+      signup:
+        title: Sign up
+        lead: Signing up creates your store and an admin account.
+        items:
+        - title: Enter your details
+          text: On 'New user', enter your name, email, password and store name. You can change the store name later.
+        - title: Open the admin screen
+          text: After logging in, press the admin icon at the top right.
+      branch:
+        title: Set up your store
+        lead: Go to 'settings > branch' on the admin screen.
+        items:
+        - title: Name and picture
+          text: Edit the branch to change its name and add a picture.
+        - title: Payment methods
+          text: Choose the methods shown on the order screen. Payments are recorded only, not processed.
+        - title: Categories and groups
+          text: Choose whether to use product categories, member groups and unique numbers.
+      products:
+        title: Add products
+        lead: Use the 'product' menu on the admin screen.
+        items:
+        - title: Create categories
+          text: In 'product category', first create groups such as coffee or drinks.
+        - title: Add a product
+          text: Press 'add' and enter the category, name, price, description and picture.
+        - title: Order and display
+          text: Drag rows to reorder them, and turn off display to hide a product.
+      order:
+        title: Take orders
+        lead: Keep the order screen open on a tablet or computer logged in to the store account.
+        items:
+        - title: Choose products
+          text: Press a product to add it, then change the quantity with the plus and minus buttons.
+        - title: Choose a payment method
+          text: Press 'selection complete', choose a payment method and press 'order'.
+        - title: Next customer
+          text: The order number is shown, and the order screen returns after 10 seconds.
+      manage:
+        title: Check orders
+        lead: See every order in the 'order' menu on the admin screen.
+        items:
+        - title: Live updates
+          text: Keep the screen open and new orders appear at the top.
+        - title: Staff orders
+          text: Staff can enter an order for a customer with 'add order'.
+        - title: Find past orders
+          text: Search by date, product, payment method and more.
+      members:
+        title: Manage members and points
+        lead: Use the 'user' menu on the admin screen. Skip this if your store does not use members.
+        items:
+        - title: Add a member
+          text: Press 'add' and enter a name and contact details.
+        - title: Groups
+          text: Create groups such as VIP to organize members.
+        - title: Points
+          text: In 'point', choose a member and add points, or enter a negative number to subtract. Subtract points for orders paid with points yourself.
+      staff:
+        title: Set staff permissions
+        lead: Add staff in 'settings > admin' on the admin screen.
+        items:
+        - title: Add an admin
+          text: Press 'add' and enter the staff details and role.
+        - title: Remove permission
+          text: Deleting an admin from the list removes only the permission. The member account and orders are kept.
+      install:
+        title: Install on your own server
+        lead: If you have development experience, you can run it yourself. You need Ruby, Yarn and ImageMagick.
+        items:
+        - title: Install and run
+          text: Run the commands below and open http://localhost:3000.
+        - title: Before going live
+          text: Delete the sample accounts or change their passwords, and turn off DEMO.
+  seo:
+    demo:
+      login:
+        title: Demo Login - Free Order Software for Stores
+        description: Log in with a demo account and try free order software for cafes and small stores, including the order screen and the admin screen.
+      faq:
+        title: Free Cafe Order Software FAQ
+        description: Answers about free use, card payments, points, multiple branches and self-hosting for this free store order software.
+      manual:
+        title: Free Cafe Order Software Manual
+        description: How to sign up, set up your store, add products, take orders, manage members, points and staff, and install this free order software.

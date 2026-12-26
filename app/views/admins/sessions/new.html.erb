@@ -5,7 +5,6 @@
       <h2 class="login-box__title"><%= t(:service_name) %> <%= t(:login_title) %></h2>
       <%= render 'layouts/notice' %>
 
-      <%= render :partial => 'layouts/ad' %>
       <%= form_with(scope: :admin, url: admin_session_path, html: { class: "form-horizontal", id: "sl_login_form", role: "form", data: { turbo: false } }) do |f| %>
         <div class="card">
           <div class="card-body">

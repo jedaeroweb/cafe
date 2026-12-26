@@ -1,13 +1,14 @@
 <header class="site-header">
   <div class="container site-header__inner">
     <div class="site-header__side">
-      <% unless current_page?(root_path) %>
+      <% unless current_page?(root_path) || current_page?(new_order_path) %>
         <%= link_to 'javascript:history.go(-1);', id: "mobile-back", class: "site-header__back", "aria-label": "back" do %>
           <span class="material-icons">arrow_back</span>
         <% end %>
       <% end %>
     </div>
-    <h1 class="site-header__title"><%= link_to @title, root_path %></h1>
+    <%# 안내 화면은 본문 제목이 h1 이다 %>
+    <%= content_tag(%w[home faqs manuals].include?(controller_name) ? :div : :h1, link_to(@title, root_path), class: "site-header__title") %>
     <div class="site-header__side site-header__side--end">
       <% if admin_signed_in? %>
         <%= link_to admin_admin_root_path, id: "admin-link", class: "site-header__icon", title: t(:go_to_admin), "aria-label": t(:go_to_admin),
@@ -33,3 +34,4 @@
     </div>
   </div>
 </header>
+<%= render 'layouts/demo_nav' if demo? && !user_signed_in? %>

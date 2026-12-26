@@ -3,10 +3,18 @@ ko:
   seo:
     title: '카페·음식점·매점을 위한 무료 주문 관리 시스템'
     description: '고객 주문 화면, 실시간 주문 확인, 상품·회원·포인트 관리까지. 소규모 매장을 위한 가볍고 단순한 오픈소스 주문 프로그램입니다.'
+    signup:
+      title: '회원가입 - 무료 매장 주문 시스템'
+      description: '이메일로 가입하고 내 매장의 상품과 주문 화면을 만들어 보세요. 카페·음식점·매점을 위한 주문 관리 시스템입니다.'
+    # DEMO=true 일 때 쓰는 문구 (무료 프로그램 홍보)
+    demo:
+      title: '무료 카페·매장 주문 프로그램 - 가입 없이 바로 체험'
+      description: '이용료 없이 쓰는 무료 오픈소스 주문 프로그램입니다. 카페·음식점·매점의 주문 접수부터 실시간 주문 확인, 상품·회원·포인트 관리까지 가입 없이 바로 체험해 보세요.'
+      signup:
+        title: '무료 주문 프로그램 회원가입 - 내 매장 바로 시작'
+        description: '이용료 없는 오픈소스 주문 프로그램에 가입하고 내 매장을 바로 시작하세요. 카페·음식점·매점의 상품, 주문, 회원, 포인트를 한곳에서 관리할 수 있습니다.'
 
   demo:
-    button: '체험하기'
-    help: '가입 없이 고객 주문 화면을 바로 써볼 수 있습니다.'
     unavailable: '지금은 체험하기를 사용할 수 없습니다.'
     protected: '체험 계정은 수정하거나 탈퇴할 수 없습니다.'
 
@@ -28,7 +36,7 @@ ko:
     default_company: '내 가게'
     default_branch: '본점'
 
-  title: '제대로웹 카페'
+  title: '제대로웹 주문'
 
   theme_toggle: '밝은/어두운 테마 전환'
   go_to_admin: '관리자 화면으로 이동'
@@ -78,19 +86,12 @@ ko:
   dark: '어두운'
   auto: '자동'
 
-  cafe_program_description: '매점,카페 주문 프로그램'
-  cafe_program_content: '매점 및 카페등에서 판매,매출 기록을 남겨 내역을 분석,통계로 볼 수 있는 프로그램입니다'
-  use_it_now: '지금 사용하기'
 
-  it_is_free_program: '<span class="text-success">무료</span>프로그램입니다'
-  free_prgram_description: '사용하는데 아무런 비용을 지불할필요가 없습니다'
 
-  source_download: '소스내려받기'
-  source_download_description: '프로그램은 완전한 오픈소스로 공개되어 있으며 따라서 소스(RoR)를 내려받어 마음껏 수정하여 사용할 수도 있습니다. <br /><span class="text-success">fdf</span>'
-  use_method: '사용방법'
-  use_method_description: '프로그램 사용에 관한 상세정보를 보고 싶으시면 여기를 클릭해주세요'
 
   login_title: '로그인'
+  sns_login: 'SNS계정으로 간편로그인'
+  no_sns_account: 'SNS계정 없음'
   search : "검색"
   submit : "제출"
   choose_file: '파일선택'

@@ -41,11 +41,11 @@ module Authentication
   end
 
   def redirect_if_authenticated
-    redirect_to root_path, alert: t('auth.already_authenticated') if user_signed_in?
+    redirect_to order_screen_path, alert: t('auth.already_authenticated') if user_signed_in?
   end
 
   def after_authentication_path
-    session.delete(:return_to_after_authenticating) || root_path
+    session.delete(:return_to_after_authenticating) || order_screen_path
   end
 
   # 이전 로그인의 branch_id 등이 남지 않도록 세션을 비우고 시작한다

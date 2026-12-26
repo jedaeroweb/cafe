@@ -3,16 +3,26 @@ en:
   seo:
     title: 'Free Order System for Cafes and Small Stores'
     description: 'Customer order screen, live order list, and product, member and points management. A simple open-source order system for small stores.'
+    signup:
+      title: 'Sign Up - Free Order System for Small Stores'
+      description: 'Sign up with your email and set up products and an order screen for your store. An order system for cafes, restaurants and small shops.'
+    # DEMO=true 일 때 쓰는 문구 (무료 프로그램 홍보)
+    demo:
+      title: 'Free Cafe & Store Order System - Try the Live Demo'
+      description: 'Free, open-source order software with no subscription fee. Try the order screen, live order list, and product, member and points management without signing up.'
+      signup:
+        title: 'Sign Up Free - Open-Source Order System for Your Store'
+        description: 'Create an account and start your store with free, open-source order software. Manage products, orders, members and points for your cafe, restaurant or shop.'
 
   demo:
-    button: 'Try the demo'
-    help: 'Try the customer order screen without signing up.'
     unavailable: 'The demo is not available right now.'
     protected: 'The demo account cannot be changed or deleted.'
 
   hello: "Hello world"
-  title: 'JW Cafe'
+  title: 'JW Order'
   login_title: 'Login'
+  sns_login: 'Log in with a social account'
+  no_sns_account: 'No social account'
 
   signup:
     title: 'Sign up'
@@ -123,6 +133,7 @@ en:
   select_complete : 'selection complete'
   select_product : "Pick a product"
   add_order : "add order"
+  setting: 'settings'
   order : "order"
   product : "product"
   price : "price"
@@ -413,6 +424,7 @@ en:
       point : 'point'
       operator : 'operator'
       branch : 'branch'
+      admin : 'admin'
     attributes :
       user_admin:
         role: 'Role'

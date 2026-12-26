@@ -4,6 +4,7 @@ en:
     already_authenticated: 'You are already signed in.'
     invalid: 'Invalid email or password.'
     too_many_requests: 'Too many attempts. Please try again later.'
+    robot_blocked: 'We could not verify that you are human. Please try again.'
     signed_in: 'Signed in successfully.'
     signed_out: 'Signed out successfully.'
     signed_up: 'Welcome! You have signed up successfully.'

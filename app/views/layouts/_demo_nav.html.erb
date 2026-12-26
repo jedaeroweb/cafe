@@ -1,0 +1,12 @@
+<%
+  links = [[t('support.menu.home'), root_path], [t('support.menu.manual'), manual_path], [t('support.menu.faq'), faqs_path],
+           [t(:login), new_user_session_path], [t(:new_user), new_user_registration_path]]
+%>
+<nav class="site-nav" aria-label="<%= t('support.menu.label') %>">
+  <ul class="container">
+    <% links.each do |text, path| %>
+      <% active = current_page?(path) %>
+      <li><%= link_to text, path, class: ('active' if active), 'aria-current': ('page' if active) %></li>
+    <% end %>
+  </ul>
+</nav>

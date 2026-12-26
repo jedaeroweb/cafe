@@ -4,6 +4,7 @@ ja:
     already_authenticated: 'すでにログインしています。'
     invalid: 'メールアドレスまたはパスワードが正しくありません。'
     too_many_requests: '試行回数が多すぎます。しばらくしてからもう一度お試しください。'
+    robot_blocked: 'ロボットではないことを確認できませんでした。もう一度お試しください。'
     signed_in: 'ログインしました。'
     signed_out: 'ログアウトしました。'
     signed_up: 'ようこそ！会員登録が完了しました。'

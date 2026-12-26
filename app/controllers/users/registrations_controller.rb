@@ -1,4 +1,6 @@
 class Users::RegistrationsController < ApplicationController
+  include Turnstile
+
   before_action :redirect_if_authenticated, only: [:new, :create]
   before_action :require_authentication, only: [:edit, :update, :destroy]
   before_action :protect_demo_user, only: [:edit, :update, :destroy]
@@ -34,10 +36,10 @@ class Users::RegistrationsController < ApplicationController
     # 지점(branch)은 아래에서 만들어 연결하므로 여기서는 검증 대상에서 뺀다
     @user.valid?
     @user.errors.delete(:branch)
-    valid = @user.errors.empty?
-    valid = verify_recaptcha(model: @user) && valid if Rails.env.production?
+    return render :new, status: :unprocessable_content if @user.errors.any?
 
-    unless valid
+    unless verify_turnstile
+      flash.now[:alert] = t('auth.robot_blocked')
       return render :new, status: :unprocessable_content
     end
 
@@ -79,7 +81,7 @@ class Users::RegistrationsController < ApplicationController
     if @user.update(attributes)
       # 비밀번호를 바꾸면 다른 기기는 로그아웃한다
       @user.sessions.where.not(id: Current.session.id).destroy_all if attributes.key?(:password)
-      redirect_to root_path, notice: t('auth.account_updated')
+      redirect_to order_screen_path, notice: t('auth.account_updated')
     else
       render :edit, status: :unprocessable_content
     end
@@ -103,7 +105,7 @@ class Users::RegistrationsController < ApplicationController
 
   # 여러 사람이 함께 쓰는 체험 계정은 수정하거나 탈퇴할 수 없다
   def protect_demo_user
-    redirect_to root_path, alert: t('demo.protected') if current_user&.demo?
+    redirect_to order_screen_path, alert: t('demo.protected') if current_user&.demo?
   end
 
   def user_params

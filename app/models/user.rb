@@ -51,7 +51,8 @@ class User < ApplicationRecord
 
   # 체험용 계정. 누구나 로그인할 수 있으므로 관리자 계정은 절대 돌려주지 않는다.
   def self.demo
-    email = Rails.configuration.x.demo_user_email
+    # DEMO=true 이면 로그인 폼에 공개하는 회원을 기본으로 쓴다
+    email = Rails.configuration.x.demo_user_email || DemoHelper.demo_account(:user, :login)
     return if email.blank?
 
     user = find_by(email: email)

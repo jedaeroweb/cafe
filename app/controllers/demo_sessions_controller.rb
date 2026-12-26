@@ -5,6 +5,6 @@ class DemoSessionsController < ApplicationController
     return redirect_to(new_user_session_path, alert: t('demo.unavailable')) unless user
 
     start_new_session_for(user)
-    redirect_to root_path
+    redirect_to order_screen_path
   end
 end

@@ -1,25 +1,50 @@
-<section id="intro" class="container">
-  <h2><%=t(:cafe_program) %></h2>
-  <article>
-    <h3><%=t(:cafe_program_description) %></h3>
-    <p><%=t(:cafe_program_content) %></p>
-  </article>
-  <article>
-    <h3><%=raw t(:it_is_free_program) %></h3>
-    <p><%=t(:free_prgram_description) %></p>
-  </article>
-
-  <div class="jumbotron hero-unit text-center">
-    <%=link_to t(:use_it_now),admin_path %>
+<% content_for :head, software_json_ld %>
+<%= render 'layouts/notice' %>
+<section class="intro-hero">
+  <strong class="intro-hero__badge"><%= t('intro.badge') %></strong>
+  <h1><%= t('intro.title') %></h1>
+  <p><%= t('intro.lead') %></p>
+  <div class="intro-actions">
+    <%= render 'support/try' %>
+    <%= link_to t('intro.source'), SeoHelper::SOURCE_URL, class: 'btn btn-secondary btn-lg', target: '_blank', rel: 'noopener' %>
   </div>
+  <p class="intro-hero__note"><%= t('intro.note') %></p>
+  <%= image_tag 'screen_order.webp', alt: t('intro.order_image'), class: 'intro-screen', width: 1200, height: 750 %>
+</section>
 
-  <article>
-    <h3><%=t(:source_download) %></h3>
-    <p><%=raw t(:source_download_description) %></p>
-    <p><%=link_to 'GitHub','https://github.com/sleepinglion/cafe',:target =>'_blank' %></p>
-  </article>
-  <article>
-    <h3><%=t(:use_method) %></h3>
-    <p><%=raw t(:use_method_description) %></p>
-  </article>
+<section class="intro-section">
+  <h2><%= t('intro.features_title') %></h2>
+  <div class="intro-features">
+    <% HomeController::FEATURES.each do |name, icon| %>
+      <article class="support-panel">
+        <h3><i class="material-icons" aria-hidden="true"><%= icon %></i><%= t("intro.features.#{name}.title") %></h3>
+        <p><%= t("intro.features.#{name}.body") %></p>
+      </article>
+    <% end %>
+  </div>
+</section>
+
+<section class="intro-section intro-admin">
+  <div>
+    <h2><%= t('intro.admin_title') %></h2>
+    <p><%= t('intro.admin_body') %></p>
+    <%= link_to t('intro.admin_try'), new_admin_session_path, class: 'btn btn-primary', rel: 'nofollow' %>
+  </div>
+  <%= image_tag 'screen_admin.webp', alt: t('intro.admin_image'), class: 'intro-screen', width: 1200, height: 750, loading: 'lazy' %>
+</section>
+
+<section class="intro-section">
+  <h2><%= t('intro.start_title') %></h2>
+  <div class="intro-features intro-features--two">
+    <article class="support-panel">
+      <h3><i class="material-icons" aria-hidden="true">person_add</i><%= t('intro.signup_title') %></h3>
+      <p><%= t('intro.signup_body') %></p>
+      <%= link_to t(:new_user), new_user_registration_path %>
+    </article>
+    <article class="support-panel">
+      <h3><i class="material-icons" aria-hidden="true">dns</i><%= t('intro.install_title') %></h3>
+      <p><%= t('intro.install_body') %></p>
+      <%= link_to t('intro.install_link'), manual_path(anchor: 'step-install') %>
+    </article>
+  </div>
 </section>

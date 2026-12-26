@@ -1,6 +1,6 @@
 <div id="complete-order" class="row"
      data-controller="redirect-timer"
-     data-redirect-timer-url-value="<%= root_path(locale: (params[:locale] if params[:locale].to_s != I18n.default_locale.to_s)) %>"
+     data-redirect-timer-url-value="<%= order_screen_path(locale: (params[:locale] if params[:locale].to_s != I18n.default_locale.to_s)) %>"
      data-redirect-timer-seconds-value="10">
   <div class="col-12 col-lg-8 col-xl-6 mx-auto">
     <div class="complete-card">
@@ -10,7 +10,7 @@
       <p class="complete-card__message"><%= raw t(:order_complete_description, order_id: @order.id) %></p>
       <div class="d-grid">
         <%= link_to t(:close_now),
-                    root_path(locale: (params[:locale] if params[:locale].to_s != I18n.default_locale.to_s)),
+                    order_screen_path(locale: (params[:locale] if params[:locale].to_s != I18n.default_locale.to_s)),
                     class: "btn btn-primary btn-lg btn-kiosk" %>
       </div>
     </div>

@@ -1,8 +1,16 @@
 Rails.application.routes.draw do
-  root 'orders#new'
+  # DEMO=true 이면 프로그램 안내 화면이 첫 화면이고, 아니면 주문 화면이 첫 화면이다
+  constraints(->(_request) { DemoHelper.demo? }) do
+    get '/', to: 'home#index', as: :demo_home
+    resources :faqs, only: [:index]
+    resource :manual, only: [:show]
+  end
 
   resources :products
+  # root 보다 먼저 두어야 주문 화면의 분류, 페이지 링크가 "/" 가 아니라 /orders/new 로 만들어진다 (DEMO=true 이면 "/" 는 안내 화면)
   resources :orders
+  root 'orders#new'
+
   resources :user_branches
 
   # 가입 없이 체험하기
