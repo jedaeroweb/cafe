@@ -5,24 +5,6 @@ class Users::RegistrationsController < ApplicationController
   before_action :require_authentication, only: [:edit, :update, :destroy]
   before_action :protect_demo_user, only: [:edit, :update, :destroy]
 
-  def index
-    @users = User.order('id desc').page(params[:page]).per(10)
-
-    respond_to do |format|
-      format.html # index.html.erb
-      format.json { render :json => @notices }
-    end
-  end
-
-  def show
-    @users = User.order('id desc').page(params[:page]).per(10)
-
-    respond_to do |format|
-      format.html # index.html.erb
-      format.json { render :json => @notices }
-    end
-  end
-
   def new
     @user = User.new
   end

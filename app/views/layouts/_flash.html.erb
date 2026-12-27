@@ -5,5 +5,5 @@
      data-action="mouseenter->flash#pause mouseleave->flash#resume focusin->flash#pause focusout->flash#resume">
   <span class="material-icons" aria-hidden="true"><%= success ? 'check_circle' : 'error' %></span>
   <p id="message-<%= type %>" class="flash__text"><%= message %></p>
-  <button type="button" class="btn-close" data-action="flash#dismiss" aria-label="Close"></button>
+  <button type="button" class="btn-close" data-action="flash#dismiss" aria-label="<%= t(:close) %>"></button>
 </div>

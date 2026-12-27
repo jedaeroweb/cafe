@@ -9,7 +9,7 @@
         <div class="card-body">
           <dl>
             <dt><%= t(:point, scope: [:activerecord, :attributes, :point]) %></dt>
-            <dd><%= number_to_currency @point.point %></dd>
+            <dd><%= number_to_currency @point.point, locale: I18n.default_locale %></dd>
             <dt><%= t(:created_at, scope: [:activerecord, :attributes, :product]) %></dt>
             <dd><%= I18n.l @point.created_at.to_date, :format => :long %></dd>
             <dt><%= t(:updated_at, scope: [:activerecord, :attributes, :product]) %></dt>

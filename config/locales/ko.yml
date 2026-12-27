@@ -216,6 +216,23 @@ ko:
   user_list: '회원목록'
   branch_list: '지점목록'
   admin_list: '관리자목록'
+  access_card: '출입카드'
+  n_items: '%{count}개'
+  find_password: '비밀번호 찾기'
+  change_password: '비밀번호 변경'
+  required_fields: '필수입력 사항'
+  optional_fields: '선택입력 사항'
+  current_password_hint: '정보를 변경하려면 입력하세요'
+  keep_password_hint: '비밀번호 변경을 원하지 않으면 비워 두세요'
+  sns_continue:
+    kakao: '카카오로 계속하기'
+    naver: '네이버로 계속하기'
+    facebook: '페이스북으로 계속하기'
+    twitter: '트위터로 계속하기'
+    github: '깃헙으로 계속하기'
+    google: '구글로 계속하기'
+    apple: '애플로 계속하기'
+  sns_continue_hint: '회원가입 없이 사용합니다'
 
   views :
     pagination :
@@ -331,7 +348,7 @@ ko:
       even: 에 짝수를 입력해 주세요
       exclusion: 은(는) 이미 예약되어 있는 값입니다
       greater_than: 은(는) %{count}보다 커야 합니다
-      greater_than_or_equal_to: 은(는) %{count}보다 크거야 같아야 합니다
+      greater_than_or_equal_to: '은(는) %{count}보다 크거나 같아야 합니다'
       inclusion: 은(는) 목록에 포함되어 있는 값이 아닙니다
       invalid: 은(는) 올바르지 않은 값입니다
       less_than: 은(는) %{count}보다 작아야 합니다
@@ -345,6 +362,8 @@ ko:
       too_long: 은(는) %{count}자를 넘을 수 없습니다
       too_short: 은(는) 적어도 %{count}자를 넘어야 합니다
       wrong_length: 은(는) %{count}자여야 합니다
+      other_than: '은(는) %{count}이(가) 아닌 값이어야 합니다'
+      in: '은(는) %{count} 범위의 값이어야 합니다'
     template:
       body: ! '다음 항목에 문제가 발견되었습니다:'
       header:
@@ -493,6 +512,7 @@ ko:
         point : '포인트'
         updated_at : '수정일시'
         created_at : '생성일시'
+        user_point: '회원'
       order :
         payment: '결제액'
         user_id : '회원'
@@ -503,6 +523,10 @@ ko:
         last_transaction_date : '최종거래일'
         updated_at : '수정일시'
         created_at : '생성일시'
+        id: '주문번호'
+        price: '가격'
+        transaction_date: '거래일'
+        order_products: '주문 상품'
       orders_product :
         quantity : '수량'
         price : '가격'
@@ -528,6 +552,8 @@ ko:
         user_id: '회원'
         point: '포인트'
         points_count: '기록'
+      product/product_pictures:
+        picture: '이미지'
     errors:
       models :
         order :

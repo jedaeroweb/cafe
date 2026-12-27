@@ -55,7 +55,7 @@
             <% if product_category.products_count.zero? %>
               <%= t(:none) %>
             <% else %>
-              <%= link_to product_category.products_count.to_s + '개', admin_products_path(:product_category_id => product_category) %>
+              <%= link_to t(:n_items, count: product_category.products_count), admin_products_path(:product_category_id => product_category) %>
             <% end %>
           </td>
           <td class="text-end"><%= I18n.l product_category.created_at.to_date, :format => :long %></td>

@@ -1,4 +1,5 @@
 <article id="points" class="col-12">
+  <%= render 'layouts/notice' %>
   <div class="page-head">
     <div>
       <h2 class="page-head__title"><%= t(:point_list) %></h2>
@@ -38,7 +39,7 @@
       <% @points.each_with_index do |point, index| %>
         <tr>
           <td><%= point.users[0].name %></td>
-          <td class="text-end"><%= link_to number_to_currency(point.point), admin_point_path(point) %></td>
+          <td class="text-end"><%= link_to number_to_currency(point.point, locale: I18n.default_locale), admin_point_path(point) %></td>
 
           <td class="text-end"><%= I18n.l point.updated_at.to_date, :format => :long %></td>
           <td class="text-end"><%= I18n.l point.created_at.to_date, :format => :long %></td>

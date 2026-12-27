@@ -1,5 +1,5 @@
 <section id="sl_change_password" class="col-12">
-  <h2>비밀번호 변경</h2>
+  <h2><%= t(:change_password) %></h2>
   <%= form_with(scope: :user, url: user_password_path, method: :put, data: { turbo: false }) do |f| %>
     <%= render 'users/errors', user: @user %>
     <%= hidden_field_tag :token, @token %>
@@ -12,7 +12,7 @@
       <%= f.password_field :password_confirmation, class: 'form-control input-lg', autocomplete: 'new-password', required: true, minlength: User::PASSWORD_MIN_LENGTH %>
     </div>
     <div class="form-group actions">
-      <%= f.submit '비밀번호 변경', class: 'btn btn-lg btn-primary' %>
+      <%= f.submit t(:change_password), class: 'btn btn-lg btn-primary' %>
     </div>
   <% end %>
   <%= render 'users/shared/links' %>

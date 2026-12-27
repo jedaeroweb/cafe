@@ -32,7 +32,7 @@ class Admin::GroupsController < Admin::AdminController
 
     respond_to do |format|
       if @group.save
-        format.html { redirect_to [:admin, @group], notice: t(:message_success_create) }
+        format.html { redirect_to [:admin, @group], notice: t(:message_saved) }
         format.json { render :show, status: :created, location: @group }
       else
         format.html { render action: 'new' }
@@ -46,7 +46,7 @@ class Admin::GroupsController < Admin::AdminController
   def update
     respond_to do |format|
       if @group.update(group_params)
-        format.html { redirect_to admin_group_path(@group), notice: 'Group was successfully updated.' }
+        format.html { redirect_to admin_group_path(@group), notice: t(:message_saved) }
         format.json { render :show, status: :ok, location: @group }
       else
         format.html { render :edit }
@@ -60,7 +60,7 @@ class Admin::GroupsController < Admin::AdminController
   def destroy
     @group.destroy
     respond_to do |format|
-      format.html { redirect_to admin_groups_url, notice: 'Group was successfully destroyed.' }
+      format.html { redirect_to admin_groups_url, notice: t(:message_deleted) }
       format.json { head :no_content }
     end
   end

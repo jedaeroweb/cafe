@@ -62,7 +62,7 @@
           <% if @current_branch_setting.use_product_category %>
           <td><%=product.product_category&.title %></td>
           <% end %>
-          <td class="text-end"><%= number_to_currency product.price %></td>
+          <td class="text-end"><%= number_to_currency product.price, locale: I18n.default_locale %></td>
           <td class="text-end">
             <% unless product.product_pictures_count.zero? %>
               <%= image_tag product.product_pictures[0].picture.small_thumb.url %>

@@ -77,9 +77,9 @@
           <% if @use_point %>
             <td class="text-end">
               <% if user.user_point.present? %>
-                <%= link_to number_to_currency(user.user_point.point),admin_points_path(:user_id=>user) %>
+                <%= link_to number_to_currency(user.user_point.point, locale: I18n.default_locale),admin_points_path(:user_id=>user) %>
               <% else %>
-                <%= number_to_currency 0 %>
+                <%= number_to_currency 0, locale: I18n.default_locale %>
               <% end %>
             </td>
           <% end %>

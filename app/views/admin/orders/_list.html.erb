@@ -56,7 +56,7 @@
             <% end  %>
         </td>
         <td class="text-end"<% unless order.enable %> style="text-decoration:line-through"<% end %>>
-          <%=number_to_currency order.payment %>
+          <%=number_to_currency order.payment, locale: I18n.default_locale %>
         </td>
         <td class="text-end d-none d-sm-table-cell"><%= I18n.l order.created_at.to_datetime, :format => :short %></td>
         <% if can?(:update, order) or can?(:delete, order) %>

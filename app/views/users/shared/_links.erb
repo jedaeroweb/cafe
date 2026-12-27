@@ -2,5 +2,5 @@
 <%= link_to t(:login), new_user_session_path, options %>
 <%= link_to t(:new_user), new_user_registration_path, options %>
 <% if controller_name != 'passwords' %>
-  <%= link_to '비밀번호 찾기', new_user_password_path, options %>
+  <%= link_to t(:find_password), new_user_password_path, options %>
 <% end %>

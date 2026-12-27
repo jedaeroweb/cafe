@@ -1,10 +1,10 @@
 
   <div class="modal-header">
     <h4 class="modal-title text-left" id="myModalLabel"><%=@product.title %></h4>
-    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="<%= t(:close) %>"></button>
   </div>
   <div class="modal-body">
-    <p><%= number_to_currency @product.price %>
+    <p><%= number_to_currency @product.price, locale: I18n.default_locale %>
     </p>
     <% if @product.content.present? %>
     <%= @product.content %>

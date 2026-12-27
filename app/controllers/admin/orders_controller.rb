@@ -105,7 +105,7 @@ class Admin::OrdersController < Admin::AdminController
 
       respond_to do |format|
         if result
-          format.html { redirect_to new_admin_order_path, notice: 'Order was successfully created.' }
+          format.html { redirect_to new_admin_order_path, notice: t(:message_saved) }
           format.json { render :show, status: :created, location: @order }
         else
           format.html { render :new }
@@ -134,7 +134,7 @@ class Admin::OrdersController < Admin::AdminController
   def destroy
     @order.destroy
     respond_to do |format|
-      format.html { redirect_to admin_orders_url, notice: 'Order was successfully destroyed.' }
+      format.html { redirect_to admin_orders_url, notice: t(:message_deleted) }
       format.json { head :no_content }
     end
   end

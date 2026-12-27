@@ -98,25 +98,14 @@ zh-CN:
   choose_file: '选择文件'
   browse: '浏览'
 
-  search_order : "주문내역"
-  search_user : "사용자검색"
-  select_user : "사용자선택"
-  access_card : "출입카드"
-  name : "名子"
-  phone : "电话号码"
-  payment_n_total : "결제방법, 합계"
-  manage : "관리"
-  image : "이미지"
-  check : "선택"
-  transaction_date : '交易日期'
-  display : '표시함'
-  hidden : '표시안함'
+  select_user: '选择会员'
+  access_card: '出入卡'
 
   setting: '设置'
 
   confirm : '确认'
-  sign : '등록'
-  close : '닫기'
+  sign: '登记'
+  close: '关闭'
   close_now : '立即关闭'
   start_order : '开始订购'
   order_complete : '订购完毕'
@@ -124,24 +113,23 @@ zh-CN:
   select_again : '重新选择'
   select_language : '语言选择'
   select_complete : '选择完成'
-  search_order : "주문내역"
-  search_user : "회원검색"
+  search_order: '订单明细'
+  search_user: '搜索会员'
   select_product : "选择商品"
-  unique_number : '고유번호'
-  name : "이름"
-  phone : "전화번호"
-  payment_n_total : "결제방법, 합계"
-  manage : "관리"
-  image : "이미지"
-  check : "선택"
-  transaction_date: '거래일'
-  display: '표시함'
-  hidden: '숨김'
+  unique_number: '唯一编号'
+  name: '姓名'
+  phone: '电话号码'
+  payment_n_total: '付款方法、合计'
+  image: '图片'
+  check: '选择'
+  transaction_date: '交易日期'
+  display: '显示'
+  hidden: '隐藏'
   enabled: '使用'
   disabled: '不使用'
-  none: '없음'
-  use: '사용'
-  not_use: '사용안함'
+  none: '无'
+  use: '使用'
+  not_use: '不使用'
   order_complete_description: '订单(订单号码 %{order_id})已完成  <br><span id="timer_span">10</span>秒后关闭'
 
   add_order : "添加订单"
@@ -154,20 +142,20 @@ zh-CN:
   cancel : "取消"
   cash : "现金"
   credit : "信用卡"
-  point : "포인트"
-  total_price : "합계"
-  address : "주소"
-  jedearoweb : '제대로웹'
+  point: '积分'
+  total_price: '合计'
+  address: '地址'
+  jedearoweb: '正确网'
   payment_method : '付款方法'
   total : '合计'
 
-  login_first : "먼저 로그인 해주세요"
-  no_exists_order : "주문이 없습니다"
+  login_first: '请先登录'
+  no_exists_order: '没有订单'
 
   add : "新建"
   edit: "修改"
   delete: "删除"
-  manage : '管理'
+  manage: '管理'
 
   email :  "电子邮件"
   password : "密码"
@@ -185,26 +173,61 @@ zh-CN:
   year : '一年'
   all_period : '全部'
   current_month : '当月'
-  next_month : ''
+  next_month: '下月'
 
   no_data : '无内容'
   not_insert : '未输入'
-  there_are_n_orders : "주문 내역이 <strong class=\"mark\">%{count}개</strong> 있습니다"
-  there_are_n_products : "상품 내역이 <strong class=\"mark\">%{count}개</strong> 있습니다"
-  there_are_n_product_categories : "상품분류 내역이 <strong class=\"mark\">%{count}개</strong> 있습니다"
-  there_are_n_points : "포인트가 <strong class=\"mark\">%{count}개</strong> 있습니다"
-  there_are_n_users : "사용자가 <strong class=\"mark\">%{count}명</strong> 있습니다"
-  there_are_n_operators : "관리자가 <strong class=\"mark\">%{count}명</strong> 있습니다"
+  there_are_n_orders: '共有 <strong class="mark">%{count}</strong> 个订单'
+  there_are_n_products: '共有 <strong class="mark">%{count}</strong> 个产品'
+  there_are_n_product_categories: '共有 <strong class="mark">%{count}</strong> 个产品分类'
+  there_are_n_points: '共有 <strong class="mark">%{count}</strong> 条积分记录'
+  there_are_n_users: '共有 <strong class="mark">%{count}</strong> 名会员'
+  there_are_n_operators: '共有 <strong class="mark">%{count}</strong> 名管理者'
 
-  success_title : '처리되었습니다'
-  error_title : '죄송합니다'
-  login_page : '로그인 화면'
+  success_title: '处理完成'
+  error_title: '抱歉'
+  login_page: '登录页面'
   delete_confirm: '确定要删除吗?'
   delete_cascade_confirm: "重要提示!!\n 删除此内容会导致包括此内容信息在内的所有数据都会被删除。\n依然要进行删除吗?"
 
-  link_list: '목록으로'
-  link_new: '새로작성'
-  link_show: '상세보기'
+  link_list: '返回列表'
+  link_new: '新建'
+  link_show: '查看详情'
+  n_items: '%{count} 个'
+  japanese: '日本語'
+  theme: '主题'
+  light: '浅色'
+  dark: '深色'
+  auto: '自动'
+  currency: '韩元'
+  amount: '合计金额'
+  no_phone: '未输入电话号码'
+  there_are_n_groups: '共有 <strong class="mark">%{count}</strong> 个分组'
+  there_are_n_admins: '共有 <strong class="mark">%{count}</strong> 名管理员'
+  new_point: '添加积分'
+  edit_point: '修改积分'
+  new_group: '添加分组'
+  edit_group: '修改分组'
+  group_list: '分组列表'
+  product_list: '产品列表'
+  point_list: '积分列表'
+  user_list: '会员列表'
+  admin_list: '管理员列表'
+  find_password: '找回密码'
+  change_password: '修改密码'
+  required_fields: '必填信息'
+  optional_fields: '选填信息'
+  current_password_hint: '修改信息时请输入'
+  keep_password_hint: '不修改密码请留空'
+  sns_continue:
+    kakao: '使用 Kakao 继续'
+    naver: '使用 Naver 继续'
+    facebook: '使用 Facebook 继续'
+    twitter: '使用 Twitter 继续'
+    github: '使用 GitHub 继续'
+    google: '使用 Google 继续'
+    apple: '使用 Apple 继续'
+  sns_continue_hint: '无需注册即可使用'
 
   views :
     pagination :
@@ -334,6 +357,8 @@ zh-CN:
       too_long: 过长（最长为 %{count} 个字符）
       too_short: 过短（最短为 %{count} 个字符）
       wrong_length: 长度非法（必须为 %{count} 个字符）
+      other_than: '不能等于 %{count}'
+      in: '必须在 %{count} 范围内'
     template:
       body: 如下字段出现错误：
       header:
@@ -423,6 +448,7 @@ zh-CN:
       admin : '管理员'
       operator : '管理者'
       branch : '分店'
+      company: '公司（团体）'
     attributes :
       user_admin:
         role: '权限'
@@ -469,7 +495,7 @@ zh-CN:
         transaction_date : '交易日期'
         cash : '现金'
         credit : '信用卡'
-        point : '포인트'
+        point: '积分'
         updated_at : '修改日期'
         created_at : '注册日期'
       product_category :
@@ -492,10 +518,11 @@ zh-CN:
         picture : '图片'
       point :
         user_id : '会员'
-        point : '포인트'
-        point_logs_count : '기록'
+        point: '积分'
+        point_logs_count: '记录'
         updated_at : '修改日期'
         created_at : '注册日期'
+        user_point: '会员'
       order :
         user_id : '会员'
         original_price : '原价'
@@ -505,6 +532,11 @@ zh-CN:
         transaction_date : '交易日期'
         updated_at : '修改日期'
         created_at : '注册日期'
+        id: '订单号码'
+        total_price: '售价'
+        total_payment: '付款金额'
+        last_transaction_date: '最后交易日期'
+        order_products: '订单产品'
       user :
         name : '用户名'
         phone : '电话号码'
@@ -518,9 +550,27 @@ zh-CN:
         created_at : '注册日期'
       user_picture :
         picture : '头像'
+      orders_product:
+        quantity: '数量'
+        price: '金额'
+      group:
+        title: '分组名称'
+        description: '分组说明'
+        updated_at: '修改日期'
+        created_at: '创建日期'
+      user_point:
+        user_id: '会员'
+        point: '积分'
+        points_count: '记录'
+      product/product_pictures:
+        picture: '图片'
     errors:
       models :
         user :
           attributes :
             login_id :
-              not_found : '相关电子邮箱'
+              not_found: '不存在'
+        order:
+          attributes:
+            user:
+              required: '请选择会员'

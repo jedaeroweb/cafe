@@ -79,7 +79,7 @@ ja:
   sort_handle: 'ドラッグして並べ替え'
   save_failed: '保存できませんでした。もう一度お試しください。'
   language: '言語'
-  theme : '테마'
+  theme: 'テーマ'
   korean: '한국어'
   chineses: '汉语'
   english: 'english'
@@ -90,8 +90,8 @@ ja:
   login_title: 'ログイン'
   sns_login: 'SNSアカウントでログイン'
   no_sns_account: 'SNSアカウントがない方'
-  search : "검색"
-  submit : "제출"
+  search: '検索'
+  submit: '送信'
   choose_file: 'ファイルを選択'
   browse: '参照'
   setting: '設定'
@@ -106,25 +106,24 @@ ja:
   select_again : '再選択'
   select_language : '言語選択'
   select_complete : '選択完了'
-  search_order : "주문내역"
-  search_user : "회원검색"
-  select_user : "회원선택"
+  search_order: '注文履歴'
+  search_user: '会員検索'
+  select_user: '会員選択'
   select_product : "商品選択"
-  unique_number : '고유번호'
-  name : "이름"
-  phone : "전화번호"
-  payment_n_total : "결제방법, 합계"
-  manage : "관리"
-  image : "이미지"
-  check : "선택"
-  transaction_date: '거래일'
-  display: '표시함'
-  hidden: '숨김'
+  unique_number: '固有番号'
+  name: '名前'
+  phone: '電話番号'
+  payment_n_total: '決済方法、合計'
+  image: '画像'
+  check: '選択'
+  transaction_date: '取引日'
+  display: '表示'
+  hidden: '非表示'
   enabled: '使用する'
   disabled: '使用しない'
-  none: '없음'
-  use: '사용'
-  not_use: '사용안함'
+  none: 'なし'
+  use: '使用'
+  not_use: '使用しない'
   order_complete_description: 'ご注文(注文番号 %{order_id})が完了しました. <br><span id="timer_span">10</span>秒後に閉まります'
 
   add_order : "注文追加"
@@ -135,23 +134,23 @@ ja:
   cancel_all : "全部キャンセル"
   order_list : "ご注文内容"
   cancel : "キャンセル"
-  cash : "현금"
-  credit : "신용카드"
-  point : "포인트"
-  total_price : "합계"
-  currency : "원"
-  address : "주소"
-  jedearoweb : '제대로웹'
+  cash: '現金'
+  credit: 'クレジットカード'
+  point: 'ポイント'
+  total_price: '合計'
+  currency: 'ウォン'
+  address: '住所'
+  jedearoweb: 'ちゃんとweb'
   payment_method : '決済方法'
   total : '合計'
 
-  login_first : "먼저 로그인 해주세요"
-  no_exists_order : "주문이 없습니다"
+  login_first: '先にログインしてください'
+  no_exists_order: '注文がありません'
 
   add : "新規"
-  edit: "수정"
-  delete: "삭제"
-  manage : '관리'
+  edit: '編集'
+  delete: '削除'
+  manage: '管理'
 
   email  :  "メールアドレス"
   password : "パスワード"
@@ -159,36 +158,36 @@ ja:
   login_p_password : "パスワードを入力してください"
   login : "ログイン"
   logout : "ログアウト"
-  delete_user: '회원탈퇴'
+  delete_user: '退会'
 
-  all : '전체'
-  today : '오늘'
-  week : '일주일'
-  year : '일년'
-  all_period : '전기간'
-  current_month : '이번달'
-  next_month : '다음달'
+  all: 'すべて'
+  today: '今日'
+  week: '1週間'
+  year: '1年'
+  all_period: '全期間'
+  current_month: '今月'
+  next_month: '来月'
 
-  no_data : '해당 데이터가 없습니다.'
-  no_phone: '전화번호 미입력'
-  not_insert : '미입력'
-  there_are_n_orders: "주문 내역이 <strong class=\"mark\">%{count}개</strong> 있습니다"
-  there_are_n_products : "상품 내역이 <strong class=\"mark\">%{count}개</strong> 있습니다"
-  there_are_n_product_categories : "상품분류 내역이 <strong class=\"mark\">%{count}개</strong> 있습니다"
-  there_are_n_points : "포인트가 <strong class=\"mark\">%{count}개</strong> 있습니다"
-  there_are_n_groups: "그룹이 <strong class=\"mark\">%{count}개</strong> 있습니다"
-  there_are_n_users : "회원이 <strong class=\"mark\">%{count}명</strong> 있습니다"
-  there_are_n_admins : "관리자가 <strong class=\"mark\">%{count}명</strong> 있습니다"
+  no_data: '該当するデータがありません。'
+  no_phone: '電話番号未入力'
+  not_insert: '未入力'
+  there_are_n_orders: '注文が <strong class="mark">%{count}件</strong> あります'
+  there_are_n_products: '商品が <strong class="mark">%{count}件</strong> あります'
+  there_are_n_product_categories: '商品分類が <strong class="mark">%{count}件</strong> あります'
+  there_are_n_points: 'ポイントが <strong class="mark">%{count}件</strong> あります'
+  there_are_n_groups: 'グループが <strong class="mark">%{count}件</strong> あります'
+  there_are_n_users: '会員が <strong class="mark">%{count}名</strong> います'
+  there_are_n_admins: '管理者が <strong class="mark">%{count}名</strong> います'
 
-  success_title : '처리되었습니다'
-  error_title : '죄송합니다'
-  login_page : '로그인 화면'
-  delete_confirm: '정말로삭제합니까?'
-  delete_cascade_confirm: "중대 경고!!\n이 항목을 삭제할 경우 이 항목뿐아니라 이 항목의 정보를 포함하는 모든 데이터가 삭제됩니다.\n그래도 진행하시겠습니까?"
+  success_title: '処理しました'
+  error_title: '申し訳ありません'
+  login_page: 'ログイン画面'
+  delete_confirm: '本当に削除しますか？'
+  delete_cascade_confirm: "重大な警告！！\nこの項目を削除すると、この項目の情報を含むすべてのデータも削除されます。\nそれでも続けますか？"
 
-  link_list: '목록으로'
-  link_new: '새로작성'
-  link_show: '상세보기'
+  link_list: '一覧へ'
+  link_new: '新規作成'
+  link_show: '詳細を見る'
 
   new_product_category: '商品分類登録'
   edit_product_category: '商品分類編集'
@@ -196,76 +195,98 @@ ja:
   edit_product: '商品編集'
   new_admin: '管理者登録'
   edit_admin: '管理者編集'
-  new_point: '포인트등록'
-  edit_point:  '포인트수정'
+  new_point: 'ポイント登録'
+  edit_point: 'ポイント編集'
   new_user: '会員登録'
-  new_group: '그룹등록'
-  edit_group: '그룹수정'
+  new_group: 'グループ登録'
+  edit_group: 'グループ編集'
 
 
-  group_list: '그룹목록'
-  product_list: '상품목록'
+  group_list: 'グループ一覧'
+  product_list: '商品一覧'
   product_category_list: '商品分類一覧'
-  point_list: '포인트목록'
-  user_list: '회원목록'
-  admin_list: '관리자목록'
+  point_list: 'ポイント一覧'
+  user_list: '会員一覧'
+  admin_list: '管理者一覧'
+  n_items: '%{count}件'
+  japanese: '日本語'
+  light: 'ライト'
+  dark: 'ダーク'
+  auto: '自動'
+  amount: '合計額'
+  access_card: '入館カード'
+  find_password: 'パスワードを忘れた方'
+  change_password: 'パスワード変更'
+  required_fields: '必須項目'
+  optional_fields: '任意項目'
+  current_password_hint: '情報を変更するには入力してください'
+  keep_password_hint: '変更しない場合は空欄のままにしてください'
+  sns_continue:
+    kakao: 'カカオで続ける'
+    naver: 'Naverで続ける'
+    facebook: 'Facebookで続ける'
+    twitter: 'Twitterで続ける'
+    github: 'GitHubで続ける'
+    google: 'Googleで続ける'
+    apple: 'Appleで続ける'
+  sns_continue_hint: '会員登録なしで利用できます'
 
   views :
     pagination :
       truncate : '&nbsp;...&nbsp;'
-      previous : '이전'
-      last : '마지막'
-      next : '다음'
-      first : '처음'
+      previous: '前へ'
+      last: '最後'
+      next: '次へ'
+      first: '最初'
   date:
     abbr_day_names:
-      - 일
-      - 월
-      - 화
-      - 수
-      - 목
-      - 금
-      - 토
+      - 日
+      - 月
+      - 火
+      - 水
+      - 木
+      - 金
+      - 土
     abbr_month_names:
       -
-      - 1월
-      - 2월
-      - 3월
-      - 4월
-      - 5월
-      - 6월
-      - 7월
-      - 8월
-      - 9월
-      - 10월
-      - 11월
-      - 12월
+      - 1月
+      - 2月
+      - 3月
+      - 4月
+      - 5月
+      - 6月
+      - 7月
+      - 8月
+      - 9月
+      - 10月
+      - 11月
+      - 12月
     day_names:
-      - 일요일
-      - 월요일
-      - 화요일
-      - 수요일
-      - 목요일
-      - 금요일
-      - 토요일
+      - 日曜日
+      - 月曜日
+      - 火曜日
+      - 水曜日
+      - 木曜日
+      - 金曜日
+      - 土曜日
     formats:
-      default: ! '%Y년 %m월 %d일'
-      long: ! '%Y년 %m월 %d일 (%a)'
+      default: '%Y年%m月%d日'
+      long: '%Y年%m月%d日 (%a)'
       short: ! '%m/%d'
     month_names:
       -
-      - 1월
-      - 2월
-      - 3월
-      - 4월
-      - 5월
-      - 6월
-      - 7월
-      - 8월
-      - 9월
-      - 10월
-      - 11월
-      - 12월
+      - 1月
+      - 2月
+      - 3月
+      - 4月
+      - 5月
+      - 6月
+      - 7月
+      - 8月
+      - 9月
+      - 10月
+      - 11月
+      - 12月
     order:
       - :year
       - :month
@@ -273,46 +294,46 @@ ja:
   datetime:
     distance_in_words:
       about_x_hours:
-        one: 약 한 시간
-        other: 약 %{count}시간
+        one: '約1時間'
+        other: '約%{count}時間'
       about_x_months:
-        one: 약 한 달
-        other: 약 %{count}달
+        one: '約1か月'
+        other: '約%{count}か月'
       about_x_years:
-        one: 약 일 년
-        other: 약 %{count}년
+        one: '約1年'
+        other: '約%{count}年'
       almost_x_years:
-        one: 일 년 이하
-        other: ! '%{count}년 이하'
-      half_a_minute: 30초
+        one: '1年弱'
+        other: '%{count}年弱'
+      half_a_minute: '30秒'
       less_than_x_minutes:
-        one: 일 분 이하
-        other: ! '%{count}분 이하'
+        one: '1分未満'
+        other: '%{count}分未満'
       less_than_x_seconds:
-        one: 일 초 이하
-        other: ! '%{count}초 이하'
+        one: '1秒未満'
+        other: '%{count}秒未満'
       over_x_years:
-        one: 일 년 이상
-        other: ! '%{count}년 이상'
+        one: '1年以上'
+        other: '%{count}年以上'
       x_days:
-        one: 하루
-        other: ! '%{count}일'
+        one: '1日'
+        other: '%{count}日'
       x_minutes:
-        one: 일 분
-        other: ! '%{count}분'
+        one: '1分'
+        other: '%{count}分'
       x_months:
-        one: 한 달
-        other: ! '%{count}달'
+        one: '1か月'
+        other: '%{count}か月'
       x_seconds:
-        one: 일 초
-        other: ! '%{count}초'
+        one: '1秒'
+        other: '%{count}秒'
     prompts:
-      day: 일
-      hour: 시
-      minute: 분
-      month: 월
-      second: 초
-      year: 년
+      day: '日'
+      hour: '時'
+      minute: '分'
+      month: '月'
+      second: '秒'
+      year: '年'
   errors: &errors
     format: ! '%{attribute}%{message}'
     messages:
@@ -338,6 +359,8 @@ ja:
       too_long: は%{count}文字以内で入力してください
       too_short: は%{count}文字以上で入力してください
       wrong_length: は%{count}文字で入力してください
+      other_than: 'は%{count}以外の値にしてください'
+      in: 'は%{count}の範囲にしてください'
     template:
       body: 次の項目を確認してください。
       header:
@@ -370,11 +393,11 @@ ja:
       decimal_units:
         format: ! '%n%u'
         units:
-          billion: 십억
-          million: 백만
-          quadrillion: 경
-          thousand: 천
-          trillion: 조
+          billion: '十億'
+          million: '百万'
+          quadrillion: '千兆'
+          thousand: '千'
+          trillion: '兆'
           unit: ''
       format:
         delimiter: ''
@@ -384,11 +407,11 @@ ja:
       storage_units:
         format: ! '%n%u'
         units:
-          byte: 바이트
-          gb: 기가바이트
-          kb: 킬로바이트
-          mb: 메가바이트
-          tb: 테라바이트
+          byte: 'バイト'
+          gb: 'GB'
+          kb: 'KB'
+          mb: 'MB'
+          tb: 'TB'
     percentage:
       format:
         delimiter: ''
@@ -398,15 +421,15 @@ ja:
   support:
     array:
       last_word_connector: ! ', '
-      two_words_connector: ! '와(과) '
+      two_words_connector: 'と'
       words_connector: ! ', '
   time:
-    am: 오전
+    am: '午前'
     formats:
       default: ! '%Y/%m/%d %H:%M:%S'
-      long: ! '%Y년 %B %d일, %H시 %M분 %S초'
+      long: '%Y年%m月%d日 %H時%M分%S秒'
       short: ! '%y/%m/%d %H:%M'
-    pm: 오후
+    pm: '午後'
   # remove these aliases after 'activemodel' and 'activerecord' namespaces are removed from Rails repository
 
   activemodel:
@@ -421,9 +444,10 @@ ja:
       order: '注文'
       group: 'グループ'
       user: '会員'
-      account: '정산'
+      account: '精算'
       point : 'ポイント'
       admin : '管理者'
+      product_picture: '商品画像'
     attributes :
       user_admin:
         role: '権限'
@@ -456,54 +480,59 @@ ja:
         updated_at: '更新日'
         created_at: '作成日'
       account :
-        account_category_id : '거래내용'
-        user_id : '회원'
-        transaction_date : '거래일'
-        cash : '현금'
-        credit : '카드'
-        point : '포인트'
-        updated_at : '수정일시'
-        created_at : '생성일시'
+        account_category_id: '取引内容'
+        user_id: '会員'
+        transaction_date: '取引日'
+        cash: '現金'
+        credit: 'カード'
+        point: 'ポイント'
+        updated_at: '更新日'
+        created_at: '作成日'
       product_category :
         title : '分類名'
         order_no : '順序'
         products_count : '商品数'
         enable : '表示'
-        updated_at : '수정일시'
-        created_at : '생성일시'
+        updated_at: '更新日'
+        created_at: '作成日'
       product :
         product_category_id : '商品分類'
         title : '商品名'
         price : '価格'
         order_no : '順序'
         enable : '表示'
-        updated_at : '수정일시'
-        created_at : '생성일시'
+        updated_at: '更新日'
+        created_at: '作成日'
         content : '商品説明'
       product_picture :
-        picture : '이미지'
+        picture: '画像'
       point :
-        point : '포인트'
-        updated_at : '수정일시'
-        created_at : '생성일시'
+        point: 'ポイント'
+        updated_at: '更新日'
+        created_at: '作成日'
+        user_point: '会員'
       order :
         payment: '決済額'
-        user_id : '회원'
-        original_price : '원가'
-        discount : '할인'
-        total_price : '판매가'
+        user_id: '会員'
+        original_price: '原価'
+        discount: '割引'
+        total_price: '販売価格'
         total_payment : '決済額'
-        last_transaction_date : '최종거래일'
-        updated_at : '수정일시'
-        created_at : '생성일시'
+        last_transaction_date: '最終取引日'
+        updated_at: '更新日'
+        created_at: '作成日'
+        id: '注文番号'
+        price: '価格'
+        transaction_date: '取引日'
+        order_products: '注文商品'
       orders_product :
-        quantity : '수량'
-        price : '가격'
+        quantity: '数量'
+        price: '価格'
       group:
-        title: '그룹명'
-        description: '그룹설명'
-        updated_at: '수정일시'
-        created_at: '생성일시'
+        title: 'グループ名'
+        description: 'グループ説明'
+        updated_at: '更新日'
+        created_at: '作成日'
       user:
         name : '名前'
         phone : '電話番号'
@@ -513,21 +542,23 @@ ja:
         birthday : '誕生日'
         address : '住所'
         enable : '使用'
-        updated_at : '수정일시'
-        created_at : '생성일시'
+        updated_at: '更新日'
+        created_at: '作成日'
       user_picture:
         picture: 'プロフィール写真'
       user_point:
-        user_id: '회원'
-        point: '포인트'
-        points_count: '기록'
+        user_id: '会員'
+        point: 'ポイント'
+        points_count: '記録'
+      product/product_pictures:
+        picture: '画像'
     errors:
       models :
         order :
           attributes :
             user :
-              required : '사용자를 입력해주세요'
+              required: 'を選択してください'
         user :
           attributes :
             login_id :
-              not_found : '해당 이메일이 존재하지 않습니다'
+              not_found: 'は存在しません'

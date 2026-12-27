@@ -46,24 +46,6 @@ module ApplicationHelper
     return lparam
   end
 
-  def link_to_home
-    link_to('홈', root_path, :title => '홈으로')
-  end
-
-  def actionNameChange(action_name)
-    case action_name
-    when 'index'
-      return t(:action_index)
-    when 'new'
-      return t(:action_new)
-    when 'edit'
-      return t(:action_edit)
-    when 'show'
-      return t(:action_show)
-    else
-    end
-  end
-
   def current_controller(aa)
     if aa.include?(params[:controller])
       return 'class="current"'
