@@ -443,8 +443,10 @@ footer {
   font-size: .875rem;
 
   address { margin: 0; line-height: 1.8; }
-  a, a:visited { color: var(--bs-secondary-color); }
+  // 제대로웹 링크만 파란색 (survey 와 같은 색)
+  a, a:visited { color: #1d4ed8; }
 }
+[data-bs-theme="dark"] footer { a, a:visited { color: #6ea8fe; } }
 
 @media (min-width: 1200px) {
   .container { max-width: 1320px; }
